@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-eco-50: #f4f9ec;
+  --color-eco-100: #e5f2d2;
+  --color-eco-200: #cce5aa;
+  --color-eco-300: #abd278;
+  --color-eco-400: #8bc04a;
+  --color-eco-500: #6da323;
+  --color-eco-600: #558418;
+  --color-eco-700: #426616;
+  --color-eco-800: #365217;
+  --color-eco-900: #1e3211;
+
+  --color-stone-warm-50: #faf9f6;
+  --color-stone-warm-100: #f3f0ea;
+  --color-stone-warm-200: #e6e0d6;
+  --color-stone-warm-300: #d1c7b8;
+  --color-stone-warm-400: #b2a38e;
+  --color-stone-warm-500: #8b7964;
+  --color-stone-warm-600: #6f5f4e;
+  --color-stone-warm-700: #56493c;
+  --color-stone-warm-800: #352e27;
+  --color-stone-warm-900: #1c1b19;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #faf9f6;
+    color: #1c1b19;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #faf9f6;
+  }
+}
+
+/* Editorial serif italic helper */
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f3f0ea;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c7bfb2;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6da323;
+}
+
+/* Subtle architectural grid background */
+.bg-arch-grid {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(139, 121, 100, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 121, 100, 0.07) 1px, transparent 1px);
+}
+
+/* Logo blend on light surfaces */
+.logo-multiply {
+  mix-blend-mode: multiply;
+}
