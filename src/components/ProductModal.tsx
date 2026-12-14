@@ -1,5 +1,7 @@
+'use client';
+
 import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowUpRight,
@@ -9,7 +11,7 @@ import {
   Leaf,
   X,
 } from 'lucide-react';
-import { ProductItem } from '../data/products';
+import { ProductItem } from '@/data/products';
 import { ARCHITECTURAL_EASE } from './MotionPrimitives';
 
 interface ProductModalProps {
@@ -154,7 +156,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) 
                 {/* Actions */}
                 <div className="pt-4 border-t border-[#E6E0D6] flex flex-wrap gap-3">
                   <Link
-                    to={`/contact?product=${encodeURIComponent(product.name)}`}
+                    href={`/contact?product=${encodeURIComponent(product.name)}`}
                     onClick={onClose}
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#6DA323] hover:bg-[#558418] text-white text-sm font-medium transition-colors"
                   >
@@ -162,7 +164,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) 
                     <ArrowUpRight className="w-4 h-4" />
                   </Link>
                   <Link
-                    to="/brochures"
+                    href="/brochures"
                     onClick={onClose}
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#D1C7B8] hover:border-[#1C1B19] text-[#1C1B19] text-sm font-medium transition-colors"
                   >

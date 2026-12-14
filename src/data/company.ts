@@ -35,7 +35,7 @@ export const COMPANY_INFO = {
   brandName: 'Maxeco',
   legalName: 'Maxeco Minerals and Coatings Pvt Ltd',
   tagline: 'Luxurious ecological building solutions',
-  logoPath: '/images/maxeco-logo.jpg',
+  logoPath: '/images/maxeco-logo.png',
   shortAbout:
     'At Maxeco Minerals and Coatings, we understand the significance of exceptional finishing solutions in the building construction industry. Our mission is to offer you economical, ecological, and luxurious options that cater to your specific needs.',
   technologyParagraph:

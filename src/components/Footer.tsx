@@ -1,7 +1,7 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { ArrowUpRight, Leaf, Mail, MapPin, Phone } from 'lucide-react';
-import { COMPANY_INFO } from '../data/company';
+import { COMPANY_INFO } from '@/data/company';
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -13,8 +13,8 @@ export const Footer: React.FC = () => {
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-6">
             <Link
-              to="/"
-              className="inline-flex bg-[#FAF9F6] px-4 py-2.5 rounded-xl shadow-sm"
+              href="/"
+              className="inline-flex bg-[#FAF9F6]/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-sm border border-white/40"
             >
               <img
                 src={COMPANY_INFO.logoPath}
@@ -39,15 +39,15 @@ export const Footer: React.FC = () => {
             </h3>
             <ul className="space-y-2.5 text-sm">
               {[
-                { label: 'Home', to: '/' },
-                { label: 'Company', to: '/company' },
-                { label: 'Products', to: '/products' },
-                { label: 'Brochures', to: '/brochures' },
-                { label: 'Contact', to: '/contact' },
+                { label: 'Home', href: '/' },
+                { label: 'Company', href: '/company' },
+                { label: 'Products', href: '/products' },
+                { label: 'Brochures', href: '/brochures' },
+                { label: 'Contact', href: '/contact' },
               ].map((item) => (
-                <li key={item.to}>
+                <li key={item.href}>
                   <Link
-                    to={item.to}
+                    href={item.href}
                     className="text-[#D1C7B8] hover:text-[#8BC04A] transition-colors inline-flex items-center gap-1 group"
                   >
                     <span>{item.label}</span>
@@ -66,23 +66,23 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2.5 text-sm text-[#D1C7B8]">
               <li>
                 <Link
-                  to="/products?category=Plasters%20%26%20Finishes"
+                  href="/products?category=Plasters%20%26%20Finishes"
                   className="hover:text-[#8BC04A] transition-colors"
                 >
-                  Ready-Mix Wall Plaster & Skim Coat
+                  Ready-Mix Wall Plaster &amp; Skim Coat
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/products?category=Tile%20%26%20Titanium%20Systems"
+                  href="/products?category=Tile%20%26%20Titanium%20Systems"
                   className="hover:text-[#8BC04A] transition-colors"
                 >
-                  Tile Mortar & Titanium Cement
+                  Tile Mortar &amp; Titanium Cement
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/products?category=Waterproofing"
+                  href="/products?category=Waterproofing"
                   className="hover:text-[#8BC04A] transition-colors"
                 >
                   Waterproofing Systems
@@ -90,10 +90,10 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link
-                  to="/products?category=Industrial%20Minerals"
+                  href="/products?category=Industrial%20Minerals"
                   className="hover:text-[#8BC04A] transition-colors"
                 >
-                  Dolomite, Calcite, Feldspar & Clay
+                  Dolomite, Calcite, Feldspar &amp; Clay
                 </Link>
               </li>
             </ul>
@@ -143,7 +143,7 @@ export const Footer: React.FC = () => {
             © {currentYear} {COMPANY_INFO.legalName}. All rights reserved.
           </p>
           <p className="font-editorial italic text-sm text-[#B2A38E]">
-            "{COMPANY_INFO.tagline}"
+            &ldquo;{COMPANY_INFO.tagline}&rdquo;
           </p>
         </div>
       </div>

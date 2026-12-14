@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useRef, useState } from 'react';
 import {
   motion,
@@ -100,7 +102,7 @@ export const ScrollProgressBar: React.FC = () => {
   return (
     <motion.div
       style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#8B7964] via-[#6DA323] to-[#8BC04A] origin-left z-[60] pointer-events-none"
+      className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#8B7964] via-[#6DA323] to-[#8BC04A] origin-left z-[70] pointer-events-none"
     />
   );
 };
@@ -171,8 +173,7 @@ export const PageTransition: React.FC<{ children: React.ReactNode }> = ({ childr
   <motion.div
     initial={{ opacity: 0, y: 12 }}
     animate={{ opacity: 1, y: 0 }}
-    exit={{ opacity: 0, y: -8 }}
-    transition={{ duration: 0.45, ease: ARCHITECTURAL_EASE }}
+    transition={{ duration: 0.48, ease: ARCHITECTURAL_EASE }}
   >
     {children}
   </motion.div>

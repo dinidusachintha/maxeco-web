@@ -1,8 +1,10 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
-import { HERO_SLIDES } from '../data/company';
+import { HERO_SLIDES } from '@/data/company';
 import { ARCHITECTURAL_EASE } from './MotionPrimitives';
 
 const SLIDE_DURATION_MS = 6500;
@@ -27,7 +29,7 @@ export const HeroSlideshow: React.FC = () => {
 
   return (
     <section
-      className="relative min-h-[92vh] lg:min-h-[95vh] pt-[74px] flex items-center overflow-hidden bg-[#181A16]"
+      className="relative min-h-[94vh] lg:min-h-[98vh] pt-28 sm:pt-32 flex items-center overflow-hidden bg-[#181A16]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       aria-label="Maxeco Showcase Slideshow"
@@ -51,13 +53,13 @@ export const HeroSlideshow: React.FC = () => {
             className="w-full h-full object-cover"
           />
           {/* Rich architectural readability gradient */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#141612]/88 via-[#181A16]/58 to-[#181A16]/25" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#141612]/80 via-transparent to-[#141612]/25" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#141612]/88 via-[#181A16]/55 to-[#181A16]/25" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#141612]/82 via-transparent to-[#141612]/35" />
         </motion.div>
       </AnimatePresence>
 
       {/* Main Content Container */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 py-16 sm:py-24">
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 py-14 sm:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
           {/* Left Editorial Typography */}
           <div className="lg:col-span-8">
@@ -71,7 +73,7 @@ export const HeroSlideshow: React.FC = () => {
                 className="space-y-6"
               >
                 {/* Eyebrow Badge */}
-                <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[#E5F2D2] text-xs font-mono uppercase tracking-[0.18em]">
+                <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/12 backdrop-blur-xl border border-white/20 text-[#E5F2D2] text-xs font-mono uppercase tracking-[0.18em]">
                   <span className="w-2 h-2 rounded-full bg-[#8BC04A] animate-pulse" />
                   <span>{activeSlide.eyebrow}</span>
                 </div>
@@ -92,16 +94,16 @@ export const HeroSlideshow: React.FC = () => {
                 {/* Action Buttons */}
                 <div className="flex flex-wrap items-center gap-4 pt-3">
                   <Link
-                    to={activeSlide.ctaTo}
-                    className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#6DA323] hover:bg-[#558418] text-white text-sm font-medium tracking-[0.02em] transition-all duration-300 shadow-[0_12px_32px_-8px_rgba(109,163,35,0.55)] group"
+                    href={activeSlide.ctaTo}
+                    className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-b from-[#77B128] to-[#5F921C] hover:from-[#6DA323] hover:to-[#4F7B15] text-white text-sm font-medium tracking-[0.02em] transition-all duration-300 shadow-[0_12px_32px_-8px_rgba(109,163,35,0.6),inset_0_1px_0_rgba(255,255,255,0.3)] group"
                   >
                     <span>{activeSlide.ctaLabel}</span>
                     <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Link>
 
                   <Link
-                    to={activeSlide.secondaryTo}
-                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-[#FAF9F6] text-sm font-medium transition-all duration-300"
+                    href={activeSlide.secondaryTo}
+                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/12 hover:bg-white/22 backdrop-blur-xl border border-white/25 text-[#FAF9F6] text-sm font-medium transition-all duration-300"
                   >
                     <span>{activeSlide.secondaryLabel}</span>
                   </Link>
@@ -112,7 +114,7 @@ export const HeroSlideshow: React.FC = () => {
 
           {/* Right Architectural Metric & Slideshow Controls */}
           <div className="lg:col-span-4 flex flex-col items-start lg:items-end justify-end gap-5">
-            {/* Floating Spec Card */}
+            {/* Floating Glass Spec Card */}
             <AnimatePresence mode="wait">
               <motion.div
                 key={`metric-${activeSlide.id}`}
@@ -120,7 +122,7 @@ export const HeroSlideshow: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.55, ease: ARCHITECTURAL_EASE }}
-                className="w-full sm:w-72 p-5 rounded-2xl bg-[#181A16]/65 backdrop-blur-xl border border-white/15 text-[#FAF9F6]"
+                className="w-full sm:w-72 p-5 rounded-2xl bg-[#181A16]/55 backdrop-blur-2xl border border-white/18 shadow-[0_20px_48px_-16px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.18)] text-[#FAF9F6]"
               >
                 <div className="flex items-baseline justify-between">
                   <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#B2A38E]">
@@ -142,7 +144,7 @@ export const HeroSlideshow: React.FC = () => {
                 type="button"
                 onClick={() => goTo(currentIndex - 1)}
                 aria-label="Previous slide"
-                className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="w-11 h-11 rounded-full bg-white/12 hover:bg-white/25 backdrop-blur-xl border border-white/22 text-white flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
@@ -150,7 +152,7 @@ export const HeroSlideshow: React.FC = () => {
                 type="button"
                 onClick={() => goTo(currentIndex + 1)}
                 aria-label="Next slide"
-                className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="w-11 h-11 rounded-full bg-white/12 hover:bg-white/25 backdrop-blur-xl border border-white/22 text-white flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ArrowRight className="w-4 h-4" />
               </button>
@@ -158,7 +160,7 @@ export const HeroSlideshow: React.FC = () => {
                 type="button"
                 onClick={() => setIsPaused((p) => !p)}
                 aria-label={isPaused ? 'Resume slideshow' : 'Pause slideshow'}
-                className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="w-11 h-11 rounded-full bg-white/12 hover:bg-white/25 backdrop-blur-xl border border-white/22 text-white flex items-center justify-center transition-colors cursor-pointer"
               >
                 {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
               </button>

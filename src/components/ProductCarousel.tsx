@@ -1,8 +1,10 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Leaf } from 'lucide-react';
-import { PRODUCTS, ProductItem } from '../data/products';
+import { PRODUCTS, ProductItem } from '@/data/products';
 import { ARCHITECTURAL_EASE } from './MotionPrimitives';
 
 interface ProductCarouselProps {
@@ -47,7 +49,7 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
                 className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 cursor-pointer ${
                   isCurrent
                     ? 'bg-[#1C1B19] text-[#FAF9F6] shadow-md'
-                    : 'bg-[#F3F0EA] text-[#56493C] hover:bg-[#E6E0D6]'
+                    : 'bg-white/75 backdrop-blur-md border border-[#E6E0D6] text-[#56493C] hover:bg-white'
                 }`}
               >
                 <span className="font-mono text-[11px] opacity-60 mr-1.5">
@@ -102,7 +104,7 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
               <div className="absolute top-5 left-5 flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-white/92 backdrop-blur text-[#1C1B19] font-mono text-[11px] font-medium tracking-wider">
+                <span className="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[#1C1B19] font-mono text-[11px] font-medium tracking-wider">
                   {current.code}
                 </span>
                 {current.isEcoCertified && (
@@ -164,7 +166,7 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
                 </button>
 
                 <Link
-                  to="/products"
+                  href="/products"
                   className="text-sm font-medium text-[#56493C] hover:text-[#6DA323] transition-colors inline-flex items-center gap-1.5"
                 >
                   <span>Browse All Products</span>

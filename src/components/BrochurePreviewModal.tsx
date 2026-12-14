@@ -1,8 +1,10 @@
+'use client';
+
 import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, Download, Printer, X } from 'lucide-react';
-import { BrochureItem } from '../data/brochures';
-import { COMPANY_INFO } from '../data/company';
+import { BrochureItem } from '@/data/brochures';
+import { COMPANY_INFO } from '@/data/company';
 import { ARCHITECTURAL_EASE } from './MotionPrimitives';
 
 interface BrochurePreviewModalProps {
