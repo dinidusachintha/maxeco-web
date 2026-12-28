@@ -17,7 +17,6 @@ import {
   ElasticPopReveal,
   PageTransition,
   ParallaxImage,
-  ScrollScaleContainer,
 } from '@/components/MotionPrimitives';
 import { ProductCarousel } from '@/components/ProductCarousel';
 import {
@@ -128,14 +127,14 @@ export const HomeClient: React.FC = () => {
       {/* Section 1.75: Selected Tile-Fitted Architectural Projects */}
       <TileFittedProjectsSection />
 
-      {/* Section 2: Interactive Signature Solutions Production Slideshow */}
+      {/* Section 2: Full-Width Floating Glassmorphism Signature Solutions Hero Slider */}
       {hasFeaturedProducts && (
         <section
           id="signature-solutions"
-          className="py-16 sm:py-24 lg:py-28 bg-[#0B0F14] text-white border-t border-white/10 overflow-hidden"
+          className="pt-16 sm:pt-24 lg:pt-28 bg-[#0B0F14] text-white border-t border-white/10 overflow-hidden"
         >
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-12">
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14 mb-10 sm:mb-12">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
               <BlurScaleReveal className="max-w-2xl space-y-3">
                 <div className="inline-flex items-center gap-2.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#22C55E]">
                   <span>///</span>
@@ -161,11 +160,10 @@ export const HomeClient: React.FC = () => {
                 </Link>
               </BlurScaleReveal>
             </div>
-
-            <ScrollScaleContainer>
-              <ProductCarousel onSelectProduct={setSelectedProduct} />
-            </ScrollScaleContainer>
           </div>
+
+          {/* Full-Width Edge-to-Edge Floating Glassmorphism Hero Slider */}
+          <ProductCarousel onSelectProduct={setSelectedProduct} />
         </section>
       )}
 

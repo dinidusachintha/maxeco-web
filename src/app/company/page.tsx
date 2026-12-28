@@ -17,7 +17,6 @@ import {
   DiagonalStaggerItem,
   ElasticPopReveal,
   HorizonSlideReveal,
-  LandingCurtainReveal,
   PageTransition,
   ParallaxImage,
   StaggerGroup,
@@ -70,53 +69,147 @@ const PROCESS_STEPS = [
 export default function CompanyPage() {
   return (
     <PageTransition>
-      {/* Monumental Black-Mix Corporate Headquarters Hero */}
-      <section className="relative min-h-[82svh] sm:min-h-[88vh] flex flex-col justify-end overflow-hidden bg-[#070A0E] text-white">
-        {/* Full-Bleed AI Desk Private Limited Corporate Lobby Backdrop */}
+      {/* Monumental Depth-Layered Company Hero (Matched to Products & Home Heroes) */}
+      <section className="relative min-h-[84svh] sm:min-h-[90vh] flex flex-col justify-between overflow-hidden bg-[#060B11] text-white">
+        <h1 className="sr-only">
+          AI Desk Private Limited &amp; Maxeco Minerals and Coatings — Our Company
+        </h1>
+
+        {/* Layer 0 (z-0): Darkened Atmospheric Ambient Backdrop */}
         <div className="absolute inset-0 z-0">
           <img
             src="/images/aidesk-headquarters.jpg"
-            alt="AI Desk Private Limited Corporate Headquarters Lobby"
+            alt=""
+            aria-hidden="true"
             loading="eager"
             decoding="async"
             fetchPriority="high"
-            className="w-full h-full object-cover object-center brightness-[0.72] contrast-[1.06]"
-          />
-          {/* Balanced Black-Mix Vignettes keeping AIDESK signage crisp and text ultra-legible */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-[#070A0E]/80 via-[#070A0E]/22 to-[#070A0E]"
+            className="w-full h-full object-cover object-center brightness-[0.32] contrast-[1.12] scale-105 blur-[2px]"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#070A0E]/82 via-[#070A0E]/30 to-[#070A0E]/35"
+            className="absolute inset-0 bg-gradient-to-b from-[#060B11]/86 via-[#060B11]/52 to-[#070A0E]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#060B11]/75 via-[#060B11]/25 to-[#060B11]/75"
           />
         </div>
 
-        {/* Hero Foreground Content */}
-        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-10 lg:px-14 pt-36 sm:pt-44 pb-12 sm:pb-16">
-          <LandingCurtainReveal className="max-w-3xl space-y-5">
-            <div className="inline-flex items-center gap-2.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#22C55E]">
-              <span>///</span>
-              <span>OUR COMPANY · ATHURUGIRIYA, SRI LANKA</span>
+        {/* Layer 1 (z-15): Subtle Warm Architectural Glow & Drifting Ground Mist */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] z-[15] overflow-hidden"
+        >
+          <div
+            className="absolute inset-x-0 bottom-[16%] mx-auto w-[82%] max-w-[940px] h-[58%] rounded-full blur-3xl opacity-26"
+            style={{
+              background:
+                'radial-gradient(ellipse at 50% 60%, rgba(226, 173, 106, 0.3) 0%, rgba(34, 197, 94, 0.1) 50%, transparent 78%)',
+            }}
+          />
+          <div className="absolute inset-x-0 bottom-0 h-[70%] opacity-24 mix-blend-screen">
+            <div className="flex w-[200%] h-full animate-mist-slow">
+              <img
+                src="/images/hero-mist.png"
+                alt=""
+                decoding="async"
+                className="w-1/2 h-full object-cover object-bottom"
+              />
+              <img
+                src="/images/hero-mist.png"
+                alt=""
+                decoding="async"
+                className="w-1/2 h-full object-cover object-bottom"
+              />
             </div>
+          </div>
+        </div>
 
-            <h1 className="text-[36px] sm:text-5xl lg:text-[62px] font-normal tracking-[-0.03em] leading-[1.05] text-white">
-              Crafting{' '}
-              <span className="text-[#22C55E]">economical, ecological</span>{' '}
-              &amp; luxurious building solutions.
-            </h1>
+        {/* MAIN MONUMENTAL DEPTH STAGE */}
+        <div className="relative flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-8 pt-28 sm:pt-32 pb-12 sm:pb-16 flex items-center justify-center">
+          {/* Layer 2 (z-20): Enlarged Centered AI Desk Private Limited Headquarters Showcase */}
+          <div className="relative z-20 w-full flex items-center justify-center translate-y-[6%] sm:translate-y-[8%]">
+            <div className="relative w-[94vw] sm:w-[80vw] md:w-[70vw] lg:w-[60vw] max-w-[920px]">
+              {/* Warm Ambient Backlight Halo behind Headquarters Frame */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-4 rounded-3xl blur-3xl opacity-35"
+                style={{
+                  background:
+                    'radial-gradient(ellipse at center, rgba(232, 179, 108, 0.34) 0%, rgba(34, 197, 94, 0.1) 52%, transparent 78%)',
+                }}
+              />
+              {/* Ground Contact Shadow */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-5 inset-x-8 h-12 rounded-full bg-black/95 blur-2xl"
+              />
 
-            <p className="text-sm sm:text-base lg:text-lg text-white/72 leading-relaxed max-w-2xl font-light">
-              {COMPANY_INFO.legalName} bridges modern construction chemistry with
-              responsibly processed natural minerals—trusted by architects, builders,
-              and industrial partners.
-            </p>
-          </LandingCurtainReveal>
+              <ApertureImageReveal className="relative z-10 overflow-hidden border border-white/15 bg-[#070A0E] shadow-[0_36px_90px_rgba(0,0,0,0.92)]">
+                <img
+                  src="/images/aidesk-headquarters.jpg"
+                  alt="AI Desk Private Limited Corporate Headquarters Lobby — Athurugiriya"
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
+                  className="w-full aspect-[16/9.6] object-cover object-center contrast-[1.04]"
+                />
+                {/* Subtle Bottom Inset Caption Bar */}
+                <div className="absolute inset-x-3 bottom-3 sm:inset-x-5 sm:bottom-5 px-4 py-2.5 sm:py-3 bg-[#070A0E]/78 backdrop-blur-md border border-white/12 flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#22C55E]">
+                    /// HEADQUARTERS · ATHURUGIRIYA
+                  </span>
+                  <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-white/75">
+                    {COMPANY_INFO.contact.addressLine1}
+                  </span>
+                </div>
+              </ApertureImageReveal>
+            </div>
+          </div>
+
+          {/* Layer 3 (z-30): Giant Edge-to-Edge COMPANY Typography FORWARD (Positioned Cleanly Above Center Logo) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute inset-x-0 top-[14%] sm:top-[12%] lg:top-[10%] z-30 flex items-center justify-center overflow-hidden px-2"
+          >
+            <BlurScaleReveal>
+              <span className="block font-monument uppercase text-[16vw] sm:text-[15.5vw] lg:text-[14.5vw] xl:text-[215px] leading-[0.84] tracking-[-0.04em] bg-gradient-to-b from-[#F5EFE6] via-[#E8DFD1]/92 to-[#C8B9A6]/36 bg-clip-text text-transparent drop-shadow-[0_14px_38px_rgba(4,10,18,0.75)]">
+                COMPANY
+              </span>
+            </BlurScaleReveal>
+          </div>
+        </div>
+
+        {/* Layer 2.5 (z-25): Delicate Low-Lying Ground Mist Veil */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-16 h-[24%] z-[25] overflow-hidden"
+          style={{
+            maskImage:
+              'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 48%, rgba(0,0,0,0) 100%)',
+            WebkitMaskImage:
+              'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 48%, rgba(0,0,0,0) 100%)',
+          }}
+        >
+          <div className="flex w-[200%] h-full animate-mist-reverse opacity-24 mix-blend-screen">
+            <img
+              src="/images/hero-mist.png"
+              alt=""
+              decoding="async"
+              className="w-1/2 h-full object-cover object-bottom"
+            />
+            <img
+              src="/images/hero-mist.png"
+              alt=""
+              decoding="async"
+              className="w-1/2 h-full object-cover object-bottom"
+            />
+          </div>
         </div>
 
         {/* Bottom Dark Hairline Metric Strip */}
-        <div className="relative z-10 border-t border-white/10 bg-[#070A0E]/80 backdrop-blur-md">
+        <div className="relative z-30 border-t border-white/10 bg-[#070A0E]/88 backdrop-blur-md">
           <div className="max-w-[1440px] mx-auto grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
             {KEY_METRICS.map((m, idx) => (
               <div

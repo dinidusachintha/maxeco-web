@@ -22,6 +22,7 @@ export interface ProductItem {
   category: ProductCategory;
   tagline: string;
   description: string;
+  price?: string;
   image: string;
   highlightsImage?: string;
   availableColors?: ProductColorOption[];
