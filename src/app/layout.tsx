@@ -64,7 +64,7 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakartaSans.variable} ${cormorantGaramond.variable} ${jetBrainsMono.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#1C1B19] selection:bg-[#6DA323]/20 selection:text-[#1E3211]">
+      <body className="min-h-screen flex flex-col bg-white text-[#0E3B25] selection:bg-[#EAF5EC] selection:text-[#0E3B25]">
         <ScrollProgressBar />
         <Navbar />
         <main className="flex-1">{children}</main>

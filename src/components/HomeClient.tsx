@@ -15,11 +15,16 @@ import {
 import { HeroSlideshow } from '@/components/HeroSlideshow';
 import {
   AnimatedCounter,
+  ApertureImageReveal,
+  BlurScaleReveal,
+  DiagonalStaggerItem,
+  ElasticPopReveal,
+  HorizonSlideReveal,
   PageTransition,
   ParallaxImage,
-  Reveal,
+  ScrollScaleContainer,
   StaggerGroup,
-  StaggerItem,
+  TiltCardReveal,
 } from '@/components/MotionPrimitives';
 import { ProductCarousel } from '@/components/ProductCarousel';
 import { ProductModal } from '@/components/ProductModal';
@@ -29,323 +34,331 @@ import {
   INDUSTRIES_SERVED,
   KEY_METRICS,
 } from '@/data/company';
-import { ProductItem } from '@/data/products';
+import { PRODUCTS, ProductItem } from '@/data/products';
 
 export const HomeClient: React.FC = () => {
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
+  const hasFeaturedProducts = PRODUCTS.some((p) => p.featured);
 
   return (
     <PageTransition>
-      {/* Full-Viewport Landing Hero Slideshow */}
+      {/* Hero: Preserved Original Hero Section UI Colours */}
       <HeroSlideshow />
 
-      {/* Section 1: Brand Overview & Parallax Editorial Split */}
-      <section id="overview" className="py-24 sm:py-32 bg-[#FAF9F6] relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      {/* Section 1: Brand Overview — Pure White Canvas + Scale-Lift + Aperture Image Reveal */}
+      <section id="overview" className="py-16 sm:py-24 lg:py-32 bg-white relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             {/* Editorial Copy */}
-            <div className="lg:col-span-6 space-y-7">
-              <Reveal>
-                <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.18em] text-[#6DA323]">
-                  <span className="w-8 h-[1.5px] bg-[#6DA323]" />
+            <div className="lg:col-span-6 space-y-5 sm:space-y-7">
+              <BlurScaleReveal>
+                <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#EAF5EC] border border-[#D8E6DC] text-xs font-mono uppercase tracking-[0.18em] text-[#0E3B25]">
+                  <span className="w-2 h-2 rounded-full bg-[#3FA34D]" />
                   <span>About Maxeco</span>
                 </div>
-              </Reveal>
+              </BlurScaleReveal>
 
-              <Reveal delay={0.08}>
-                <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-light tracking-[-0.02em] leading-[1.14] text-[#1C1B19]">
+              <BlurScaleReveal delay={0.08}>
+                <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-light tracking-[-0.02em] leading-[1.14] text-[#0E3B25]">
                   Elevating modern architecture through{' '}
-                  <span className="font-editorial italic text-[#6DA323] font-normal">
+                  <span className="font-editorial italic text-[#3FA34D] font-normal">
                     ecological luxury
                   </span>
                 </h2>
-              </Reveal>
+              </BlurScaleReveal>
 
-              <Reveal delay={0.14}>
-                <p className="text-base text-[#56493C] leading-relaxed">
+              <BlurScaleReveal delay={0.14}>
+                <p className="text-base text-[#4A6155] leading-relaxed">
                   {COMPANY_INFO.shortAbout}
                 </p>
-              </Reveal>
+              </BlurScaleReveal>
 
-              <Reveal delay={0.18}>
-                <p className="text-[15px] text-[#6F5F4E] leading-relaxed">
+              <BlurScaleReveal delay={0.2}>
+                <p className="text-[15px] text-[#4A6155] leading-relaxed">
                   {COMPANY_INFO.technologyParagraph}
                 </p>
-              </Reveal>
+              </BlurScaleReveal>
 
-              <Reveal delay={0.24}>
-                <div className="pt-2 flex flex-wrap items-center gap-5">
+              <BlurScaleReveal delay={0.26}>
+                <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-5">
                   <Link
                     href="/company"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1C1B19] hover:bg-[#6DA323] text-white text-sm font-medium transition-colors duration-300 group"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#0E3B25] hover:bg-[#3FA34D] text-white text-sm font-medium transition-colors duration-250 group"
                   >
                     <span>Discover Our Story</span>
                     <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Link>
                   <Link
                     href="/brochures"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-[#352E27] hover:text-[#6DA323] transition-colors"
+                    className="inline-flex items-center justify-center gap-2 text-sm font-medium text-[#0E3B25] hover:text-[#3FA34D] transition-colors py-1.5 sm:py-0"
                   >
-                    <FileText className="w-4 h-4 text-[#6DA323]" />
+                    <FileText className="w-4 h-4 text-[#3FA34D]" />
                     <span>Company Profile &amp; Brochures</span>
                   </Link>
                 </div>
-              </Reveal>
+              </BlurScaleReveal>
             </div>
 
-            {/* Parallax Studio Visual */}
+            {/* Aperture Shutter Studio Visual */}
             <div className="lg:col-span-6">
-              <Reveal direction="left" delay={0.12}>
-                <div className="relative">
+              <div className="relative">
+                <ApertureImageReveal delay={0.12}>
                   <ParallaxImage
                     src="/images/company-facility.jpg"
                     alt="Maxeco Architectural Materials R&D Studio"
-                    className="rounded-3xl aspect-[4/3] shadow-[0_30px_70px_-24px_rgba(28,27,25,0.22)]"
+                    className="rounded-3xl aspect-[4/3] border border-[#D8E6DC] shadow-lg"
                   />
-                  {/* Floating Glass Architectural Tag */}
-                  <div className="hidden sm:flex items-center gap-3.5 absolute -bottom-6 -left-6 glass-panel px-5 py-4 rounded-2xl border border-white/75 max-w-xs">
-                    <div className="w-11 h-11 rounded-xl bg-[#E5F2D2] text-[#426616] flex items-center justify-center shrink-0">
-                      <ShieldCheck className="w-5 h-5" />
+                </ApertureImageReveal>
+
+                {/* Floating Crisp White Glass Tag */}
+                <ElasticPopReveal
+                  delay={0.26}
+                  className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-left-6 sm:max-w-xs"
+                >
+                  <div className="flex items-center gap-3.5 glass-panel px-4 sm:px-5 py-3.5 sm:py-4 rounded-2xl border border-[#D8E6DC]">
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#EAF5EC] text-[#0E3B25] flex items-center justify-center shrink-0">
+                      <ShieldCheck className="w-5 h-5 text-[#3FA34D]" />
                     </div>
                     <div>
-                      <p className="text-xs font-mono uppercase tracking-wider text-[#8B7964]">
+                      <p className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[#3FA34D]">
                         Quality Engineered
                       </p>
-                      <p className="text-sm font-medium text-[#1C1B19]">
+                      <p className="text-sm font-medium text-[#0E3B25]">
                         Superior Performance &amp; Lasting Results
                       </p>
                     </div>
                   </div>
-                </div>
-              </Reveal>
+                </ElasticPopReveal>
+              </div>
             </div>
           </div>
 
-          {/* Animated Counter Band */}
-          <StaggerGroup className="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-24 pt-12 border-t border-[#E6E0D6]">
-            {KEY_METRICS.map((metric) => (
-              <StaggerItem
-                key={metric.label}
-                className="p-6 rounded-2xl bg-[#F3F0EA]/70 border border-[#E6E0D6]/80"
-              >
-                <div className="text-4xl sm:text-5xl font-light text-[#1C1B19] tracking-tight">
-                  <AnimatedCounter target={metric.value} suffix={metric.suffix} />
+          {/* Animated Counter Band — Elastic Spring Pop */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6 mt-14 sm:mt-24 pt-10 sm:pt-12 border-t border-[#DCE8DF]">
+            {KEY_METRICS.map((metric, idx) => (
+              <ElasticPopReveal key={metric.label} delay={idx * 0.08}>
+                <div className="h-full p-4 sm:p-6 rounded-2xl bg-[#F4F9F5] border border-[#DCE8DF] hover:border-[#3FA34D] hover:bg-white hover:shadow-md transition-all">
+                  <div className="w-8 h-[2px] bg-[#3FA34D] rounded-full mb-3" />
+                  <div className="text-3xl sm:text-5xl font-light text-[#0A2E1D] tracking-tight">
+                    <AnimatedCounter target={metric.value} suffix={metric.suffix} />
+                  </div>
+                  <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-[#4A6155] font-medium">
+                    {metric.label}
+                  </p>
                 </div>
-                <p className="mt-2 text-xs sm:text-sm text-[#6F5F4E] font-medium">
-                  {metric.label}
-                </p>
-              </StaggerItem>
+              </ElasticPopReveal>
             ))}
-          </StaggerGroup>
-        </div>
-      </section>
-
-      {/* Section 2: Interactive Signature Solutions Slideshow */}
-      <section className="py-24 sm:py-32 bg-[#F3F0EA] bg-arch-grid border-y border-[#E6E0D6]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <Reveal className="max-w-2xl space-y-3">
-              <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.18em] text-[#6DA323]">
-                <span className="w-8 h-[1.5px] bg-[#6DA323]" />
-                <span>Signature Solutions</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-[#1C1B19]">
-                Engineered for every{' '}
-                <span className="font-editorial italic text-[#8B7964]">
-                  architectural surface
-                </span>
-              </h2>
-            </Reveal>
-
-            <Reveal delay={0.1}>
-              <Link
-                href="/products"
-                className="inline-flex items-center gap-2 text-sm font-medium text-[#1C1B19] hover:text-[#6DA323] transition-colors group"
-              >
-                <span>Explore Full Catalogue</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </Reveal>
           </div>
-
-          <Reveal delay={0.14}>
-            <ProductCarousel onSelectProduct={setSelectedProduct} />
-          </Reveal>
         </div>
       </section>
 
-      {/* Section 3: Four Ecological Pillars */}
-      <section className="py-24 sm:py-32 bg-[#FAF9F6]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <Reveal className="max-w-2xl space-y-4 mb-16">
-            <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.18em] text-[#6DA323]">
-              <span className="w-8 h-[1.5px] bg-[#6DA323]" />
+      {/* Section 2: Interactive Signature Solutions — Refined Pale Sage Canvas so White Card Pops */}
+      {hasFeaturedProducts && (
+        <section className="py-16 sm:py-24 lg:py-32 bg-[#E9F3EC] border-y border-[#D3E5D8]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
+              <HorizonSlideReveal from="left" className="max-w-2xl space-y-3">
+                <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.18em] text-[#3FA34D]">
+                  <span className="w-8 h-[2px] bg-[#3FA34D]" />
+                  <span>Signature Solutions</span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-[#0E3B25]">
+                  Engineered for every{' '}
+                  <span className="font-editorial italic text-[#3FA34D]">
+                    architectural surface
+                  </span>
+                </h2>
+              </HorizonSlideReveal>
+
+              <HorizonSlideReveal from="right" delay={0.1}>
+                <Link
+                  href="/products"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#D8E6DC] text-sm font-medium text-[#0E3B25] hover:border-[#3FA34D] hover:text-[#3FA34D] transition-colors group"
+                >
+                  <span>Explore Full Catalogue</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </HorizonSlideReveal>
+            </div>
+
+            <ScrollScaleContainer>
+              <ProductCarousel onSelectProduct={setSelectedProduct} />
+            </ScrollScaleContainer>
+          </div>
+        </section>
+      )}
+
+      {/* Section 3: Four Ecological Pillars — Pure White + 3D Perspective Tilt Cards */}
+      <section className="py-16 sm:py-24 lg:py-32 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          <HorizonSlideReveal from="left" className="max-w-2xl space-y-3 sm:space-y-4 mb-10 sm:mb-16">
+            <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.18em] text-[#3FA34D]">
+              <span className="w-8 h-[2px] bg-[#3FA34D]" />
               <span>The Maxeco Difference</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-[#1C1B19]">
+            <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-[#0E3B25]">
               Where sustainable science meets{' '}
-              <span className="font-editorial italic text-[#6DA323]">
+              <span className="font-editorial italic text-[#3FA34D]">
                 enduring craftsmanship
               </span>
             </h2>
-          </Reveal>
+          </HorizonSlideReveal>
 
-          <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {CORE_PILLARS.map((pillar) => (
-              <StaggerItem
-                key={pillar.number}
-                className="group p-7 rounded-3xl bg-white border border-[#E6E0D6] hover:border-[#6DA323]/60 hover:shadow-[0_20px_50px_-24px_rgba(109,163,35,0.22)] transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="font-mono text-xs text-[#8B7964] px-2.5 py-1 rounded-full bg-[#F3F0EA] group-hover:bg-[#E5F2D2] group-hover:text-[#426616] transition-colors">
-                      {pillar.number}
-                    </span>
-                    <Leaf className="w-4 h-4 text-[#D1C7B8] group-hover:text-[#6DA323] transition-colors" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            {CORE_PILLARS.map((pillar, idx) => (
+              <TiltCardReveal key={pillar.number} delay={idx * 0.08} className="h-full">
+                <div className="group h-full p-6 sm:p-7 rounded-3xl bg-[#F5FAF6] border border-[#DCE8DF] hover:bg-white hover:border-[#0A2E1D] hover:-translate-y-1 hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between mb-6">
+                      <span className="font-mono text-xs text-[#0A2E1D] px-3 py-1 rounded-full bg-white border border-[#DCE8DF] group-hover:bg-[#0A2E1D] group-hover:text-white group-hover:border-[#0A2E1D] transition-colors">
+                        {pillar.number}
+                      </span>
+                      <Leaf className="w-4 h-4 text-[#3FA34D]" />
+                    </div>
+                    <h3 className="text-lg font-medium text-[#0A2E1D] mb-3">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-sm text-[#4A6155] leading-relaxed">
+                      {pillar.description}
+                    </p>
                   </div>
-                  <h3 className="text-lg font-medium text-[#1C1B19] mb-3">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-sm text-[#56493C] leading-relaxed">
-                    {pillar.description}
-                  </p>
+                  <div className="mt-6 h-[2.5px] w-10 bg-[#CFE2D4] group-hover:w-full group-hover:bg-[#3FA34D] transition-all duration-400 rounded-full" />
                 </div>
-                <div className="mt-6 h-[2px] w-10 bg-[#E6E0D6] group-hover:w-full group-hover:bg-[#6DA323] transition-all duration-500 rounded-full" />
-              </StaggerItem>
+              </TiltCardReveal>
             ))}
-          </StaggerGroup>
+          </div>
         </div>
       </section>
 
-      {/* Section 4: High-Purity Industrial Minerals Feature Band */}
-      <section className="py-24 sm:py-32 bg-[#1A2017] text-[#FAF9F6] relative overflow-hidden">
-        <div className="absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full bg-[#6DA323]/10 blur-3xl pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      {/* Section 4: High-Purity Industrial Minerals — Deep Executive Forest Green (#0A2E1D) */}
+      <section className="py-16 sm:py-24 lg:py-32 bg-[#0A2E1D] text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
-              <Reveal>
-                <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.18em] text-[#8BC04A]">
+              <BlurScaleReveal>
+                <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-mono uppercase tracking-[0.18em] text-[#6BD078]">
                   <Gem className="w-3.5 h-3.5" />
                   <span>Industrial Minerals Division</span>
                 </div>
-              </Reveal>
+              </BlurScaleReveal>
 
-              <Reveal delay={0.08}>
+              <HorizonSlideReveal from="left" delay={0.08}>
                 <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-light leading-[1.15]">
                   Responsibly mined{' '}
-                  <span className="font-editorial italic text-[#CCE5AA]">
+                  <span className="font-editorial italic text-[#6BD078]">
                     Dolomite, Calcite, Feldspar &amp; Clay
                   </span>
                 </h2>
-              </Reveal>
+              </HorizonSlideReveal>
 
-              <Reveal delay={0.14}>
-                <p className="text-[15px] text-[#D1C7B8] leading-relaxed">
+              <BlurScaleReveal delay={0.14}>
+                <p className="text-[15px] text-white/80 leading-relaxed">
                   {COMPANY_INFO.mineralsParagraph}
                 </p>
-              </Reveal>
+              </BlurScaleReveal>
 
-              <Reveal delay={0.2}>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-                  {['Dolomite', 'Calcite', 'Feldspar', 'Natural Clay'].map((mineral) => (
-                    <div
-                      key={mineral}
-                      className="px-4 py-3 rounded-xl bg-white/6 backdrop-blur-md border border-white/12 text-center"
-                    >
-                      <p className="text-sm font-medium text-[#FAF9F6]">{mineral}</p>
-                      <p className="text-[10px] font-mono uppercase text-[#8BC04A] mt-0.5">
-                        High Purity
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </Reveal>
+              <StaggerGroup className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2" staggerDelay={0.07}>
+                {['Dolomite', 'Calcite', 'Feldspar', 'Natural Clay'].map((mineral) => (
+                  <DiagonalStaggerItem
+                    key={mineral}
+                    className="px-4 py-3 rounded-2xl glass-card-dark text-center hover:border-[#6BD078] transition-colors"
+                  >
+                    <p className="text-sm font-medium text-white">{mineral}</p>
+                    <p className="text-[10px] font-mono uppercase text-[#6BD078] mt-0.5">
+                      High Purity
+                    </p>
+                  </DiagonalStaggerItem>
+                ))}
+              </StaggerGroup>
 
-              <Reveal delay={0.24}>
+              <ElasticPopReveal delay={0.2}>
                 <div className="pt-3">
                   <Link
                     href="/products?category=Industrial%20Minerals"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#6DA323] hover:bg-[#558418] text-white text-sm font-medium transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#3FA34D] hover:bg-white hover:text-[#0E3B25] text-white text-sm font-medium transition-colors"
                   >
                     <span>Explore Mineral Specifications</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </Link>
                 </div>
-              </Reveal>
+              </ElasticPopReveal>
             </div>
 
             <div className="lg:col-span-6">
-              <Reveal direction="left" delay={0.14}>
+              <ApertureImageReveal delay={0.14}>
                 <ParallaxImage
                   src="/images/prod-minerals.jpg"
                   alt="High-Purity Dolomite, Calcite, Feldspar, and Natural Clay"
-                  className="rounded-3xl aspect-[4/3] border border-white/10 shadow-2xl"
+                  className="rounded-3xl aspect-[4/3] border border-white/15 shadow-2xl"
                 />
-              </Reveal>
+              </ApertureImageReveal>
             </div>
           </div>
 
-          {/* Industries Served Sub-Row */}
-          <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-20 pt-14 border-t border-white/10">
+          {/* Industries Served Sub-Row — Diagonal Glass Cascade */}
+          <StaggerGroup
+            className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mt-14 sm:mt-20 pt-10 sm:pt-14 border-t border-white/15"
+            staggerDelay={0.1}
+          >
             {INDUSTRIES_SERVED.map((sector) => (
-              <StaggerItem
+              <DiagonalStaggerItem
                 key={sector.id}
-                className="p-6 rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/10 hover:border-[#8BC04A]/40 transition-colors"
+                className="p-6 rounded-2xl glass-card-dark hover:border-[#6BD078] transition-colors"
               >
-                <div className="flex items-center gap-2.5 text-[#8BC04A] text-xs font-mono uppercase tracking-wider mb-3">
+                <div className="flex items-center gap-2.5 text-[#6BD078] text-xs font-mono uppercase tracking-wider mb-3">
                   <Building2 className="w-3.5 h-3.5" />
                   <span>{sector.subtitle}</span>
                 </div>
                 <h3 className="text-xl font-medium text-white mb-2">{sector.title}</h3>
-                <p className="text-sm text-[#B8B2A6] leading-relaxed">
+                <p className="text-sm text-white/75 leading-relaxed">
                   {sector.description}
                 </p>
-              </StaggerItem>
+              </DiagonalStaggerItem>
             ))}
           </StaggerGroup>
         </div>
       </section>
 
-      {/* Section 5: Architectural CTA Banner */}
-      <section className="py-24 bg-[#FAF9F6]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <Reveal>
-            <div className="rounded-[32px] p-10 sm:p-14 lg:p-16 bg-gradient-to-br from-[#F3F0EA] via-[#FAF9F6] to-[#E5F2D2]/50 border border-[#E6E0D6] flex flex-col lg:flex-row lg:items-center justify-between gap-10">
+      {/* Section 5: Architectural CTA Banner — Pure White Elevated Card on Soft Botanical Mist */}
+      <section className="py-16 sm:py-24 bg-[#F2F7F3] border-t border-[#DCE8DF]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          <ElasticPopReveal>
+            <div className="rounded-3xl sm:rounded-[34px] p-6 sm:p-12 lg:p-16 bg-white border border-[#D3E5D8] shadow-[0_24px_60px_-28px_rgba(10,46,29,0.16)] flex flex-col lg:flex-row lg:items-center justify-between gap-7 sm:gap-10">
               <div className="max-w-2xl space-y-4">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E6E0D6] text-xs font-mono uppercase tracking-wider text-[#6DA323]">
-                  <Award className="w-3.5 h-3.5" />
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E9F3EC] border border-[#D3E5D8] text-xs font-mono uppercase tracking-wider text-[#0A2E1D]">
+                  <Award className="w-3.5 h-3.5 text-[#3FA34D]" />
                   <span>Trusted Project Partner</span>
                 </div>
-                <h2 className="text-3xl sm:text-4xl font-light text-[#1C1B19] leading-tight">
+                <h2 className="text-2xl sm:text-4xl font-light text-[#0A2E1D] leading-tight">
                   Ready to specify{' '}
-                  <span className="font-editorial italic text-[#6DA323]">
+                  <span className="font-editorial italic text-[#3FA34D]">
                     Maxeco solutions
                   </span>{' '}
                   for your next project?
                 </h2>
-                <p className="text-sm sm:text-base text-[#56493C] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#4A6155] leading-relaxed">
                   Request tailored architectural samples, bulk mineral pricing, or technical
                   specifications directly from our engineering and sales advisors.
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-3 shrink-0">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 shrink-0 w-full lg:w-auto">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#1C1B19] hover:bg-[#6DA323] text-white text-sm font-medium transition-colors duration-300"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#0A2E1D] hover:bg-[#3FA34D] text-white text-sm font-medium transition-colors duration-250"
                 >
                   <span>Contact Our Team</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/brochures"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white hover:border-[#6DA323] border border-[#D1C7B8] text-[#1C1B19] text-sm font-medium transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#F4F9F5] hover:bg-[#E9F3EC] border border-[#D3E5D8] text-[#0A2E1D] text-sm font-medium transition-colors"
                 >
                   <span>View Brochures</span>
                 </Link>
               </div>
             </div>
-          </Reveal>
+          </ElasticPopReveal>
         </div>
       </section>
 

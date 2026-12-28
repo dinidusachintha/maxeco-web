@@ -24,7 +24,7 @@ export const Reveal: React.FC<RevealProps> = ({
   children,
   className = '',
   delay = 0,
-  duration = 0.72,
+  duration = 0.65,
   direction = 'up',
   distance = 28,
 }) => {
@@ -48,6 +48,150 @@ export const Reveal: React.FC<RevealProps> = ({
     </motion.div>
   );
 };
+
+/* 1. Landing Curtain Reveal — crisp masked clip-path (no blur) */
+export const LandingCurtainReveal: React.FC<{
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}> = ({ children, className = '', delay = 0 }) => (
+  <motion.div
+    initial={{
+      y: 26,
+      clipPath: 'inset(0% 0% 100% 0%)',
+    }}
+    animate={{
+      y: 0,
+      clipPath: 'inset(0% 0% 0% 0%)',
+    }}
+    transition={{ duration: 0.78, delay, ease: ARCHITECTURAL_EASE }}
+    className={className}
+  >
+    {children}
+  </motion.div>
+);
+
+/* 2. Crisp Scale-Lift Reveal — sharp geometric rise (no blur wash) */
+export const BlurScaleReveal: React.FC<{
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}> = ({ children, className = '', delay = 0 }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 26, scale: 0.96 }}
+    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+    viewport={{ once: true, amount: 0.16 }}
+    transition={{ duration: 0.68, delay, ease: ARCHITECTURAL_EASE }}
+    className={className}
+  >
+    {children}
+  </motion.div>
+);
+
+/* 3. Horizontal Architectural Glide — left or right lateral slide */
+export const HorizonSlideReveal: React.FC<{
+  children: React.ReactNode;
+  className?: string;
+  from?: 'left' | 'right';
+  delay?: number;
+}> = ({ children, className = '', from = 'left', delay = 0 }) => (
+  <motion.div
+    initial={{ opacity: 0, x: from === 'left' ? -48 : 48 }}
+    whileInView={{ opacity: 1, x: 0 }}
+    viewport={{ once: true, amount: 0.16 }}
+    transition={{ duration: 0.72, delay, ease: ARCHITECTURAL_EASE }}
+    className={className}
+  >
+    {children}
+  </motion.div>
+);
+
+/* 4. 3D Perspective Tilt Card Reveal — crisp architectural card unfold */
+export const TiltCardReveal: React.FC<{
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}> = ({ children, className = '', delay = 0 }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 34, rotateX: 14, scale: 0.95 }}
+    whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+    viewport={{ once: true, amount: 0.15 }}
+    transition={{
+      duration: 0.68,
+      delay,
+      ease: ARCHITECTURAL_EASE,
+    }}
+    style={{ transformPerspective: 1000 }}
+    className={className}
+  >
+    {children}
+  </motion.div>
+);
+
+/* 5. Aperture Shutter Image Reveal — expanding geometric window mask */
+export const ApertureImageReveal: React.FC<{
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}> = ({ children, className = '', delay = 0 }) => (
+  <motion.div
+    initial={{
+      clipPath: 'inset(10% 10% 10% 10% round 28px)',
+      scale: 0.96,
+    }}
+    whileInView={{
+      clipPath: 'inset(0% 0% 0% 0% round 24px)',
+      scale: 1,
+    }}
+    viewport={{ once: true, amount: 0.18 }}
+    transition={{ duration: 0.88, delay, ease: ARCHITECTURAL_EASE }}
+    className={className}
+  >
+    {children}
+  </motion.div>
+);
+
+/* 6. Scroll-Linked Elevation Container — crisp scroll scale (always full opacity, no fade) */
+export const ScrollScaleContainer: React.FC<{
+  children: React.ReactNode;
+  className?: string;
+}> = ({ children, className = '' }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'center center'],
+  });
+  const scale = useTransform(scrollYProgress, [0, 1], [0.95, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [28, 0]);
+
+  return (
+    <motion.div ref={ref} style={{ scale, y }} className={className}>
+      {children}
+    </motion.div>
+  );
+};
+
+/* 7. Elastic Spring Pop — lively spring entrance for CTAs & stat tiles */
+export const ElasticPopReveal: React.FC<{
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}> = ({ children, className = '', delay = 0 }) => (
+  <motion.div
+    initial={{ opacity: 0, scale: 0.9, y: 22 }}
+    whileInView={{ opacity: 1, scale: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.18 }}
+    transition={{
+      type: 'spring',
+      stiffness: 210,
+      damping: 22,
+      delay,
+    }}
+    className={className}
+  >
+    {children}
+  </motion.div>
+);
 
 export const StaggerGroup: React.FC<{
   children: React.ReactNode;
@@ -78,11 +222,32 @@ export const StaggerItem: React.FC<{
 }> = ({ children, className = '' }) => (
   <motion.div
     variants={{
-      hidden: { opacity: 0, y: 24 },
+      hidden: { opacity: 0, y: 22 },
       visible: {
         opacity: 1,
         y: 0,
-        transition: { duration: 0.65, ease: ARCHITECTURAL_EASE },
+        transition: { duration: 0.6, ease: ARCHITECTURAL_EASE },
+      },
+    }}
+    className={className}
+  >
+    {children}
+  </motion.div>
+);
+
+export const DiagonalStaggerItem: React.FC<{
+  children: React.ReactNode;
+  className?: string;
+}> = ({ children, className = '' }) => (
+  <motion.div
+    variants={{
+      hidden: { opacity: 0, x: -24, y: 18, scale: 0.96 },
+      visible: {
+        opacity: 1,
+        x: 0,
+        y: 0,
+        scale: 1,
+        transition: { duration: 0.64, ease: ARCHITECTURAL_EASE },
       },
     }}
     className={className}
@@ -102,7 +267,7 @@ export const ScrollProgressBar: React.FC = () => {
   return (
     <motion.div
       style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#8B7964] via-[#6DA323] to-[#8BC04A] origin-left z-[70] pointer-events-none"
+      className="fixed top-0 left-0 right-0 h-[3px] bg-[#3FA34D] origin-left z-[70] pointer-events-none"
     />
   );
 };
@@ -171,9 +336,9 @@ export const AnimatedCounter: React.FC<{
 
 export const PageTransition: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <motion.div
-    initial={{ opacity: 0, y: 12 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.48, ease: ARCHITECTURAL_EASE }}
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    transition={{ duration: 0.35, ease: ARCHITECTURAL_EASE }}
   >
     {children}
   </motion.div>
