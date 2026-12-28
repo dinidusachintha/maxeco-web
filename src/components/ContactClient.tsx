@@ -114,12 +114,18 @@ export const ContactClient: React.FC = () => {
                       <p className="text-xs font-mono uppercase tracking-wider text-white/55">
                         Phone &amp; Sales Hotline
                       </p>
-                      <p className="text-sm font-medium text-white mt-0.5">
+                      <a
+                        href={`tel:${COMPANY_INFO.contact.phone.replace(/\s+/g, '')}`}
+                        className="block text-sm font-medium text-white hover:text-[#4ADE80] transition-colors mt-0.5"
+                      >
                         {COMPANY_INFO.contact.phone}
-                      </p>
-                      <p className="text-sm text-white/75">
-                        Hotline: {COMPANY_INFO.contact.hotline}
-                      </p>
+                      </a>
+                      {COMPANY_INFO.contact.hotline &&
+                        COMPANY_INFO.contact.hotline !== COMPANY_INFO.contact.phone && (
+                          <p className="text-sm text-white/75">
+                            Hotline: {COMPANY_INFO.contact.hotline}
+                          </p>
+                        )}
                     </div>
                   </div>
 
@@ -131,12 +137,18 @@ export const ContactClient: React.FC = () => {
                       <p className="text-xs font-mono uppercase tracking-wider text-white/55">
                         Email
                       </p>
-                      <p className="text-sm font-medium text-white mt-0.5">
+                      <a
+                        href={`mailto:${COMPANY_INFO.contact.email}`}
+                        className="block text-sm font-medium text-white hover:text-[#4ADE80] transition-colors mt-0.5"
+                      >
                         {COMPANY_INFO.contact.email}
-                      </p>
-                      <p className="text-sm text-white/75">
-                        Sales: {COMPANY_INFO.contact.salesEmail}
-                      </p>
+                      </a>
+                      {COMPANY_INFO.contact.salesEmail &&
+                        COMPANY_INFO.contact.salesEmail !== COMPANY_INFO.contact.email && (
+                          <p className="text-sm text-white/75">
+                            Sales: {COMPANY_INFO.contact.salesEmail}
+                          </p>
+                        )}
                     </div>
                   </div>
 

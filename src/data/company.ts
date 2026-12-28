@@ -45,12 +45,12 @@ export const COMPANY_INFO = {
   partnershipParagraph:
     'At Maxeco Minerals and Coatings Pvt Ltd, we strive to be a partner you can trust, delivering products and services that surpass expectations. Our passion for innovation, customer satisfaction, and ecological responsibility sets us apart as a leader in the industry. Whether you are involved in construction, animal feed, or mineral-related sectors, we look forward to collaborating with you and providing tailored solutions to meet your unique requirements.',
   contact: {
-    phone: '+94 11 200 0000',
-    hotline: '+94 77 000 0000',
-    email: 'info@maxecominerals.com',
-    salesEmail: 'sales@maxecominerals.com',
-    addressLine1: 'Maxeco Minerals and Coatings Pvt Ltd',
-    addressLine2: 'Industrial Estate & Head Office (Update Your Real Address)',
+    phone: '+94 72 4000 360',
+    hotline: '+94 72 4000 360',
+    email: 'universalaidesk@gmail.com',
+    salesEmail: 'universalaidesk@gmail.com',
+    addressLine1: 'AI Desk Private Limited',
+    addressLine2: 'Athurugiriya',
     workingHours: 'Monday – Saturday, 8:30 AM – 5:30 PM',
   },
 };

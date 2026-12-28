@@ -5,10 +5,18 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, FileText, Leaf, Package, Search, SlidersHorizontal, X } from 'lucide-react';
+import {
+  ArrowUpRight,
+  FileText,
+  Leaf,
+  Package,
+  Search,
+  SlidersHorizontal,
+  X,
+} from 'lucide-react';
 import {
   ARCHITECTURAL_EASE,
-  ElasticPopReveal,
+  BlurScaleReveal,
   PageTransition,
 } from '@/components/MotionPrimitives';
 import { OptimizedImage } from '@/components/OptimizedImage';
@@ -23,6 +31,12 @@ const ProductModal = dynamic(
   () => import('@/components/ProductModal').then((m) => m.ProductModal),
   { ssr: false }
 );
+
+function getCutoutSrc(imagePath: string): string {
+  const match = imagePath.match(/^\/images\/products\/([^/]+)\.(jpg|jpeg|png)$/i);
+  if (!match) return imagePath;
+  return `/images/products/cutouts/${match[1]}.png`;
+}
 
 export const ProductsClient: React.FC = () => {
   const searchParams = useSearchParams();
@@ -52,16 +66,27 @@ export const ProductsClient: React.FC = () => {
     }
   }, [searchParams]);
 
-  const handleCategoryChange = (category: 'All' | ProductCategory) => {
-    setSelectedCategory(category);
-    if (category === 'All') {
-      router.replace('/products', { scroll: false });
-    } else {
-      router.replace(`/products?category=${encodeURIComponent(category)}`, {
-        scroll: false,
-      });
+  const handleCategoryChange = useCallback(
+    (category: 'All' | ProductCategory) => {
+      setSelectedCategory(category);
+      if (category === 'All') {
+        router.replace('/products', { scroll: false });
+      } else {
+        router.replace(`/products?category=${encodeURIComponent(category)}`, {
+          scroll: false,
+        });
+      }
+    },
+    [router]
+  );
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { All: PRODUCTS.length };
+    for (const p of PRODUCTS) {
+      counts[p.category] = (counts[p.category] || 0) + 1;
     }
-  };
+    return counts;
+  }, []);
 
   const filteredProducts = useMemo(() => {
     const trimmed = deferredQuery.trim().toLowerCase();
@@ -81,44 +106,123 @@ export const ProductsClient: React.FC = () => {
 
   return (
     <PageTransition>
-      {/* Monumental Depth-Layered Products Hero */}
-      <section className="relative min-h-[82svh] sm:min-h-[88vh] pt-24 sm:pt-28 pb-16 sm:pb-20 flex items-center justify-center overflow-hidden bg-[#040E1A] text-white">
-        <h1 className="sr-only">Maxeco Products — Architectural Finishes &amp; High-Purity Minerals</h1>
+      {/* Monumental Depth-Layered Products Hero (Synced with Home Hero) */}
+      <section className="relative min-h-[82svh] sm:min-h-[88vh] pt-24 sm:pt-28 pb-16 sm:pb-20 flex items-center justify-center overflow-hidden bg-[#060B11] text-white">
+        <h1 className="sr-only">
+          Maxeco Products — Architectural Finishes &amp; High-Purity Minerals
+        </h1>
 
-        {/* Layer 0: Twilight Architectural Backdrop */}
+        {/* Layer 0 (z-0): Darkened Floodlit Twilight Site Backdrop */}
         <div className="absolute inset-0 z-0">
           <img
-            src="/images/hero-cinematic-bg.jpg"
-            alt="Architectural dusk showcase backdrop"
+            src="/images/hero-site-bg.jpg"
+            alt="Twilight architectural construction site backdrop"
             loading="eager"
             decoding="async"
             fetchPriority="high"
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover object-center brightness-[0.52] contrast-[1.08]"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#040E1A]/75 via-[#07172B]/30 to-[#040E1A]/92" />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-[#060B11]/82 via-[#060B11]/48 to-[#0B0F14]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#060B11]/65 via-[#060B11]/20 to-[#060B11]/65"
+          />
         </div>
 
-        {/* Layer 1 (z-20): Enlarged Centered Product Centerpiece */}
-        <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-center translate-y-[6%] sm:translate-y-[8%]">
+        {/* Layer 1 (z-15): Subtle Volumetric Ground Mist Behind Products */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] z-[15] overflow-hidden"
+        >
+          <div
+            className="absolute inset-x-0 bottom-[14%] mx-auto w-[80%] max-w-[900px] h-[58%] rounded-full blur-3xl opacity-22"
+            style={{
+              background:
+                'radial-gradient(ellipse at 50% 60%, rgba(242, 184, 102, 0.28) 0%, rgba(180, 110, 44, 0.1) 48%, transparent 78%)',
+            }}
+          />
+          <div className="absolute inset-x-0 bottom-0 h-[72%] opacity-25 mix-blend-screen">
+            <div className="flex w-[200%] h-full animate-mist-slow">
+              <img
+                src="/images/hero-mist.png"
+                alt=""
+                decoding="async"
+                className="w-1/2 h-full object-cover object-bottom"
+              />
+              <img
+                src="/images/hero-mist.png"
+                alt=""
+                decoding="async"
+                className="w-1/2 h-full object-cover object-bottom"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Layer 2 (z-20): Enlarged Centered Product Centerpiece */}
+        <div className="relative z-20 w-full max-w-[1440px] mx-auto px-4 sm:px-8 flex items-center justify-center translate-y-[6%] sm:translate-y-[8%]">
           <div className="relative flex items-center justify-center">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-4 w-[78%] max-w-[740px] h-14 sm:h-16 rounded-full bg-black/85 blur-2xl"
+              className="pointer-events-none absolute bottom-10 w-[62%] max-w-[580px] h-40 rounded-full blur-3xl opacity-30"
+              style={{
+                background:
+                  'radial-gradient(ellipse at center, rgba(255, 224, 178, 0.28) 0%, rgba(16, 28, 42, 0.08) 60%, transparent 80%)',
+              }}
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-3 w-[72%] max-w-[660px] h-12 rounded-full bg-black/95 blur-xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-5 w-[84%] max-w-[780px] h-16 rounded-full bg-[#04080E]/90 blur-2xl"
             />
             <motion.img
               src="/images/hero-products-cutout.png"
               alt="Maxeco architectural coatings, tile adhesives, and industrial mineral products"
               loading="eager"
               decoding="async"
+              fetchPriority="high"
               initial={{ opacity: 0, y: 34, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.9, delay: 0.14, ease: ARCHITECTURAL_EASE }}
-              className="relative z-10 w-[94vw] sm:w-[78vw] md:w-[68vw] lg:w-[58vw] max-w-[880px] h-auto object-contain drop-shadow-[0_28px_40px_rgba(0,0,0,0.88)]"
+              className="relative z-10 w-[94vw] sm:w-[78vw] md:w-[68vw] lg:w-[58vw] max-w-[880px] h-auto object-contain brightness-[1.03] contrast-[1.08] saturate-[1.04] drop-shadow-[0_30px_44px_rgba(0,0,0,0.96)]"
             />
           </div>
         </div>
 
-        {/* Layer 2 (z-30): Giant Edge-to-Edge PRODUCTS Typography FORWARD in Front */}
+        {/* Layer 2.5 (z-25): Delicate Low-Lying Ground Mist Veil */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[26%] z-[25] overflow-hidden"
+          style={{
+            maskImage:
+              'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.45) 48%, rgba(0,0,0,0) 100%)',
+            WebkitMaskImage:
+              'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.45) 48%, rgba(0,0,0,0) 100%)',
+          }}
+        >
+          <div className="flex w-[200%] h-full animate-mist-reverse opacity-26 mix-blend-screen">
+            <img
+              src="/images/hero-mist.png"
+              alt=""
+              decoding="async"
+              className="w-1/2 h-full object-cover object-bottom"
+            />
+            <img
+              src="/images/hero-mist.png"
+              alt=""
+              decoding="async"
+              className="w-1/2 h-full object-cover object-bottom"
+            />
+          </div>
+        </div>
+
+        {/* Layer 3 (z-30): Giant Edge-to-Edge PRODUCTS Typography FORWARD in Front */}
         <div
           aria-hidden="true"
           className="pointer-events-none select-none absolute inset-0 z-30 flex items-center justify-center overflow-hidden px-2 -translate-y-[8%] sm:-translate-y-[10%]"
@@ -127,65 +231,97 @@ export const ProductsClient: React.FC = () => {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, ease: ARCHITECTURAL_EASE }}
-            className="font-monument uppercase text-[16vw] sm:text-[15.5vw] lg:text-[14.5vw] xl:text-[215px] leading-[0.84] tracking-[-0.04em] bg-gradient-to-b from-white via-white/92 to-white/45 bg-clip-text text-transparent drop-shadow-[0_14px_38px_rgba(4,14,26,0.65)]"
+            className="font-monument uppercase text-[16vw] sm:text-[15.5vw] lg:text-[14.5vw] xl:text-[215px] leading-[0.84] tracking-[-0.04em] bg-gradient-to-b from-[#F5EFE6] via-[#E8DFD1]/92 to-[#C8B9A6]/40 bg-clip-text text-transparent drop-shadow-[0_14px_38px_rgba(4,10,18,0.7)]"
           >
             PRODUCTS
           </motion.span>
         </div>
       </section>
 
-      {/* Main Catalogue Canvas with Overlapping Floating Filter Dock */}
-      <section className="pb-16 sm:pb-24 bg-[#F4F7FA]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          {/* Overlapping Floating Glass Filter & Search Bar */}
+      {/* Main Dark Obsidian Architectural Catalogue Canvas */}
+      <section className="py-14 sm:py-20 lg:py-24 bg-[#0B0F14] text-white border-t border-white/10">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14">
+          {/* Editorial Section Intro */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-12">
+            <BlurScaleReveal className="space-y-3 max-w-2xl">
+              <div className="inline-flex items-center gap-2.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#22C55E]">
+                <span>///</span>
+                <span>OFFICIAL CATALOGUE</span>
+              </div>
+              <h2 className="text-[34px] sm:text-5xl lg:text-[54px] font-normal tracking-[-0.03em] leading-[1.06] text-white">
+                Architectural finishes &amp;{' '}
+                <span className="text-[#22C55E]">mineral systems.</span>
+              </h2>
+            </BlurScaleReveal>
+
+            <BlurScaleReveal delay={0.1}>
+              <div className="font-mono text-xs text-white/55 tracking-[0.14em] uppercase">
+                <span className="text-white">{filteredProducts.length}</span> of{' '}
+                <span>{PRODUCTS.length}</span> solutions
+              </div>
+            </BlurScaleReveal>
+          </div>
+
+          {/* Sticky Dark Glass Filter & Search Bar */}
           {PRODUCTS.length > 0 && (
-            <div className="sticky top-[70px] sm:top-[84px] z-30 -mt-9 mb-10 rounded-2xl glass-subbar border border-[#E2E8F0] p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
-              {/* Category Pills */}
-              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0 snap-x">
-                <SlidersHorizontal className="w-4 h-4 text-[#16A34A] shrink-0 mr-1" />
+            <div className="sticky top-[74px] sm:top-[84px] z-30 mb-10 bg-[#0D141D]/92 backdrop-blur-xl border border-white/12 p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)]">
+              {/* Category Filter Buttons (Isolated Stacking Context — Bug Fixed) */}
+              <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0 snap-x">
+                <SlidersHorizontal className="w-4 h-4 text-[#22C55E] shrink-0 mr-1.5" />
                 {PRODUCT_CATEGORIES.map((category) => {
                   const active = selectedCategory === category;
+                  const count = categoryCounts[category] ?? 0;
                   return (
                     <button
                       key={category}
                       type="button"
                       onClick={() => handleCategoryChange(category)}
-                      className={`relative shrink-0 snap-start px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                      aria-pressed={active}
+                      className={`relative isolate shrink-0 snap-start px-3.5 sm:px-4 py-2 text-xs sm:text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer border ${
                         active
-                          ? 'text-white'
-                          : 'text-[#07172B] hover:bg-[#E2E8F0]/60 bg-[#F4F7FA]'
+                          ? 'text-[#040E1A] border-[#22C55E]'
+                          : 'text-white/75 hover:text-white bg-white/[0.03] hover:bg-white/[0.08] border-white/10'
                       }`}
                     >
                       {active && (
                         <motion.span
                           layoutId="product-filter-pill"
-                          transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                          className="absolute inset-0 rounded-full bg-[#07172B] -z-10"
+                          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                          className="absolute inset-0 bg-[#22C55E] z-0"
                         />
                       )}
-                      {category}
+                      <span className="relative z-10 inline-flex items-center gap-2">
+                        <span>{category}</span>
+                        <span
+                          className={`font-mono text-[10px] ${
+                            active ? 'text-[#040E1A]/80' : 'text-white/40'
+                          }`}
+                        >
+                          {count < 10 ? `0${count}` : count}
+                        </span>
+                      </span>
                     </button>
                   );
                 })}
               </div>
 
-              {/* Search Input */}
-              <div className="relative w-full lg:w-72">
-                <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              {/* Dark Architectural Search Input */}
+              <div className="relative w-full lg:w-72 xl:w-80 shrink-0">
+                <Search className="w-4 h-4 text-white/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search products or codes..."
+                  placeholder="Search products or SKU..."
                   aria-label="Search products"
-                  className="w-full pl-10 pr-9 py-2.5 rounded-full bg-[#F4F7FA] border border-[#CBD5E1] text-base sm:text-sm text-[#07172B] placeholder:text-[#64748B] focus:outline-none focus:border-[#07172B] focus:bg-white transition-colors"
+                  className="w-full pl-10 pr-9 py-2.5 bg-white/[0.04] border border-white/12 text-base sm:text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#22C55E]/70 focus:bg-white/[0.07] transition-colors"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery('')}
                     aria-label="Clear search"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#07172B] cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-white/50 hover:text-white cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -195,212 +331,220 @@ export const ProductsClient: React.FC = () => {
           )}
 
           {PRODUCTS.length === 0 ? (
-            <div className="pt-12">
-              <ElasticPopReveal>
-                <div className="py-20 px-6 sm:px-12 text-center rounded-3xl bg-white border border-[#E2E8F0] max-w-3xl mx-auto space-y-5">
-                  <div className="w-14 h-14 rounded-2xl bg-[#ECFDF3] text-[#16A34A] flex items-center justify-center mx-auto">
-                    <Package className="w-6 h-6" />
-                  </div>
-                  <div className="space-y-2">
-                    <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#16A34A]">
-                      Catalogue Updating
-                    </p>
-                    <h2 className="text-2xl sm:text-3xl font-light text-[#07172B]">
-                      Our official product lineup is{' '}
-                      <span className="font-editorial italic text-[#16A34A]">
-                        coming soon
-                      </span>
-                    </h2>
-                    <p className="text-sm sm:text-base text-[#475569] max-w-xl mx-auto leading-relaxed">
-                      We are curating our updated architectural coatings and industrial
-                      mineral catalogue. Reach out to our team for current product
-                      availability, technical specifications, or tailored quotations.
-                    </p>
-                  </div>
-                  <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-                    <Link
-                      href="/contact"
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#07172B] hover:bg-[#16A34A] text-white text-sm font-medium transition-colors"
-                    >
-                      <span>Contact Sales Team</span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </Link>
-                    <Link
-                      href="/brochures"
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F4F7FA] border border-[#CBD5E1] text-[#07172B] text-sm font-medium transition-colors"
-                    >
-                      <FileText className="w-4 h-4 text-[#16A34A]" />
-                      <span>View Brochures</span>
-                    </Link>
-                  </div>
-                </div>
-              </ElasticPopReveal>
+            <div className="py-20 px-6 sm:px-12 text-center bg-[#0D141D] border border-white/12 max-w-3xl mx-auto space-y-5">
+              <div className="w-14 h-14 bg-[#22C55E]/10 border border-[#22C55E]/30 text-[#22C55E] flex items-center justify-center mx-auto">
+                <Package className="w-6 h-6" />
+              </div>
+              <div className="space-y-2">
+                <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#22C55E]">
+                  /// CATALOGUE UPDATING
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-normal text-white">
+                  Our official product lineup is coming soon
+                </h2>
+              </div>
+              <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-medium transition-colors"
+                >
+                  <span>Contact Sales Team</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/brochures"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-white/[0.05] border border-white/12 text-white text-sm font-medium transition-colors"
+                >
+                  <FileText className="w-4 h-4 text-[#22C55E]" />
+                  <span>View Brochures</span>
+                </Link>
+              </div>
+            </div>
+          ) : filteredProducts.length === 0 ? (
+            <div className="py-20 px-6 text-center bg-[#0D141D] border border-white/12 space-y-4">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#22C55E]">
+                /// NO RESULTS
+              </p>
+              <p className="text-xl font-normal text-white">
+                No matching products found
+              </p>
+              <p className="text-sm text-white/60 max-w-md mx-auto">
+                Try clearing your search term or switching back to all product categories.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery('');
+                  handleCategoryChange('All');
+                }}
+                className="mt-2 inline-flex items-center gap-3 px-5 py-2.5 bg-white/[0.06] hover:bg-[#22C55E] border border-white/15 hover:border-[#22C55E] text-white hover:text-[#040E1A] text-sm font-medium transition-colors cursor-pointer"
+              >
+                Reset Filters
+              </button>
             </div>
           ) : (
-            <>
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-6 sm:mb-8 text-xs font-mono text-[#64748B]">
-                <span>
-                  Showing {filteredProducts.length} of {PRODUCTS.length} solutions
-                </span>
-                <span>Tap any card for full technical specifications</span>
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+              <AnimatePresence mode="sync">
+                {filteredProducts.map((product, idx) => {
+                  const cutoutSrc = getCutoutSrc(product.image);
+                  return (
+                    <motion.article
+                      key={product.id}
+                      layout="position"
+                      initial={{ opacity: 0, y: 18 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.97 }}
+                      transition={{
+                        duration: 0.35,
+                        delay: Math.min(idx, 5) * 0.04,
+                        ease: ARCHITECTURAL_EASE,
+                      }}
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => setActiveProduct(product)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setActiveProduct(product);
+                        }
+                      }}
+                      aria-label={`View specifications for ${product.name}`}
+                      className="group overflow-hidden bg-[#0D141D] border border-white/12 hover:border-[#22C55E]/60 hover:-translate-y-1 shadow-[0_24px_56px_-28px_rgba(0,0,0,0.85)] transition-all duration-300 flex flex-col cursor-pointer focus-visible:outline-2 focus-visible:outline-[#22C55E]"
+                    >
+                      {/* Dark Studio Stage with Background-Free Floating Product Cutout */}
+                      <div className="relative aspect-[4/3.3] overflow-hidden bg-gradient-to-b from-[#111B27] via-[#0C131C] to-[#080C12] flex items-center justify-center p-6">
+                        {/* Subtle Radial Spotlight */}
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 m-auto w-[72%] h-[72%] rounded-full blur-2xl opacity-45 group-hover:opacity-75 transition-opacity duration-500"
+                          style={{
+                            background:
+                              'radial-gradient(circle at center, rgba(34, 197, 94, 0.16) 0%, rgba(255, 255, 255, 0.04) 48%, transparent 74%)',
+                          }}
+                        />
 
-              {filteredProducts.length === 0 ? (
-                <div className="py-20 text-center rounded-3xl bg-white border border-[#E2E8F0] space-y-4">
-                  <p className="text-lg font-medium text-[#07172B]">
-                    No matching products found
-                  </p>
-                  <p className="text-sm text-[#475569]">
-                    Try clearing your search or selecting another product category.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setQuery('');
-                      handleCategoryChange('All');
-                    }}
-                    className="px-5 py-2.5 rounded-full bg-[#07172B] text-white text-sm font-medium cursor-pointer"
-                  >
-                    Reset Filters
-                  </button>
-                </div>
-              ) : (
-                <motion.div
-                  layout
-                  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"
-                >
-                  <AnimatePresence mode="popLayout">
-                    {filteredProducts.map((product, idx) => (
-                      <motion.article
-                        key={product.id}
-                        layout
-                        initial={{ opacity: 0, y: 24, scale: 0.96 }}
-                        whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                        viewport={{ once: true, amount: 0.1 }}
-                        exit={{ opacity: 0, scale: 0.95 }}
-                        transition={{
-                          duration: 0.48,
-                          delay: (idx % 3) * 0.05,
-                          ease: ARCHITECTURAL_EASE,
-                        }}
-                        onClick={() => setActiveProduct(product)}
-                        className="group rounded-3xl overflow-hidden bg-white border border-[#E2E8F0] hover:border-[#07172B] hover:-translate-y-1.5 hover:shadow-[0_26px_54px_-24px_rgba(7,23,43,0.2)] transition-all duration-300 flex flex-col cursor-pointer"
-                      >
-                        {/* Studio Image Stage */}
-                        <div className="relative aspect-[4/3] overflow-hidden bg-[#F4F7FA]">
-                          <OptimizedImage
-                            src={product.image}
-                            alt={product.name}
-                            priority={idx < 3}
-                            wrapperClassName="w-full h-full"
-                            className="w-full h-full object-contain p-4 transition-transform duration-500 ease-out group-hover:scale-105"
-                          />
-                          <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                            <span className="px-3 py-1 rounded-full bg-[#07172B] font-mono text-[10px] sm:text-[11px] font-medium text-white">
-                              {product.code}
+                        {/* Ground Contact Shadow */}
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute bottom-5 w-[52%] h-5 rounded-full bg-black/85 blur-lg"
+                        />
+
+                        <OptimizedImage
+                          src={cutoutSrc}
+                          alt={product.name}
+                          priority={idx < 3}
+                          darkSkeleton
+                          wrapperClassName="relative z-10 w-full h-full flex items-center justify-center"
+                          className="w-full h-full object-contain drop-shadow-[0_20px_28px_rgba(0,0,0,0.75)] transition-transform duration-500 ease-out group-hover:scale-105 group-hover:-translate-y-1"
+                        />
+
+                        {/* Top Corner Stamps */}
+                        <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between gap-2">
+                          <span className="px-2.5 py-1 bg-[#070B11]/85 backdrop-blur-md border border-white/12 font-mono text-[10px] tracking-[0.16em] text-white/85">
+                            {product.code}
+                          </span>
+                          {product.isEcoCertified && (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#22C55E]/12 border border-[#22C55E]/35 font-mono text-[10px] uppercase tracking-[0.14em] text-[#22C55E]">
+                              <Leaf className="w-3 h-3" />
+                              Eco
                             </span>
-                            {product.isEcoCertified && (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#16A34A] text-white text-[11px] font-medium">
-                                <Leaf className="w-3 h-3" />
-                                Eco
-                              </span>
-                            )}
-                          </div>
-                          {product.availableColors && product.availableColors.length > 0 && (
-                            <div className="absolute bottom-3 left-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E2E8F0] text-[11px] font-medium text-[#07172B]">
-                              <span className="flex items-center gap-1">
-                                {product.availableColors.map((c) => (
-                                  <span
-                                    key={c.name}
-                                    title={c.name}
-                                    style={{ backgroundColor: c.hex }}
-                                    className="w-3 h-3 rounded-full border border-black/20"
-                                  />
-                                ))}
-                              </span>
-                              <span>
-                                {product.availableColors.map((c) => c.name).join(' / ')}
-                              </span>
-                            </div>
                           )}
                         </div>
 
-                        {/* Details */}
-                        <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-5 bg-white">
-                          <div className="space-y-2.5">
-                            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#16A34A]">
-                              {product.category}
-                            </p>
-                            <h2 className="text-xl font-medium text-[#07172B] group-hover:text-[#16A34A] transition-colors">
-                              {product.name}
-                            </h2>
-                            <p className="text-sm text-[#475569] line-clamp-3 leading-relaxed">
-                              {product.description}
-                            </p>
-                            {product.highlightsImage && (
-                              <div className="pt-2">
-                                <div className="rounded-xl overflow-hidden border border-[#E2E8F0] bg-[#F8FAFC] p-1.5">
-                                  <img
-                                    src={product.highlightsImage}
-                                    alt={`${product.name} product highlights`}
-                                    loading="lazy"
-                                    decoding="async"
-                                    className="w-full h-auto object-contain"
-                                  />
-                                </div>
-                              </div>
-                            )}
-                          </div>
-
-                          {/* Preview Specs */}
-                          <div className="pt-4 border-t border-[#E2E8F0] flex items-center justify-between">
-                            <div>
-                              <p className="font-mono text-[10px] uppercase text-[#64748B]">
-                                {product.specs[2]?.label || 'Packaging'}
-                              </p>
-                              <p className="text-xs font-medium text-[#07172B]">
-                                {product.specs[2]?.value || 'Commercial & Retail'}
-                              </p>
-                            </div>
-
-                            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#07172B] group-hover:text-[#16A34A] transition-colors">
-                              <span>Specifications</span>
-                              <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        {/* Available Colour Swatches */}
+                        {product.availableColors && product.availableColors.length > 0 && (
+                          <div className="absolute bottom-3.5 left-4 z-20 inline-flex items-center gap-2 px-2.5 py-1 bg-[#070B11]/80 backdrop-blur-md border border-white/12 text-[10px] font-mono text-white/75">
+                            <span className="flex items-center gap-1">
+                              {product.availableColors.slice(0, 4).map((c) => (
+                                <span
+                                  key={c.name}
+                                  title={c.name}
+                                  style={{ backgroundColor: c.hex }}
+                                  className="w-2.5 h-2.5 rounded-full border border-white/30"
+                                />
+                              ))}
+                            </span>
+                            <span className="truncate max-w-[140px]">
+                              {product.availableColors.map((c) => c.name).join(' / ')}
                             </span>
                           </div>
+                        )}
+                      </div>
+
+                      {/* Dark Editorial Specification Details */}
+                      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-5 border-t border-white/10">
+                        <div className="space-y-2.5">
+                          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#22C55E]">
+                            /// {product.category}
+                          </p>
+                          <h3 className="text-xl font-normal tracking-[-0.015em] text-white group-hover:text-[#22C55E] transition-colors">
+                            {product.name}
+                          </h3>
+                          <p className="text-sm text-white/65 line-clamp-3 leading-relaxed font-light">
+                            {product.description}
+                          </p>
                         </div>
-                      </motion.article>
-                    ))}
-                  </AnimatePresence>
-                </motion.div>
-              )}
-            </>
+
+                        {/* Card Footer Spec + Emerald Square Arrow */}
+                        <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-4">
+                          <div className="min-w-0">
+                            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/45 truncate">
+                              {product.specs[2]?.label || product.specs[0]?.label || 'Packaging'}
+                            </p>
+                            <p className="text-xs font-normal text-white/90 truncate mt-0.5">
+                              {product.specs[2]?.value ||
+                                product.specs[0]?.value ||
+                                'Commercial Pack'}
+                            </p>
+                          </div>
+
+                          <span className="w-8 h-8 shrink-0 border border-[#22C55E]/75 group-hover:bg-[#22C55E] text-[#22C55E] group-hover:text-[#040E1A] flex items-center justify-center transition-colors duration-250">
+                            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          </span>
+                        </div>
+                      </div>
+                    </motion.article>
+                  );
+                })}
+              </AnimatePresence>
+            </div>
           )}
 
-          {/* Custom Spec / Bulk Order Callout */}
-          <ElasticPopReveal className="mt-14 sm:mt-20">
-            <div className="rounded-3xl p-7 sm:p-10 bg-[#07172B] text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
-              <div className="space-y-2 max-w-xl">
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#4ADE80]">
-                  Custom Formulations &amp; Bulk Supply
-                </p>
-                <h3 className="text-xl sm:text-2xl font-light">
-                  Need custom mineral mesh grading or project-specific batch pricing?
+          {/* Custom Spec / Bulk Order Callout (Matching Home Trusted Project Partner CTA) */}
+          <BlurScaleReveal className="mt-16 sm:mt-20">
+            <div
+              className="relative overflow-hidden bg-[#0D141D] border border-white/12 p-7 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-end justify-between gap-8"
+              style={{
+                background:
+                  'radial-gradient(65% 110% at 96% 8%, rgba(22, 163, 74, 0.16) 0%, rgba(13, 20, 29, 0.96) 62%, #0D141D 100%)',
+              }}
+            >
+              <div className="space-y-4 max-w-2xl">
+                <div className="inline-flex items-center gap-2.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#22C55E]">
+                  <span>///</span>
+                  <span>CUSTOM FORMULATIONS &amp; BULK SUPPLY</span>
+                </div>
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-normal tracking-[-0.025em] text-white leading-tight">
+                  Need custom mineral grading or{' '}
+                  <span className="text-[#22C55E]">project batch pricing?</span>
                 </h3>
-                <p className="text-sm text-white/70">
+                <p className="text-sm sm:text-[15px] text-white/65 leading-relaxed font-light">
                   We partner directly with contractors, architects, animal feed producers,
                   and industrial buyers to supply tailored packaging and specifications.
                 </p>
               </div>
+
               <Link
                 href="/contact"
-                className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#16A34A] hover:bg-white hover:text-[#07172B] text-white text-sm font-medium transition-colors shrink-0"
+                className="inline-flex items-center justify-between gap-7 px-5 py-3.5 bg-white/[0.07] hover:bg-white/[0.14] border border-white/15 text-white text-sm font-medium transition-all duration-250 group shrink-0 self-start lg:self-auto"
               >
                 <span>Request Custom Specification</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <span className="w-7 h-7 border border-[#22C55E]/80 group-hover:bg-[#22C55E] text-[#22C55E] group-hover:text-[#040E1A] flex items-center justify-center transition-colors">
+                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
               </Link>
             </div>
-          </ElasticPopReveal>
+          </BlurScaleReveal>
         </div>
       </section>
 

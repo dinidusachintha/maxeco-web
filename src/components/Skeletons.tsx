@@ -108,21 +108,32 @@ export const HomeSkeleton: React.FC = () => (
 );
 
 export const ProductsSkeleton: React.FC = () => (
-  <div aria-busy="true" aria-label="Loading Products">
+  <div aria-busy="true" aria-label="Loading Products" className="bg-[#0B0F14]">
     <PageHeaderSkeleton />
-    <section className="py-12 sm:py-20 bg-[#F4F7FA]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10">
-        <div className="p-4 rounded-2xl bg-white border border-[#E2E8F0] -mt-20 flex flex-col lg:flex-row justify-between gap-4">
+    <section className="py-14 sm:py-20 bg-[#0B0F14] border-t border-white/10">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14 space-y-10">
+        <div className="p-4 bg-[#0D141D] border border-white/12 flex flex-col lg:flex-row justify-between gap-4">
           <div className="flex items-center gap-2 overflow-hidden">
             {Array.from({ length: 5 }).map((_, idx) => (
-              <SkeletonBox key={idx} className="h-9 w-28 rounded-full shrink-0" />
+              <SkeletonBox key={idx} dark className="h-9 w-28 shrink-0" />
             ))}
           </div>
-          <SkeletonBox className="h-10 w-full lg:w-72 rounded-full" />
+          <SkeletonBox dark className="h-10 w-full lg:w-72" />
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {Array.from({ length: 6 }).map((_, idx) => (
-            <ProductCardSkeleton key={idx} />
+            <div
+              key={idx}
+              className="overflow-hidden bg-[#0D141D] border border-white/12 flex flex-col"
+            >
+              <SkeletonBox dark className="aspect-[4/3.3] w-full" />
+              <div className="p-6 space-y-3.5 border-t border-white/10">
+                <SkeletonBox dark className="h-3 w-28" />
+                <SkeletonBox dark className="h-6 w-3/4" />
+                <SkeletonBox dark className="h-4 w-full" />
+                <SkeletonBox dark className="h-4 w-5/6" />
+              </div>
+            </div>
           ))}
         </div>
       </div>
