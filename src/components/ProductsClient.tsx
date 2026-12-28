@@ -80,14 +80,6 @@ export const ProductsClient: React.FC = () => {
     [router]
   );
 
-  const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = { All: PRODUCTS.length };
-    for (const p of PRODUCTS) {
-      counts[p.category] = (counts[p.category] || 0) + 1;
-    }
-    return counts;
-  }, []);
-
   const filteredProducts = useMemo(() => {
     const trimmed = deferredQuery.trim().toLowerCase();
     return PRODUCTS.filter((p) => {
@@ -239,82 +231,51 @@ export const ProductsClient: React.FC = () => {
       </section>
 
       {/* Main Dark Obsidian Architectural Catalogue Canvas */}
-      <section className="py-14 sm:py-20 lg:py-24 bg-[#0B0F14] text-white border-t border-white/10">
+      <section className="pb-16 sm:pb-24 bg-[#0B0F14] text-white border-t border-white/10">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14">
-          {/* Editorial Section Intro */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-12">
-            <BlurScaleReveal className="space-y-3 max-w-2xl">
-              <div className="inline-flex items-center gap-2.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#22C55E]">
-                <span>///</span>
-                <span>OFFICIAL CATALOGUE</span>
-              </div>
-              <h2 className="text-[34px] sm:text-5xl lg:text-[54px] font-normal tracking-[-0.03em] leading-[1.06] text-white">
-                Architectural finishes &amp;{' '}
-                <span className="text-[#22C55E]">mineral systems.</span>
-              </h2>
-            </BlurScaleReveal>
-
-            <BlurScaleReveal delay={0.1}>
-              <div className="font-mono text-xs text-white/55 tracking-[0.14em] uppercase">
-                <span className="text-white">{filteredProducts.length}</span> of{' '}
-                <span>{PRODUCTS.length}</span> solutions
-              </div>
-            </BlurScaleReveal>
-          </div>
-
-          {/* Sticky Dark Glass Filter & Search Bar */}
+          {/* Overlapping Floating Glass Filter & Search Bar (Previous Pill Style — Dark Matched & Bug-Free) */}
           {PRODUCTS.length > 0 && (
-            <div className="sticky top-[74px] sm:top-[84px] z-30 mb-10 bg-[#0D141D]/92 backdrop-blur-xl border border-white/12 p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)]">
-              {/* Category Filter Buttons (Isolated Stacking Context — Bug Fixed) */}
-              <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0 snap-x">
-                <SlidersHorizontal className="w-4 h-4 text-[#22C55E] shrink-0 mr-1.5" />
+            <div className="sticky top-[70px] sm:top-[84px] z-30 -mt-9 mb-10 rounded-2xl bg-[#0D141D]/92 backdrop-blur-xl border border-white/15 p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)]">
+              {/* Category Pills */}
+              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0 snap-x">
+                <SlidersHorizontal className="w-4 h-4 text-[#22C55E] shrink-0 mr-1" />
                 {PRODUCT_CATEGORIES.map((category) => {
                   const active = selectedCategory === category;
-                  const count = categoryCounts[category] ?? 0;
                   return (
                     <button
                       key={category}
                       type="button"
                       onClick={() => handleCategoryChange(category)}
                       aria-pressed={active}
-                      className={`relative isolate shrink-0 snap-start px-3.5 sm:px-4 py-2 text-xs sm:text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer border ${
+                      className={`relative isolate shrink-0 snap-start px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
                         active
-                          ? 'text-[#040E1A] border-[#22C55E]'
-                          : 'text-white/75 hover:text-white bg-white/[0.03] hover:bg-white/[0.08] border-white/10'
+                          ? 'text-[#040E1A]'
+                          : 'text-white/80 hover:text-white hover:bg-white/10 bg-white/[0.05]'
                       }`}
                     >
                       {active && (
                         <motion.span
                           layoutId="product-filter-pill"
-                          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                          className="absolute inset-0 bg-[#22C55E] z-0"
+                          transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                          className="absolute inset-0 rounded-full bg-[#22C55E] z-0"
                         />
                       )}
-                      <span className="relative z-10 inline-flex items-center gap-2">
-                        <span>{category}</span>
-                        <span
-                          className={`font-mono text-[10px] ${
-                            active ? 'text-[#040E1A]/80' : 'text-white/40'
-                          }`}
-                        >
-                          {count < 10 ? `0${count}` : count}
-                        </span>
-                      </span>
+                      <span className="relative z-10">{category}</span>
                     </button>
                   );
                 })}
               </div>
 
-              {/* Dark Architectural Search Input */}
-              <div className="relative w-full lg:w-72 xl:w-80 shrink-0">
+              {/* Rounded Search Input */}
+              <div className="relative w-full lg:w-72">
                 <Search className="w-4 h-4 text-white/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search products or SKU..."
+                  placeholder="Search products or codes..."
                   aria-label="Search products"
-                  className="w-full pl-10 pr-9 py-2.5 bg-white/[0.04] border border-white/12 text-base sm:text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#22C55E]/70 focus:bg-white/[0.07] transition-colors"
+                  className="w-full pl-10 pr-9 py-2.5 rounded-full bg-white/[0.06] border border-white/15 text-base sm:text-sm text-white placeholder:text-white/45 focus:outline-none focus:border-[#22C55E] focus:bg-white/[0.1] transition-colors"
                 />
                 {query && (
                   <button
@@ -329,6 +290,27 @@ export const ProductsClient: React.FC = () => {
               </div>
             </div>
           )}
+
+          {/* Editorial Section Intro */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+            <BlurScaleReveal className="space-y-2.5 max-w-2xl">
+              <div className="inline-flex items-center gap-2.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#22C55E]">
+                <span>///</span>
+                <span>OFFICIAL CATALOGUE</span>
+              </div>
+              <h2 className="text-[32px] sm:text-4xl lg:text-[48px] font-normal tracking-[-0.03em] leading-[1.08] text-white">
+                Architectural finishes &amp;{' '}
+                <span className="text-[#22C55E]">mineral systems.</span>
+              </h2>
+            </BlurScaleReveal>
+
+            <BlurScaleReveal delay={0.08}>
+              <div className="font-mono text-xs text-white/55 tracking-[0.14em]">
+                Showing <span className="text-white">{filteredProducts.length}</span> of{' '}
+                <span>{PRODUCTS.length}</span> solutions
+              </div>
+            </BlurScaleReveal>
+          </div>
 
           {PRODUCTS.length === 0 ? (
             <div className="py-20 px-6 sm:px-12 text-center bg-[#0D141D] border border-white/12 max-w-3xl mx-auto space-y-5">
