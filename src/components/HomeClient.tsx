@@ -138,33 +138,38 @@ export const HomeClient: React.FC = () => {
       {/* Section 1.75: Selected Tile-Fitted Architectural Projects */}
       <TileFittedProjectsSection />
 
-      {/* Section 2: Interactive Signature Solutions Showcase */}
+      {/* Section 2: Interactive Signature Solutions Production Slideshow */}
       {hasFeaturedProducts && (
-        <section className="py-16 sm:py-24 lg:py-32 bg-[#F4F7FA] border-y border-[#E2E8F0]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
-              <HorizonSlideReveal from="left" className="max-w-2xl space-y-3">
-                <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.18em] text-[#16A34A]">
-                  <span className="w-8 h-[2px] bg-[#16A34A]" />
-                  <span>Signature Solutions</span>
+        <section
+          id="signature-solutions"
+          className="py-16 sm:py-24 lg:py-28 bg-[#0B0F14] text-white border-t border-white/10 overflow-hidden"
+        >
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-12">
+              <BlurScaleReveal className="max-w-2xl space-y-3">
+                <div className="inline-flex items-center gap-2.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#22C55E]">
+                  <span>///</span>
+                  <span>SIGNATURE SOLUTIONS</span>
                 </div>
-                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-light tracking-tight text-[#07172B]">
+                <h2 className="text-[36px] sm:text-5xl lg:text-[54px] font-normal tracking-[-0.03em] leading-[1.06] text-white">
                   Engineered for every{' '}
-                  <span className="font-editorial italic text-[#16A34A]">
-                    architectural surface
+                  <span className="block text-[#22C55E]">
+                    architectural surface.
                   </span>
                 </h2>
-              </HorizonSlideReveal>
+              </BlurScaleReveal>
 
-              <HorizonSlideReveal from="right" delay={0.1}>
+              <BlurScaleReveal delay={0.1}>
                 <Link
                   href="/products"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#CBD5E1] text-sm font-medium text-[#07172B] hover:border-[#07172B] hover:bg-[#07172B] hover:text-white transition-colors group"
+                  className="inline-flex items-center justify-between gap-7 px-5 py-3 bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-white text-sm font-medium transition-all duration-250 group self-start sm:self-auto"
                 >
-                  <span>Explore Full Catalogue</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  <span>Explore Catalogue</span>
+                  <span className="w-7 h-7 border border-[#22C55E]/80 group-hover:bg-[#22C55E] text-[#22C55E] group-hover:text-[#040E1A] flex items-center justify-center transition-colors">
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-250 group-hover:translate-x-0.5" />
+                  </span>
                 </Link>
-              </HorizonSlideReveal>
+              </BlurScaleReveal>
             </div>
 
             <ScrollScaleContainer>
