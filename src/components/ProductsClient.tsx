@@ -5,7 +5,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, FileText, Leaf, Package, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, FileText, Leaf, Package, Search, SlidersHorizontal, X } from 'lucide-react';
 import {
   ARCHITECTURAL_EASE,
   ElasticPopReveal,
@@ -82,45 +82,97 @@ export const ProductsClient: React.FC = () => {
 
   return (
     <PageTransition>
-      {/* Midnight Navy Studio Header */}
-      <section className="pt-28 sm:pt-36 lg:pt-40 pb-20 sm:pb-24 bg-[#07172B] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-          <LandingCurtainReveal className="max-w-3xl space-y-4 sm:space-y-5">
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-mono uppercase tracking-[0.18em] text-[#4ADE80]">
-              <span className="w-2 h-2 rounded-full bg-[#22C55E]" />
-              <span>Product Portfolio</span>
-            </div>
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-light tracking-tight leading-[1.06]">
-              Architectural finishes &amp;{' '}
-              <span className="font-editorial italic text-[#4ADE80]">
-                high-purity minerals
-              </span>
-            </h1>
-            <p className="text-base sm:text-lg text-white/75 leading-relaxed max-w-2xl">
-              Explore Maxeco&apos;s official range of tile adhesives, skim coats, ready-mix
-              wall plasters, mason mortars, titanium cement, and industrial minerals.
-            </p>
-          </LandingCurtainReveal>
+      {/* Monumental Depth-Layered Products Hero */}
+      <section className="relative min-h-[78svh] sm:min-h-[82vh] pt-24 sm:pt-32 pb-20 sm:pb-24 flex flex-col justify-end overflow-hidden bg-[#040E1A] text-white">
+        {/* Layer 0: Twilight Architectural Backdrop */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/images/hero-cinematic-bg.jpg"
+            alt="Architectural dusk showcase backdrop"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#040E1A]/75 via-[#07172B]/35 to-[#040E1A]/95" />
+        </div>
 
-          {PRODUCTS.length > 0 && (
-            <div className="inline-flex items-center gap-4 px-5 py-3.5 rounded-2xl glass-card-dark self-start lg:self-end">
+        {/* Layer 1: Giant Edge-to-Edge Display Typography BEHIND Products */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-x-0 top-[18%] sm:top-[15%] z-10 flex justify-center overflow-hidden px-2"
+        >
+          <motion.span
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, ease: ARCHITECTURAL_EASE }}
+            className="font-monument uppercase text-[15.5vw] sm:text-[15vw] lg:text-[14vw] xl:text-[205px] leading-[0.84] tracking-[-0.04em] bg-gradient-to-b from-[#F5F7F2] via-[#E5ECE7]/85 to-[#CBD5E1]/20 bg-clip-text text-transparent"
+          >
+            PRODUCTS
+          </motion.span>
+        </div>
+
+        {/* Layer 2: Foreground Product Centerpiece Overlapping Giant Letters */}
+        <div className="relative z-20 max-w-7xl mx-auto w-full px-4 sm:px-8 flex flex-col items-center">
+          <div className="relative flex justify-center mt-14 sm:mt-20 mb-6 sm:mb-4">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-3 w-[74%] max-w-[540px] h-10 rounded-full bg-black/80 blur-2xl"
+            />
+            <motion.img
+              src="/images/hero-products-cutout.png"
+              alt="Maxeco architectural coatings, tile adhesives, and industrial mineral products"
+              loading="eager"
+              decoding="async"
+              initial={{ opacity: 0, y: 34, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.9, delay: 0.14, ease: ARCHITECTURAL_EASE }}
+              className="relative z-10 w-[84vw] sm:w-[60vw] md:w-[48vw] lg:w-[38vw] max-w-[560px] h-auto object-contain drop-shadow-[0_24px_34px_rgba(0,0,0,0.85)]"
+            />
+          </div>
+
+          {/* Layer 3: Bottom-Left Glass Spec Card + Bottom-Right SKU Counter */}
+          <div className="w-full flex flex-col sm:flex-row sm:items-end justify-between gap-5 pt-2">
+            <LandingCurtainReveal className="w-full sm:w-[330px] p-5 rounded-2xl bg-[#07172B]/78 backdrop-blur-xl border border-white/15 shadow-2xl space-y-3.5">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#4ADE80]">
-                  Active SKUs
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#4ADE80]">
+                  Official Product Portfolio
                 </p>
-                <p className="text-2xl font-light text-white">{PRODUCTS.length}</p>
+                <h1 className="text-lg sm:text-xl font-medium text-white leading-snug mt-1">
+                  Architectural finishes &amp; high-purity minerals.
+                </h1>
               </div>
-              <span className="w-[1px] h-8 bg-white/15" />
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#4ADE80]">
-                  Divisions
-                </p>
-                <p className="text-2xl font-light text-white">
-                  {PRODUCT_CATEGORIES.length - 1}
-                </p>
+              <Link
+                href="/contact"
+                className="w-full flex items-center justify-between px-4 py-2.5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs sm:text-sm font-medium transition-colors group"
+              >
+                <span>Request Bulk Quotation</span>
+                <span className="w-6 h-6 rounded border border-white/35 bg-white/10 flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </Link>
+            </LandingCurtainReveal>
+
+            {PRODUCTS.length > 0 && (
+              <div className="inline-flex items-center gap-4 px-5 py-3.5 rounded-2xl bg-[#07172B]/75 backdrop-blur-xl border border-white/15 self-start sm:self-end">
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#4ADE80]">
+                    Active SKUs
+                  </p>
+                  <p className="text-2xl font-light text-white">{PRODUCTS.length}</p>
+                </div>
+                <span className="w-[1px] h-8 bg-white/15" />
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#4ADE80]">
+                    Divisions
+                  </p>
+                  <p className="text-2xl font-light text-white">
+                    {PRODUCT_CATEGORIES.length - 1}
+                  </p>
+                </div>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </section>
 

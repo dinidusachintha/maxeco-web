@@ -4,6 +4,7 @@
   --font-sans: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: var(--font-instrument-serif), Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-archivo-black), var(--font-plus-jakarta), sans-serif;
 
   /* New Executive Theme: Midnight Navy + Porcelain White + Botanical Emerald */
   --color-navy-950: #040e1a;
@@ -47,9 +48,13 @@
   display: none;
 }
 
-/* Luxury Editorial Serif Helper */
+/* Luxury Editorial Serif & Monumental Display Helpers */
 .font-editorial {
   font-family: var(--font-serif);
+}
+
+.font-monument {
+  font-family: var(--font-display);
 }
 
 /* ============================================================================

@@ -1,29 +1,23 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useRef } from 'react';
 import Link from 'next/link';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import { HERO_SLIDES } from '@/data/company';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import { PRODUCTS } from '@/data/products';
 import { ARCHITECTURAL_EASE } from './MotionPrimitives';
 
-const SLIDE_DURATION_MS = 6500;
-
 export const HeroSlideshow: React.FC = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const activeSlide = HERO_SLIDES[currentIndex];
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
 
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, SLIDE_DURATION_MS);
-    return () => window.clearInterval(timer);
-  }, [currentIndex]);
-
-  const goTo = (index: number) => {
-    setCurrentIndex((index + HERO_SLIDES.length) % HERO_SLIDES.length);
-  };
+  // Layered 3D depth parallax speeds as user scrolls
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
+  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '26%']);
+  const fgY = useTransform(scrollYProgress, [0, 1], ['0%', '-6%']);
 
   const marqueeItems =
     PRODUCTS.length > 0
@@ -41,184 +35,140 @@ export const HeroSlideshow: React.FC = () => {
 
   return (
     <section
-      className="relative min-h-[100svh] pt-24 sm:pt-32 flex flex-col justify-between overflow-hidden bg-[#07172B]"
-      aria-label="Architectural Showcase Slideshow"
+      ref={sectionRef}
+      className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#040E1A]"
+      aria-label="Maxeco Monumental Hero Showcase"
     >
-      {/* Full-Bleed Architectural Background with Ken Burns Zoom */}
-      <AnimatePresence mode="sync">
+      {/* LAYER 0: Cinematic Twilight Architectural Backdrop */}
+      <motion.div
+        style={{ y: bgY }}
+        className="absolute inset-0 z-0 will-change-transform"
+      >
+        <motion.img
+          src="/images/hero-cinematic-bg.jpg"
+          alt="Luxury concrete and glass residence illuminated at twilight"
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+          initial={{ scale: 1.07, opacity: 0.7 }}
+          animate={{ scale: 1.0, opacity: 1 }}
+          transition={{ duration: 1.4, ease: ARCHITECTURAL_EASE }}
+          className="w-full h-full object-cover object-center"
+        />
+        {/* Deep Twilight Vignette for High Contrast */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#040E1A]/70 via-[#07172B]/22 to-[#040E1A]/92" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#040E1A]/55 via-transparent to-[#040E1A]/45" />
+      </motion.div>
+
+      {/* MAIN MONUMENTAL 3D DEPTH STAGE */}
+      <div className="relative flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-8 pt-28 sm:pt-32 pb-8 sm:pb-12 flex flex-col justify-end">
+        {/* LAYER 1 (z-10): Giant Edge-to-Edge Monumental Display Word BEHIND Products */}
         <motion.div
-          key={activeSlide.id}
-          initial={{ opacity: 0, scale: 1.08 }}
-          animate={{ opacity: 1, scale: 1.0 }}
-          exit={{ opacity: 0 }}
-          transition={{
-            opacity: { duration: 1.1, ease: 'easeInOut' },
-            scale: { duration: 7.2, ease: 'easeOut' },
-          }}
-          className="absolute inset-0 z-0"
+          style={{ y: textY }}
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-x-0 top-[15%] sm:top-[13%] lg:top-[11%] z-10 flex justify-center overflow-hidden px-2 will-change-transform"
         >
-          <img
-            src={activeSlide.image}
-            alt={`${activeSlide.headline} ${activeSlide.accentWord}`}
+          <motion.span
+            initial={{ opacity: 0, y: 54, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.95, ease: ARCHITECTURAL_EASE }}
+            className="font-monument uppercase text-[24vw] sm:text-[22vw] lg:text-[20vw] xl:text-[275px] leading-[0.82] tracking-[-0.04em] bg-gradient-to-b from-[#F5F7F2] via-[#E5ECE7]/88 to-[#CBD5E1]/22 bg-clip-text text-transparent drop-shadow-[0_12px_36px_rgba(4,14,26,0.45)]"
+          >
+            BUILD
+          </motion.span>
+        </motion.div>
+
+        {/* LAYER 2 (z-20): Foreground Sculptural Product Cutout OVERLAPPING Giant Letters */}
+        <motion.div
+          style={{ y: fgY }}
+          className="relative z-20 mx-auto w-full flex flex-col items-center justify-end mt-16 sm:mt-24 lg:mt-20 mb-6 sm:mb-4 lg:mb-2 will-change-transform"
+        >
+          {/* Realistic Ground Contact Shadow on Twilight Stone Courtyard */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-3 sm:-bottom-5 w-[78%] sm:w-[54%] max-w-[660px] h-12 sm:h-16 rounded-full bg-black/80 blur-2xl"
+          />
+
+          <motion.img
+            src="/images/hero-products-cutout.png"
+            alt="Maxeco architectural dry-mix bags, porcelain & granite slabs, dolomite minerals, and master trowel"
             loading="eager"
             decoding="async"
-            fetchPriority={currentIndex === 0 ? 'high' : 'auto'}
-            className="w-full h-full object-cover"
+            fetchPriority="high"
+            initial={{ opacity: 0, y: 42, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 1.0, delay: 0.16, ease: ARCHITECTURAL_EASE }}
+            className="relative z-10 w-[90vw] sm:w-[70vw] md:w-[58vw] lg:w-[46vw] max-w-[700px] h-auto object-contain drop-shadow-[0_26px_38px_rgba(0,0,0,0.85)]"
           />
-          {/* Deep Executive Midnight Navy Readability Veil */}
-          <div className="absolute inset-0 bg-[#07172B]/72" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#040E1A] via-[#07172B]/30 to-[#040E1A]/45" />
         </motion.div>
-      </AnimatePresence>
 
-      {/* Main Content */}
-      <div className="relative z-10 flex-1 flex items-center max-w-7xl mx-auto w-full px-4 sm:px-8 py-10 sm:py-16">
-        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
-          {/* Left Editorial Statement */}
-          <div className="lg:col-span-9">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeSlide.id}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0, y: -14 }}
-                transition={{ duration: 0.45, ease: ARCHITECTURAL_EASE }}
-                className="space-y-5 sm:space-y-6"
-              >
-                <motion.div
-                  initial={{ opacity: 0, x: -24 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, ease: ARCHITECTURAL_EASE }}
-                  className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[#E2F6EA] text-[10px] sm:text-xs font-mono uppercase tracking-[0.16em] max-w-full"
-                >
-                  <span className="w-2 h-2 rounded-full bg-[#22C55E] shrink-0" />
-                  <span className="truncate">{activeSlide.eyebrow}</span>
-                </motion.div>
+        {/* LAYER 3 (z-30): Bottom-Left Frosted Dark Glass CTA Box + Bottom-Right Scroll Cue */}
+        <div className="relative z-30 w-full flex flex-col sm:flex-row sm:items-end justify-between gap-5 lg:absolute lg:inset-x-8 lg:bottom-8">
+          {/* Bottom-Left Compact Frosted CTA Card (Reference Style) */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.72, delay: 0.34, ease: ARCHITECTURAL_EASE }}
+            className="w-full sm:w-[310px] md:w-[330px] p-5 sm:p-6 rounded-2xl bg-[#07172B]/76 backdrop-blur-xl border border-white/15 shadow-[0_24px_56px_-18px_rgba(0,0,0,0.7)] space-y-4"
+          >
+            <div className="space-y-1.5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#4ADE80]">
+                Luxurious Ecological Solutions
+              </p>
+              <h1 className="text-lg sm:text-[21px] font-medium leading-snug text-white">
+                Specify Maxeco for your next project.
+              </h1>
+            </div>
 
-                <motion.h1
-                  initial={{ opacity: 0, y: 28, clipPath: 'inset(0% 0% 100% 0%)' }}
-                  animate={{ opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0%)' }}
-                  transition={{ duration: 0.78, delay: 0.08, ease: ARCHITECTURAL_EASE }}
-                  className="text-[38px] sm:text-6xl lg:text-[76px] font-light tracking-[-0.03em] leading-[1.03] text-white"
-                >
-                  <span className="block">{activeSlide.headline}</span>
-                  <span className="font-editorial italic font-normal text-[#4ADE80] block mt-1">
-                    {activeSlide.accentWord}
-                  </span>
-                </motion.h1>
+            <Link
+              href="/products"
+              className="w-full flex items-center justify-between px-4 py-3 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-medium transition-colors duration-250 group"
+            >
+              <span>Explore Products</span>
+              <span className="w-7 h-7 rounded-md border border-white/35 bg-white/10 flex items-center justify-center transition-transform duration-250 group-hover:translate-x-0.5">
+                <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </Link>
+          </motion.div>
 
-                <motion.p
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.65, delay: 0.16, ease: ARCHITECTURAL_EASE }}
-                  className="text-[15px] sm:text-lg text-white/80 max-w-xl leading-relaxed font-light"
-                >
-                  {activeSlide.subheadline}
-                </motion.p>
-
-                <motion.div
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.24, ease: ARCHITECTURAL_EASE }}
-                  className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2"
-                >
-                  <Link
-                    href={activeSlide.ctaTo}
-                    className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#16A34A] hover:bg-white hover:text-[#07172B] text-white text-sm font-medium tracking-[0.02em] transition-colors duration-250 group"
-                  >
-                    <span>{activeSlide.ctaLabel}</span>
-                    <ArrowUpRight className="w-4 h-4 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </Link>
-
-                  <Link
-                    href={activeSlide.secondaryTo}
-                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white text-sm font-medium transition-colors duration-250"
-                  >
-                    <span>{activeSlide.secondaryLabel}</span>
-                  </Link>
-                </motion.div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {/* Right Vertical Editorial Scroll Cue (Desktop) */}
-          <div className="hidden lg:flex lg:col-span-3 justify-end">
+          {/* Bottom-Right Subtle Secondary Link & Scroll Cue */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.72, delay: 0.42, ease: ARCHITECTURAL_EASE }}
+            className="hidden sm:flex items-center gap-4"
+          >
+            <Link
+              href="/contact"
+              className="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white text-xs font-mono uppercase tracking-[0.14em] transition-colors"
+            >
+              Start a Project →
+            </Link>
             <a
               href="#overview"
-              className="inline-flex flex-col items-center gap-3 text-[11px] font-mono uppercase tracking-[0.2em] text-white/65 hover:text-[#4ADE80] transition-colors"
+              aria-label="Scroll to overview"
+              className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#16A34A] backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-colors"
             >
-              <span className="[writing-mode:vertical-rl]">Explore</span>
-              <span className="w-[1px] h-10 bg-white/25" />
               <motion.span
-                animate={{ y: [0, 5, 0] }}
+                animate={{ y: [0, 3, 0] }}
                 transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
               >
                 <ArrowDown className="w-4 h-4" />
               </motion.span>
             </a>
-          </div>
+          </motion.div>
         </div>
       </div>
 
-      {/* Bottom Slide Progress Rail + Live Product Marquee Ribbon */}
-      <div className="relative z-10 w-full">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 pb-6 sm:pb-8">
-          <div className="grid grid-cols-3 gap-3 sm:gap-6 max-w-2xl">
-            {HERO_SLIDES.map((slide, idx) => {
-              const active = idx === currentIndex;
-              return (
-                <button
-                  key={slide.id}
-                  type="button"
-                  onClick={() => goTo(idx)}
-                  className="text-left group cursor-pointer focus:outline-none"
-                >
-                  <div className="h-[2.5px] w-full bg-white/20 overflow-hidden rounded-full mb-2.5">
-                    {active && (
-                      <motion.div
-                        key={slide.id}
-                        initial={{ width: '0%' }}
-                        animate={{ width: '100%' }}
-                        transition={{
-                          duration: SLIDE_DURATION_MS / 1000,
-                          ease: 'linear',
-                        }}
-                        className="h-full bg-[#22C55E]"
-                      />
-                    )}
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span
-                      className={`font-mono text-[11px] ${
-                        active ? 'text-[#4ADE80]' : 'text-white/45 group-hover:text-white/80'
-                      }`}
-                    >
-                      0{idx + 1}
-                    </span>
-                    <span
-                      className={`text-xs truncate transition-colors ${
-                        active ? 'text-white font-medium' : 'text-white/55 group-hover:text-white/85'
-                      }`}
-                    >
-                      {slide.accentWord}
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Continuous Product Portfolio Marquee */}
-        <div className="border-t border-white/12 bg-[#040E1A]/85 backdrop-blur-md py-3.5 overflow-hidden">
-          <div className="animate-marquee items-center gap-8 text-xs font-mono uppercase tracking-[0.18em] text-white/75">
-            {[...marqueeItems, ...marqueeItems].map((name, i) => (
-              <span key={`${name}-${i}`} className="inline-flex items-center gap-8 shrink-0">
-                <span className="hover:text-[#4ADE80] transition-colors">{name}</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
-              </span>
-            ))}
-          </div>
+      {/* Bottom Live Product Portfolio Marquee Ribbon */}
+      <div className="relative z-30 border-t border-white/12 bg-[#040E1A]/90 backdrop-blur-md py-3.5 overflow-hidden">
+        <div className="animate-marquee items-center gap-8 text-xs font-mono uppercase tracking-[0.18em] text-white/75">
+          {[...marqueeItems, ...marqueeItems].map((name, i) => (
+            <span key={`${name}-${i}`} className="inline-flex items-center gap-8 shrink-0">
+              <span className="hover:text-[#4ADE80] transition-colors">{name}</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
+            </span>
+          ))}
         </div>
       </div>
     </section>

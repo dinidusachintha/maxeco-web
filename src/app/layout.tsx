@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import {
+  Archivo_Black,
   Instrument_Serif,
   JetBrains_Mono,
   Plus_Jakarta_Sans,
@@ -33,6 +34,13 @@ const jetBrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+const archivoBlack = Archivo_Black({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-archivo-black',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
   title: {
     default: `${COMPANY_INFO.brandName} | ${COMPANY_INFO.tagline}`,
@@ -61,7 +69,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${instrumentSerif.variable} ${jetBrainsMono.variable}`}
+      className={`${plusJakartaSans.variable} ${instrumentSerif.variable} ${jetBrainsMono.variable} ${archivoBlack.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-white text-[#07172B] selection:bg-[#07172B] selection:text-white">
         <MotionProvider>
