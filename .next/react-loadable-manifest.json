@@ -1,34 +1,26 @@
 {
-  "..\\node_modules\\next\\dist\\client\\index.js -> ../pages/_app": {
-    "id": 5139,
+  "..\\node_modules\\next\\dist\\client\\dev\\hot-reloader\\app\\use-websocket.js -> @vercel/turbopack-ecmascript-runtime/browser/dev/hmr-client/hmr-client.ts": {
+    "id": "..\\node_modules\\next\\dist\\client\\dev\\hot-reloader\\app\\use-websocket.js -> @vercel/turbopack-ecmascript-runtime/browser/dev/hmr-client/hmr-client.ts",
     "files": [
-      "static/chunks/139.7a5a8e93a21948c1.js"
-    ]
-  },
-  "..\\node_modules\\next\\dist\\client\\index.js -> ../pages/_error": {
-    "id": 1646,
-    "files": [
-      "static/chunks/646.f342b7cffc01feb0.js"
+      "static/chunks/_app-pages-browser_node_modules_next_dist_client_dev_noop-turbopack-hmr_js.js"
     ]
   },
   "components\\BrochuresClient.tsx -> @/components/BrochurePreviewModal": {
-    "id": 9838,
+    "id": "components\\BrochuresClient.tsx -> @/components/BrochurePreviewModal",
     "files": [
-      "static/chunks/838.6163b7b722176000.js"
+      "static/chunks/_app-pages-browser_src_components_BrochurePreviewModal_tsx.js"
     ]
   },
   "components\\HomeClient.tsx -> @/components/ProductModal": {
-    "id": 5729,
+    "id": "components\\HomeClient.tsx -> @/components/ProductModal",
     "files": [
-      "static/chunks/729.3e0c4167f70c716c.js",
-      "static/chunks/715.bcfa912981dc2b8e.js"
+      "static/chunks/_app-pages-browser_src_components_ProductModal_tsx-_f01b1.js"
     ]
   },
   "components\\ProductsClient.tsx -> @/components/ProductModal": {
-    "id": 5729,
+    "id": "components\\ProductsClient.tsx -> @/components/ProductModal",
     "files": [
-      "static/chunks/729.3e0c4167f70c716c.js",
-      "static/chunks/710.b3bb5227eac4cc25.js"
+      "static/chunks/_app-pages-browser_src_components_ProductModal_tsx-_f01b0.js"
     ]
   }
 }
