@@ -3,7 +3,7 @@
 import React, { useRef } from 'react';
 import Link from 'next/link';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDown, ArrowRight } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 import { PRODUCTS } from '@/data/products';
 import { ARCHITECTURAL_EASE } from './MotionPrimitives';
 
@@ -62,6 +62,10 @@ export const HeroSlideshow: React.FC = () => {
 
       {/* MAIN MONUMENTAL 3D DEPTH STAGE */}
       <div className="relative flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-8 pt-28 sm:pt-32 pb-8 sm:pb-12 flex flex-col justify-end">
+        <h1 className="sr-only">
+          Maxeco Minerals and Coatings — Luxurious Ecological Building Solutions
+        </h1>
+
         {/* LAYER 1 (z-10): Giant Edge-to-Edge Monumental Display Word BEHIND Products */}
         <motion.div
           style={{ y: textY }}
@@ -81,12 +85,12 @@ export const HeroSlideshow: React.FC = () => {
         {/* LAYER 2 (z-20): Foreground Sculptural Product Cutout OVERLAPPING Giant Letters */}
         <motion.div
           style={{ y: fgY }}
-          className="relative z-20 mx-auto w-full flex flex-col items-center justify-end mt-16 sm:mt-24 lg:mt-20 mb-6 sm:mb-4 lg:mb-2 will-change-transform"
+          className="relative z-20 mx-auto w-full flex-1 flex flex-col items-center justify-center pt-10 sm:pt-14 pb-4 will-change-transform"
         >
           {/* Realistic Ground Contact Shadow on Twilight Stone Courtyard */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-3 sm:-bottom-5 w-[78%] sm:w-[54%] max-w-[660px] h-12 sm:h-16 rounded-full bg-black/80 blur-2xl"
+            className="pointer-events-none absolute bottom-4 sm:bottom-6 w-[80%] sm:w-[58%] max-w-[740px] h-14 sm:h-16 rounded-full bg-black/85 blur-2xl"
           />
 
           <motion.img
@@ -98,40 +102,12 @@ export const HeroSlideshow: React.FC = () => {
             initial={{ opacity: 0, y: 42, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 1.0, delay: 0.16, ease: ARCHITECTURAL_EASE }}
-            className="relative z-10 w-[90vw] sm:w-[70vw] md:w-[58vw] lg:w-[46vw] max-w-[700px] h-auto object-contain drop-shadow-[0_26px_38px_rgba(0,0,0,0.85)]"
+            className="relative z-10 w-[94vw] sm:w-[76vw] md:w-[64vw] lg:w-[54vw] max-w-[820px] h-auto object-contain drop-shadow-[0_28px_40px_rgba(0,0,0,0.88)]"
           />
         </motion.div>
 
-        {/* LAYER 3 (z-30): Bottom-Left Frosted Dark Glass CTA Box + Bottom-Right Scroll Cue */}
-        <div className="relative z-30 w-full flex flex-col sm:flex-row sm:items-end justify-between gap-5 lg:absolute lg:inset-x-8 lg:bottom-8">
-          {/* Bottom-Left Compact Frosted CTA Card (Reference Style) */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.72, delay: 0.34, ease: ARCHITECTURAL_EASE }}
-            className="w-full sm:w-[310px] md:w-[330px] p-5 sm:p-6 rounded-2xl bg-[#07172B]/76 backdrop-blur-xl border border-white/15 shadow-[0_24px_56px_-18px_rgba(0,0,0,0.7)] space-y-4"
-          >
-            <div className="space-y-1.5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#4ADE80]">
-                Luxurious Ecological Solutions
-              </p>
-              <h1 className="text-lg sm:text-[21px] font-medium leading-snug text-white">
-                Specify Maxeco for your next project.
-              </h1>
-            </div>
-
-            <Link
-              href="/products"
-              className="w-full flex items-center justify-between px-4 py-3 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-medium transition-colors duration-250 group"
-            >
-              <span>Explore Products</span>
-              <span className="w-7 h-7 rounded-md border border-white/35 bg-white/10 flex items-center justify-center transition-transform duration-250 group-hover:translate-x-0.5">
-                <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </Link>
-          </motion.div>
-
-          {/* Bottom-Right Subtle Secondary Link & Scroll Cue */}
+        {/* LAYER 3 (z-30): Bottom-Right Secondary Link & Scroll Cue */}
+        <div className="relative z-30 w-full flex items-end justify-end lg:absolute lg:inset-x-8 lg:bottom-8">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}

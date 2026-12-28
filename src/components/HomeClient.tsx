@@ -8,11 +8,10 @@ import {
   ArrowUpRight,
   Award,
   Building2,
-  FileText,
   Gem,
   Leaf,
-  ShieldCheck,
 } from 'lucide-react';
+import { ArchitecturalVideoSection } from '@/components/ArchitecturalVideoSection';
 import { HeroSlideshow } from '@/components/HeroSlideshow';
 import {
   AnimatedCounter,
@@ -51,105 +50,78 @@ export const HomeClient: React.FC = () => {
       {/* Hero: Full-Bleed Midnight Navy Showcase + Live Product Marquee */}
       <HeroSlideshow />
 
-      {/* Section 1: Editorial Bento Overview + Hairline Metric Rail */}
-      <section id="overview" className="py-16 sm:py-24 lg:py-32 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Left Architectural Visual Bento */}
-            <div className="lg:col-span-6 order-2 lg:order-1">
-              <div className="relative">
-                <ApertureImageReveal delay={0.1}>
-                  <ParallaxImage
-                    src="/images/company-facility.jpg"
-                    alt="Maxeco Architectural Materials R&D Studio"
-                    className="rounded-3xl aspect-[4/3] border border-[#E2E8F0] shadow-[0_28px_64px_-28px_rgba(7,23,43,0.22)]"
-                  />
-                </ApertureImageReveal>
-
-                <ElasticPopReveal
-                  delay={0.25}
-                  className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-right-6 sm:max-w-xs"
-                >
-                  <div className="flex items-center gap-3.5 px-5 py-4 rounded-2xl bg-[#07172B] text-white border border-white/12 shadow-xl">
-                    <div className="w-10 h-10 rounded-xl bg-[#16A34A] text-white flex items-center justify-center shrink-0">
-                      <ShieldCheck className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#4ADE80]">
-                        Lab Certified
-                      </p>
-                      <p className="text-sm font-medium text-white">
-                        Superior Performance &amp; Lasting Results
-                      </p>
-                    </div>
+      {/* Section 1: Dark Editorial Split Showcase (Reference Style + Tile-Fitting Visual) */}
+      <section id="overview" className="bg-[#0B0F14] text-white overflow-hidden">
+        <div className="max-w-[1440px] mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            {/* Left Editorial Statement Column */}
+            <div className="lg:col-span-7 px-5 sm:px-10 lg:px-14 xl:px-20 py-16 sm:py-24 lg:py-28 flex flex-col justify-center">
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-8 sm:gap-6 items-start">
+                {/* Far-Left Swiss Micro-Label */}
+                <BlurScaleReveal className="sm:col-span-3 pt-1 sm:pt-3">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/55 leading-[1.6]">
+                    <span className="block text-[#22C55E] mb-1">///</span>
+                    <span className="block">SRI LANKA</span>
+                    <span className="block">BASED</span>
                   </div>
-                </ElasticPopReveal>
+                </BlurScaleReveal>
+
+                {/* Main Bold Editorial Statement + Reference CTA Button */}
+                <div className="sm:col-span-9 space-y-9 sm:space-y-11">
+                  <BlurScaleReveal delay={0.08}>
+                    <h2 className="text-[36px] sm:text-5xl xl:text-[58px] font-medium tracking-[-0.03em] leading-[1.08] text-white">
+                      <span className="block">Precision-engineered</span>
+                      <span className="block text-[#22C55E]">tiling &amp; finishing</span>
+                      <span className="block">built to last.</span>
+                    </h2>
+                  </BlurScaleReveal>
+
+                  <BlurScaleReveal delay={0.18}>
+                    <Link
+                      href="/company"
+                      className="inline-flex items-center justify-between gap-7 px-5 py-3 bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-white text-sm font-medium transition-all duration-250 group"
+                    >
+                      <span>About us</span>
+                      <span className="w-7 h-7 border border-[#22C55E]/80 group-hover:bg-[#22C55E] text-[#22C55E] group-hover:text-[#040E1A] flex items-center justify-center transition-colors">
+                        <ArrowRight className="w-3.5 h-3.5 transition-transform duration-250 group-hover:translate-x-0.5" />
+                      </span>
+                    </Link>
+                  </BlurScaleReveal>
+                </div>
               </div>
             </div>
 
-            {/* Right Editorial Manifesto */}
-            <div className="lg:col-span-6 order-1 lg:order-2 space-y-5 sm:space-y-6">
-              <BlurScaleReveal>
-                <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#F4F7FA] border border-[#E2E8F0] text-xs font-mono uppercase tracking-[0.18em] text-[#07172B]">
-                  <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
-                  <span>About Maxeco</span>
-                </div>
-              </BlurScaleReveal>
+            {/* Right Bleed Tile-Fitting Editorial Photograph + Caption */}
+            <div className="lg:col-span-5 flex flex-col justify-between px-4 sm:px-10 lg:px-0 pb-14 lg:py-8 lg:pr-8">
+              <ApertureImageReveal delay={0.12} className="w-full">
+                <ParallaxImage
+                  src="/images/tile-fitting-editorial.jpg"
+                  alt="Master tiler laying large-format marble porcelain slab onto freshly combed tile adhesive ridges"
+                  className="aspect-[4/4.3] sm:aspect-[4/4.5] w-full bg-[#111820]"
+                />
+              </ApertureImageReveal>
 
-              <BlurScaleReveal delay={0.08}>
-                <h2 className="text-3xl sm:text-4xl lg:text-[48px] font-light tracking-[-0.025em] leading-[1.1] text-[#07172B]">
-                  Elevating modern architecture through{' '}
-                  <span className="font-editorial italic text-[#16A34A] font-normal">
-                    ecological luxury
-                  </span>
-                </h2>
-              </BlurScaleReveal>
-
-              <BlurScaleReveal delay={0.14}>
-                <p className="text-base text-[#334155] leading-relaxed">
-                  {COMPANY_INFO.shortAbout}
+              <BlurScaleReveal delay={0.22}>
+                <p className="mt-5 text-[13px] sm:text-sm text-white/60 leading-relaxed max-w-md font-light">
+                  {COMPANY_INFO.legalName} crafts economical, ecological, and luxurious
+                  tile adhesives, skim coats, wall plasters, and industrial minerals.
                 </p>
-              </BlurScaleReveal>
-
-              <BlurScaleReveal delay={0.18}>
-                <p className="text-[15px] text-[#475569] leading-relaxed">
-                  {COMPANY_INFO.technologyParagraph}
-                </p>
-              </BlurScaleReveal>
-
-              <BlurScaleReveal delay={0.24}>
-                <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-5">
-                  <Link
-                    href="/company"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#07172B] hover:bg-[#16A34A] text-white text-sm font-medium transition-colors duration-250 group"
-                  >
-                    <span>Discover Our Story</span>
-                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </Link>
-                  <Link
-                    href="/brochures"
-                    className="inline-flex items-center justify-center gap-2 text-sm font-medium text-[#07172B] hover:text-[#16A34A] transition-colors py-1.5 sm:py-0"
-                  >
-                    <FileText className="w-4 h-4 text-[#16A34A]" />
-                    <span>Company Profile &amp; Brochures</span>
-                  </Link>
-                </div>
               </BlurScaleReveal>
             </div>
           </div>
 
-          {/* Precision Architectural Metric Strip */}
-          <div className="mt-16 sm:mt-24 rounded-3xl bg-[#F4F7FA] border border-[#E2E8F0] grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#E2E8F0] overflow-hidden">
+          {/* Sleek Dark Architectural Metric Strip */}
+          <div className="border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
             {KEY_METRICS.map((metric, idx) => (
               <ElasticPopReveal key={metric.label} delay={idx * 0.08}>
-                <div className="p-5 sm:p-8 hover:bg-white transition-colors h-full">
-                  <span className="font-mono text-[11px] text-[#16A34A] block mb-2">
+                <div className="px-5 sm:px-10 py-7 sm:py-9 hover:bg-white/[0.03] transition-colors h-full">
+                  <span className="font-mono text-[10px] tracking-[0.18em] text-[#22C55E] block mb-2">
                     0{idx + 1}
                   </span>
-                  <div className="text-3xl sm:text-5xl font-light text-[#07172B] tracking-tight">
+                  <div className="text-3xl sm:text-4xl font-light text-white tracking-tight">
                     <AnimatedCounter target={metric.value} suffix={metric.suffix} />
                   </div>
-                  <p className="mt-2 text-xs sm:text-sm text-[#475569] font-medium">
+                  <p className="mt-1.5 text-xs sm:text-sm text-white/55 font-normal">
                     {metric.label}
                   </p>
                 </div>
@@ -158,6 +130,9 @@ export const HomeClient: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Section 1.5: Full-Bleed Auto-Playing Architectural Villa Video */}
+      <ArchitecturalVideoSection />
 
       {/* Section 2: Interactive Signature Solutions Showcase */}
       {hasFeaturedProducts && (

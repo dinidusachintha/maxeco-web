@@ -8,13 +8,7 @@
   "components\\HomeClient.tsx -> @/components/ProductModal": {
     "id": "components\\HomeClient.tsx -> @/components/ProductModal",
     "files": [
-      "static/chunks/_app-pages-browser_src_components_ProductModal_tsx-_f01b1.js"
-    ]
-  },
-  "components\\ProductsClient.tsx -> @/components/ProductModal": {
-    "id": "components\\ProductsClient.tsx -> @/components/ProductModal",
-    "files": [
-      "static/chunks/_app-pages-browser_src_components_ProductModal_tsx-_f01b0.js"
+      "static/chunks/_app-pages-browser_src_components_ProductModal_tsx.js"
     ]
   }
 }
