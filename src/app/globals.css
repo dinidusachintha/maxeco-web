@@ -124,6 +124,34 @@
   animation-play-state: paused;
 }
 
+@keyframes mist-drift-slow {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes mist-drift-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.animate-mist-slow {
+  animation: mist-drift-slow 46s linear infinite;
+  will-change: transform;
+}
+
+.animate-mist-reverse {
+  animation: mist-drift-reverse 34s linear infinite;
+  will-change: transform;
+}
+
 @keyframes skeleton-shimmer {
   0% {
     transform: translateX(-100%);
@@ -175,6 +203,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
+  .animate-mist-slow,
+  .animate-mist-reverse,
   .skeleton::after,
   .skeleton-dark::after {
     animation: none;

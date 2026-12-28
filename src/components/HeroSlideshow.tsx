@@ -15,7 +15,8 @@ export const HeroSlideshow: React.FC = () => {
   });
 
   // Layered 3D depth parallax speeds as user scrolls
-  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '26%']);
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '12%']);
+  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '24%']);
   const fgY = useTransform(scrollYProgress, [0, 1], ['0%', '-6%']);
 
   const marqueeItems =
@@ -35,18 +36,68 @@ export const HeroSlideshow: React.FC = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#0B0F14]"
+      className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#060B11]"
       aria-label="Maxeco Monumental Hero Showcase"
     >
-      {/* LAYER 0: Clean Dark Architectural Studio Backdrop (No Background Image) */}
+      {/* LAYER 0 (z-0): Twilight Concrete & Stone Construction Site Backdrop */}
+      <motion.div
+        style={{ y: bgY }}
+        className="absolute inset-0 z-0 will-change-transform"
+      >
+        <motion.img
+          src="/images/hero-site-bg.jpg"
+          alt="Modern concrete and stone residence illuminated at twilight"
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+          initial={{ scale: 1.06, opacity: 0.72 }}
+          animate={{ scale: 1.0, opacity: 1 }}
+          transition={{ duration: 1.35, ease: ARCHITECTURAL_EASE }}
+          className="w-full h-full object-cover object-center"
+        />
+        {/* Balanced Twilight Depth Vignette */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-[#060B11]/65 via-[#060B11]/18 to-[#060B11]/88"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#060B11]/45 via-transparent to-[#060B11]/45"
+        />
+      </motion.div>
+
+      {/* LAYER 1.5 (z-15): Volumetric Ground Mist & Warm Architectural Backlight BEHIND Products */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          background:
-            'radial-gradient(75% 65% at 50% 34%, rgba(25, 42, 62, 0.55) 0%, rgba(11, 15, 20, 0.92) 65%, #0B0F14 100%)',
-        }}
-      />
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] z-[15] overflow-hidden"
+      >
+        {/* Warm amber glow spilled from the villa's downlights onto the evening mist */}
+        <div
+          className="absolute inset-x-0 bottom-[10%] mx-auto w-[92%] max-w-[1040px] h-[68%] rounded-full blur-3xl opacity-55"
+          style={{
+            background:
+              'radial-gradient(ellipse at 50% 60%, rgba(232, 157, 80, 0.36) 0%, rgba(194, 114, 46, 0.16) 46%, transparent 78%)',
+          }}
+        />
+
+        {/* Seamless Drifting Volumetric Mist Layer (Mid-Ground) */}
+        <div className="absolute inset-x-0 bottom-0 h-[82%] opacity-75 mix-blend-screen">
+          <div className="flex w-[200%] h-full animate-mist-slow">
+            <img
+              src="/images/hero-mist.png"
+              alt=""
+              decoding="async"
+              className="w-1/2 h-full object-cover object-bottom"
+            />
+            <img
+              src="/images/hero-mist.png"
+              alt=""
+              decoding="async"
+              className="w-1/2 h-full object-cover object-bottom"
+            />
+          </div>
+        </div>
+      </div>
 
       {/* MAIN MONUMENTAL 3D DEPTH STAGE */}
       <div className="relative flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-8 pt-28 sm:pt-32 pb-8 sm:pb-12 flex flex-col justify-end">
@@ -54,7 +105,7 @@ export const HeroSlideshow: React.FC = () => {
           Maxeco Minerals and Coatings — Luxurious Ecological Building Solutions
         </h1>
 
-        {/* LAYER 1 (z-10): Giant Edge-to-Edge Monumental Display Word BEHIND Products */}
+        {/* LAYER 1 (z-10): Giant Edge-to-Edge Monumental Display Word BEHIND Products & Mist */}
         <motion.div
           style={{ y: textY }}
           aria-hidden="true"
@@ -64,21 +115,36 @@ export const HeroSlideshow: React.FC = () => {
             initial={{ opacity: 0, y: 54, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.95, ease: ARCHITECTURAL_EASE }}
-            className="font-monument uppercase text-[24vw] sm:text-[22vw] lg:text-[20vw] xl:text-[275px] leading-[0.82] tracking-[-0.04em] bg-gradient-to-b from-[#F5F7F2] via-[#E5ECE7]/88 to-[#CBD5E1]/22 bg-clip-text text-transparent drop-shadow-[0_12px_36px_rgba(4,14,26,0.45)]"
+            className="font-monument uppercase text-[24vw] sm:text-[22vw] lg:text-[20vw] xl:text-[275px] leading-[0.82] tracking-[-0.04em] bg-gradient-to-b from-[#F5EFE6]/95 via-[#E8DFD1]/82 to-[#C8B9A6]/18 bg-clip-text text-transparent drop-shadow-[0_14px_38px_rgba(4,10,18,0.55)]"
           >
             BUILD
           </motion.span>
         </motion.div>
 
-        {/* LAYER 2 (z-20): Foreground Sculptural Product Cutout OVERLAPPING Giant Letters */}
+        {/* LAYER 2 (z-20): Foreground Sculptural Products Color-Synced to Twilight Site */}
         <motion.div
           style={{ y: fgY }}
           className="relative z-20 mx-auto w-full flex-1 flex flex-col items-center justify-center pt-10 sm:pt-14 pb-4 will-change-transform"
         >
-          {/* Realistic Ground Contact Shadow on Twilight Stone Courtyard */}
+          {/* Warm Backlit Rim Aura behind product edges */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-4 sm:bottom-6 w-[80%] sm:w-[58%] max-w-[740px] h-14 sm:h-16 rounded-full bg-black/85 blur-2xl"
+            className="pointer-events-none absolute bottom-10 sm:bottom-14 w-[66%] sm:w-[46%] max-w-[620px] h-40 sm:h-52 rounded-full blur-3xl opacity-45"
+            style={{
+              background:
+                'radial-gradient(ellipse at center, rgba(235, 162, 86, 0.35) 0%, rgba(16, 28, 42, 0.1) 60%, transparent 80%)',
+            }}
+          />
+
+          {/* Tight Core Contact Shadow on Wet Ground */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-5 sm:bottom-7 w-[72%] sm:w-[50%] max-w-[660px] h-10 sm:h-12 rounded-full bg-black/92 blur-xl"
+          />
+          {/* Wider Ambient Dispersed Ground Shadow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-2 sm:bottom-4 w-[86%] sm:w-[62%] max-w-[780px] h-16 sm:h-20 rounded-full bg-[#04080E]/85 blur-2xl"
           />
 
           <motion.img
@@ -90,7 +156,7 @@ export const HeroSlideshow: React.FC = () => {
             initial={{ opacity: 0, y: 42, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 1.0, delay: 0.16, ease: ARCHITECTURAL_EASE }}
-            className="relative z-10 w-[94vw] sm:w-[76vw] md:w-[64vw] lg:w-[54vw] max-w-[820px] h-auto object-contain drop-shadow-[0_28px_40px_rgba(0,0,0,0.88)]"
+            className="relative z-10 w-[94vw] sm:w-[76vw] md:w-[64vw] lg:w-[54vw] max-w-[820px] h-auto object-contain brightness-[0.86] contrast-[1.08] saturate-[0.94] sepia-[0.07] drop-shadow-[0_26px_38px_rgba(0,0,0,0.92)]"
           />
         </motion.div>
 
@@ -124,8 +190,35 @@ export const HeroSlideshow: React.FC = () => {
         </div>
       </div>
 
+      {/* LAYER 2.5 (z-25): Delicate Low-Lying Ground Mist Veil IN FRONT of Product Base */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-10 h-[28%] sm:h-[32%] z-[25] overflow-hidden"
+        style={{
+          maskImage:
+            'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 48%, rgba(0,0,0,0) 100%)',
+          WebkitMaskImage:
+            'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 48%, rgba(0,0,0,0) 100%)',
+        }}
+      >
+        <div className="flex w-[200%] h-full animate-mist-reverse opacity-55 mix-blend-screen">
+          <img
+            src="/images/hero-mist.png"
+            alt=""
+            decoding="async"
+            className="w-1/2 h-full object-cover object-bottom"
+          />
+          <img
+            src="/images/hero-mist.png"
+            alt=""
+            decoding="async"
+            className="w-1/2 h-full object-cover object-bottom"
+          />
+        </div>
+      </div>
+
       {/* Bottom Live Product Portfolio Marquee Ribbon */}
-      <div className="relative z-30 border-t border-white/12 bg-[#040E1A]/90 backdrop-blur-md py-3.5 overflow-hidden">
+      <div className="relative z-30 border-t border-white/12 bg-[#060B11]/90 backdrop-blur-md py-3.5 overflow-hidden">
         <div className="animate-marquee items-center gap-8 text-xs font-mono uppercase tracking-[0.18em] text-white/75">
           {[...marqueeItems, ...marqueeItems].map((name, i) => (
             <span key={`${name}-${i}`} className="inline-flex items-center gap-8 shrink-0">
