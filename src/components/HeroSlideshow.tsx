@@ -53,35 +53,35 @@ export const HeroSlideshow: React.FC = () => {
           initial={{ scale: 1.06, opacity: 0.72 }}
           animate={{ scale: 1.0, opacity: 1 }}
           transition={{ duration: 1.35, ease: ARCHITECTURAL_EASE }}
-          className="w-full h-full object-cover object-center"
+          className="w-full h-full object-cover object-center brightness-[0.52] contrast-[1.08]"
         />
-        {/* Balanced Twilight Depth Vignette */}
+        {/* Deepened Twilight Depth Vignette to Keep Focus on Foreground Products */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#060B11]/65 via-[#060B11]/18 to-[#060B11]/88"
+          className="absolute inset-0 bg-gradient-to-b from-[#060B11]/80 via-[#060B11]/48 to-[#060B11]/94"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#060B11]/45 via-transparent to-[#060B11]/45"
+          className="absolute inset-0 bg-gradient-to-r from-[#060B11]/65 via-[#060B11]/20 to-[#060B11]/65"
         />
       </motion.div>
 
-      {/* LAYER 1.5 (z-15): Volumetric Ground Mist & Warm Architectural Backlight BEHIND Products */}
+      {/* LAYER 1.5 (z-15): Subtle Volumetric Ground Mist & Soft Warm Rim Behind Products */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] z-[15] overflow-hidden"
       >
-        {/* Warm amber glow spilled from the villa's downlights onto the evening mist */}
+        {/* Restrained warm backlight rim so products separate cleanly from dark backdrop */}
         <div
-          className="absolute inset-x-0 bottom-[10%] mx-auto w-[92%] max-w-[1040px] h-[68%] rounded-full blur-3xl opacity-55"
+          className="absolute inset-x-0 bottom-[14%] mx-auto w-[80%] max-w-[900px] h-[58%] rounded-full blur-3xl opacity-22"
           style={{
             background:
-              'radial-gradient(ellipse at 50% 60%, rgba(232, 157, 80, 0.36) 0%, rgba(194, 114, 46, 0.16) 46%, transparent 78%)',
+              'radial-gradient(ellipse at 50% 60%, rgba(242, 184, 102, 0.28) 0%, rgba(180, 110, 44, 0.1) 48%, transparent 78%)',
           }}
         />
 
-        {/* Seamless Drifting Volumetric Mist Layer (Mid-Ground) */}
-        <div className="absolute inset-x-0 bottom-0 h-[82%] opacity-75 mix-blend-screen">
+        {/* Subtle Drifting Volumetric Mist Layer */}
+        <div className="absolute inset-x-0 bottom-0 h-[72%] opacity-25 mix-blend-screen">
           <div className="flex w-[200%] h-full animate-mist-slow">
             <img
               src="/images/hero-mist.png"
@@ -126,25 +126,25 @@ export const HeroSlideshow: React.FC = () => {
           style={{ y: fgY }}
           className="relative z-20 mx-auto w-full flex-1 flex flex-col items-center justify-center pt-10 sm:pt-14 pb-4 will-change-transform"
         >
-          {/* Warm Backlit Rim Aura behind product edges */}
+          {/* Crisp Backlit Rim Separation behind product silhouette */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-10 sm:bottom-14 w-[66%] sm:w-[46%] max-w-[620px] h-40 sm:h-52 rounded-full blur-3xl opacity-45"
+            className="pointer-events-none absolute bottom-12 sm:bottom-16 w-[62%] sm:w-[44%] max-w-[580px] h-36 sm:h-48 rounded-full blur-3xl opacity-30"
             style={{
               background:
-                'radial-gradient(ellipse at center, rgba(235, 162, 86, 0.35) 0%, rgba(16, 28, 42, 0.1) 60%, transparent 80%)',
+                'radial-gradient(ellipse at center, rgba(255, 224, 178, 0.28) 0%, rgba(16, 28, 42, 0.08) 60%, transparent 80%)',
             }}
           />
 
           {/* Tight Core Contact Shadow on Wet Ground */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-5 sm:bottom-7 w-[72%] sm:w-[50%] max-w-[660px] h-10 sm:h-12 rounded-full bg-black/92 blur-xl"
+            className="pointer-events-none absolute bottom-5 sm:bottom-7 w-[72%] sm:w-[50%] max-w-[660px] h-10 sm:h-12 rounded-full bg-black/95 blur-xl"
           />
           {/* Wider Ambient Dispersed Ground Shadow */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-2 sm:bottom-4 w-[86%] sm:w-[62%] max-w-[780px] h-16 sm:h-20 rounded-full bg-[#04080E]/85 blur-2xl"
+            className="pointer-events-none absolute bottom-2 sm:bottom-4 w-[86%] sm:w-[62%] max-w-[780px] h-16 sm:h-20 rounded-full bg-[#04080E]/90 blur-2xl"
           />
 
           <motion.img
@@ -156,7 +156,7 @@ export const HeroSlideshow: React.FC = () => {
             initial={{ opacity: 0, y: 42, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 1.0, delay: 0.16, ease: ARCHITECTURAL_EASE }}
-            className="relative z-10 w-[94vw] sm:w-[76vw] md:w-[64vw] lg:w-[54vw] max-w-[820px] h-auto object-contain brightness-[0.86] contrast-[1.08] saturate-[0.94] sepia-[0.07] drop-shadow-[0_26px_38px_rgba(0,0,0,0.92)]"
+            className="relative z-10 w-[94vw] sm:w-[76vw] md:w-[64vw] lg:w-[54vw] max-w-[820px] h-auto object-contain brightness-[1.03] contrast-[1.08] saturate-[1.04] drop-shadow-[0_30px_44px_rgba(0,0,0,0.96)]"
           />
         </motion.div>
 
@@ -201,7 +201,7 @@ export const HeroSlideshow: React.FC = () => {
             'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 48%, rgba(0,0,0,0) 100%)',
         }}
       >
-        <div className="flex w-[200%] h-full animate-mist-reverse opacity-55 mix-blend-screen">
+        <div className="flex w-[200%] h-full animate-mist-reverse opacity-28 mix-blend-screen">
           <img
             src="/images/hero-mist.png"
             alt=""

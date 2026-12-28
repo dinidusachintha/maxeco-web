@@ -9,7 +9,6 @@ import {
 } from 'lucide-react';
 import { ArchitecturalVideoSection } from '@/components/ArchitecturalVideoSection';
 import { HeroSlideshow } from '@/components/HeroSlideshow';
-import { SectorSplitSection } from '@/components/SectorSplitSection';
 import { TileFittedProjectsSection } from '@/components/TileFittedProjectsSection';
 import {
   AnimatedCounter,
@@ -125,9 +124,6 @@ export const HomeClient: React.FC = () => {
 
       {/* Section 1.5: Full-Bleed Auto-Playing Architectural Villa Video */}
       <ArchitecturalVideoSection />
-
-      {/* Section 1.6: Residential & Commercial Architectural Sector Split */}
-      <SectorSplitSection />
 
       {/* Section 1.75: Selected Tile-Fitted Architectural Projects */}
       <TileFittedProjectsSection />
