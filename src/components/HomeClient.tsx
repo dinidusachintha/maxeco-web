@@ -6,32 +6,23 @@ import Link from 'next/link';
 import {
   ArrowRight,
   ArrowUpRight,
-  Award,
-  Building2,
-  Gem,
-  Leaf,
 } from 'lucide-react';
 import { ArchitecturalVideoSection } from '@/components/ArchitecturalVideoSection';
 import { HeroSlideshow } from '@/components/HeroSlideshow';
+import { SectorSplitSection } from '@/components/SectorSplitSection';
 import { TileFittedProjectsSection } from '@/components/TileFittedProjectsSection';
 import {
   AnimatedCounter,
   ApertureImageReveal,
   BlurScaleReveal,
-  DiagonalStaggerItem,
   ElasticPopReveal,
-  HorizonSlideReveal,
   PageTransition,
   ParallaxImage,
   ScrollScaleContainer,
-  StaggerGroup,
-  TiltCardReveal,
 } from '@/components/MotionPrimitives';
 import { ProductCarousel } from '@/components/ProductCarousel';
 import {
   COMPANY_INFO,
-  CORE_PILLARS,
-  INDUSTRIES_SERVED,
   KEY_METRICS,
 } from '@/data/company';
 import { PRODUCTS, ProductItem } from '@/data/products';
@@ -135,6 +126,9 @@ export const HomeClient: React.FC = () => {
       {/* Section 1.5: Full-Bleed Auto-Playing Architectural Villa Video */}
       <ArchitecturalVideoSection />
 
+      {/* Section 1.6: Residential & Commercial Architectural Sector Split */}
+      <SectorSplitSection />
+
       {/* Section 1.75: Selected Tile-Fitted Architectural Projects */}
       <TileFittedProjectsSection />
 
@@ -179,224 +173,60 @@ export const HomeClient: React.FC = () => {
         </section>
       )}
 
-      {/* Section 3: Asymmetric Bento Pillars Grid */}
-      <section className="py-16 sm:py-24 lg:py-32 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-16">
-            <HorizonSlideReveal from="left" className="max-w-2xl space-y-3">
-              <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.18em] text-[#16A34A]">
-                <span className="w-8 h-[2px] bg-[#16A34A]" />
-                <span>The Maxeco Standard</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-light tracking-tight text-[#07172B]">
-                Where sustainable science meets{' '}
-                <span className="font-editorial italic text-[#16A34A]">
-                  enduring craftsmanship
-                </span>
-              </h2>
-            </HorizonSlideReveal>
-
-            <HorizonSlideReveal from="right" delay={0.1} className="max-w-md">
-              <p className="text-sm sm:text-[15px] text-[#475569] leading-relaxed">
-                Every coating and mineral formulation is engineered to balance site
-                economics, environmental responsibility, and timeless surface luxury.
-              </p>
-            </HorizonSlideReveal>
-          </div>
-
-          {/* 2x2 Asymmetric Bento Layout */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6">
-            {CORE_PILLARS.map((pillar, idx) => {
-              const isWide = idx === 0 || idx === 3;
-              const isFeaturedDark = idx === 0;
-              return (
-                <TiltCardReveal
-                  key={pillar.number}
-                  delay={idx * 0.08}
-                  className={isWide ? 'md:col-span-7' : 'md:col-span-5'}
-                >
-                  <div
-                    className={`group h-full p-7 sm:p-9 rounded-3xl border transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 ${
-                      isFeaturedDark
-                        ? 'bg-[#07172B] text-white border-[#07172B] shadow-lg'
-                        : 'bg-[#F4F7FA] text-[#07172B] border-[#E2E8F0] hover:bg-white hover:border-[#07172B] hover:shadow-lg'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-8">
-                        <span
-                          className={`font-mono text-xs px-3 py-1 rounded-full ${
-                            isFeaturedDark
-                              ? 'bg-white/10 text-[#4ADE80]'
-                              : 'bg-white border border-[#E2E8F0] text-[#07172B] group-hover:bg-[#07172B] group-hover:text-white'
-                          } transition-colors`}
-                        >
-                          {pillar.number}
-                        </span>
-                        <Leaf
-                          className={`w-4 h-4 ${
-                            isFeaturedDark ? 'text-[#4ADE80]' : 'text-[#16A34A]'
-                          }`}
-                        />
-                      </div>
-                      <h3 className="text-xl sm:text-2xl font-medium mb-3">
-                        {pillar.title}
-                      </h3>
-                      <p
-                        className={`text-sm sm:text-[15px] leading-relaxed ${
-                          isFeaturedDark ? 'text-white/75' : 'text-[#475569]'
-                        }`}
-                      >
-                        {pillar.description}
-                      </p>
-                    </div>
-                    <div
-                      className={`mt-8 h-[2px] w-12 group-hover:w-full transition-all duration-400 rounded-full ${
-                        isFeaturedDark
-                          ? 'bg-[#4ADE80]'
-                          : 'bg-[#CBD5E1] group-hover:bg-[#16A34A]'
-                      }`}
-                    />
-                  </div>
-                </TiltCardReveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Section 4: Midnight Navy Industrial Minerals & Sectors Showcase */}
-      <section className="py-16 sm:py-24 lg:py-32 bg-[#07172B] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-6 space-y-6">
-              <BlurScaleReveal>
-                <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-mono uppercase tracking-[0.18em] text-[#4ADE80]">
-                  <Gem className="w-3.5 h-3.5" />
-                  <span>Industrial Minerals Division</span>
+      {/* Section 5: Dark Architectural Trusted Project Partner CTA Band */}
+      <section
+        id="partner-cta"
+        className="py-16 sm:py-24 lg:py-28 bg-[#0B0F14] text-white border-t border-white/10 overflow-hidden"
+      >
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14">
+          <BlurScaleReveal>
+            <div
+              className="relative overflow-hidden bg-[#0D141D] border border-white/12 p-7 sm:p-12 lg:p-16 flex flex-col lg:flex-row lg:items-end justify-between gap-10"
+              style={{
+                background:
+                  'radial-gradient(65% 110% at 96% 8%, rgba(22, 163, 74, 0.16) 0%, rgba(13, 20, 29, 0.96) 62%, #0D141D 100%)',
+              }}
+            >
+              <div className="max-w-2xl space-y-5">
+                <div className="inline-flex items-center gap-2.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#22C55E]">
+                  <span>///</span>
+                  <span>TRUSTED PROJECT PARTNER</span>
                 </div>
-              </BlurScaleReveal>
 
-              <HorizonSlideReveal from="left" delay={0.08}>
-                <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-light leading-[1.12]">
-                  Responsibly mined{' '}
-                  <span className="font-editorial italic text-[#4ADE80]">
-                    Dolomite, Calcite, Feldspar &amp; Clay
-                  </span>
-                </h2>
-              </HorizonSlideReveal>
-
-              <BlurScaleReveal delay={0.14}>
-                <p className="text-[15px] text-white/75 leading-relaxed">
-                  {COMPANY_INFO.mineralsParagraph}
-                </p>
-              </BlurScaleReveal>
-
-              <StaggerGroup
-                className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2"
-                staggerDelay={0.07}
-              >
-                {['Dolomite', 'Calcite', 'Feldspar', 'Natural Clay'].map((mineral) => (
-                  <DiagonalStaggerItem
-                    key={mineral}
-                    className="px-4 py-3.5 rounded-2xl glass-card-dark text-center hover:border-[#4ADE80] transition-colors"
-                  >
-                    <p className="text-sm font-medium text-white">{mineral}</p>
-                    <p className="text-[10px] font-mono uppercase text-[#4ADE80] mt-1">
-                      High Purity
-                    </p>
-                  </DiagonalStaggerItem>
-                ))}
-              </StaggerGroup>
-
-              <ElasticPopReveal delay={0.2}>
-                <div className="pt-3">
-                  <Link
-                    href="/products?category=Industrial%20Minerals"
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#16A34A] hover:bg-white hover:text-[#07172B] text-white text-sm font-medium transition-colors"
-                  >
-                    <span>Explore Mineral Specifications</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              </ElasticPopReveal>
-            </div>
-
-            <div className="lg:col-span-6">
-              <ApertureImageReveal delay={0.14}>
-                <ParallaxImage
-                  src="/images/prod-minerals.jpg"
-                  alt="High-Purity Dolomite, Calcite, Feldspar, and Natural Clay"
-                  className="rounded-3xl aspect-[4/3] border border-white/15 shadow-2xl"
-                />
-              </ApertureImageReveal>
-            </div>
-          </div>
-
-          {/* Industries Served Row */}
-          <StaggerGroup
-            className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mt-16 sm:mt-20 pt-12 sm:pt-14 border-t border-white/12"
-            staggerDelay={0.1}
-          >
-            {INDUSTRIES_SERVED.map((sector) => (
-              <DiagonalStaggerItem
-                key={sector.id}
-                className="p-6 sm:p-7 rounded-2xl glass-card-dark hover:border-[#4ADE80] transition-colors"
-              >
-                <div className="flex items-center gap-2.5 text-[#4ADE80] text-xs font-mono uppercase tracking-wider mb-3">
-                  <Building2 className="w-3.5 h-3.5" />
-                  <span>{sector.subtitle}</span>
-                </div>
-                <h3 className="text-xl font-medium text-white mb-2">{sector.title}</h3>
-                <p className="text-sm text-white/70 leading-relaxed">
-                  {sector.description}
-                </p>
-              </DiagonalStaggerItem>
-            ))}
-          </StaggerGroup>
-        </div>
-      </section>
-
-      {/* Section 5: Executive Partner CTA Band */}
-      <section className="py-16 sm:py-24 bg-[#F4F7FA]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <ElasticPopReveal>
-            <div className="rounded-3xl sm:rounded-[34px] p-7 sm:p-12 lg:p-16 bg-white border border-[#E2E8F0] shadow-[0_24px_60px_-28px_rgba(7,23,43,0.14)] flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-              <div className="max-w-2xl space-y-4">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECFDF3] border border-[#BBF7D0] text-xs font-mono uppercase tracking-wider text-[#07172B]">
-                  <Award className="w-3.5 h-3.5 text-[#16A34A]" />
-                  <span>Trusted Project Partner</span>
-                </div>
-                <h2 className="text-2xl sm:text-4xl font-light text-[#07172B] leading-tight">
+                <h2 className="text-[32px] sm:text-4xl lg:text-[48px] font-normal tracking-[-0.03em] leading-[1.08] text-white">
                   Ready to specify{' '}
-                  <span className="font-editorial italic text-[#16A34A]">
-                    Maxeco solutions
-                  </span>{' '}
+                  <span className="text-[#22C55E]">Maxeco solutions</span>{' '}
                   for your next project?
                 </h2>
-                <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
-                  Request tailored architectural samples, bulk mineral pricing, or technical
-                  specifications directly from our engineering and sales advisors.
+
+                <p className="text-sm sm:text-[15px] text-white/65 leading-relaxed font-light max-w-xl">
+                  Request tailored architectural samples, bulk mineral pricing, or
+                  technical specifications directly from our engineering and sales
+                  advisors.
                 </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 shrink-0 w-full lg:w-auto">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3.5 shrink-0 w-full lg:w-auto">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#07172B] hover:bg-[#16A34A] text-white text-sm font-medium transition-colors duration-250"
+                  className="inline-flex items-center justify-between gap-7 px-5 py-3.5 bg-white/[0.07] hover:bg-white/[0.14] border border-white/15 text-white text-sm font-medium transition-all duration-250 group"
                 >
                   <span>Contact Our Team</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <span className="w-7 h-7 border border-[#22C55E]/80 group-hover:bg-[#22C55E] text-[#22C55E] group-hover:text-[#040E1A] flex items-center justify-center transition-colors">
+                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
                 </Link>
+
                 <Link
                   href="/brochures"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#F4F7FA] hover:bg-[#07172B] hover:text-white border border-[#CBD5E1] text-[#07172B] text-sm font-medium transition-colors"
+                  className="inline-flex items-center justify-between gap-6 px-5 py-3.5 bg-transparent hover:bg-white/[0.06] border border-white/12 text-white/85 hover:text-white text-sm font-medium transition-all duration-250 group"
                 >
                   <span>View Brochures</span>
+                  <ArrowRight className="w-4 h-4 text-[#22C55E] transition-transform duration-250 group-hover:translate-x-0.5" />
                 </Link>
               </div>
             </div>
-          </ElasticPopReveal>
+          </BlurScaleReveal>
         </div>
       </section>
 
