@@ -230,15 +230,15 @@ export const ProductsClient: React.FC = () => {
         </div>
       </section>
 
-      {/* Main Dark Obsidian Architectural Catalogue Canvas */}
-      <section className="pb-16 sm:pb-24 bg-[#0B0F14] text-white border-t border-white/10">
+      {/* Main Clean White Architectural Official Catalogue Canvas */}
+      <section className="pb-16 sm:pb-24 bg-white text-[#0B0F14] border-t border-[#E2E8F0]">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14">
-          {/* Overlapping Floating Glass Filter & Search Bar (Previous Pill Style — Dark Matched & Bug-Free) */}
+          {/* Overlapping Floating White Glass Filter & Search Bar */}
           {PRODUCTS.length > 0 && (
-            <div className="sticky top-[70px] sm:top-[84px] z-30 -mt-9 mb-10 rounded-2xl bg-[#0D141D]/92 backdrop-blur-xl border border-white/15 p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)]">
+            <div className="sticky top-[70px] sm:top-[84px] z-30 -mt-9 mb-10 rounded-2xl bg-white/92 backdrop-blur-xl border border-[#E2E8F0] p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4 shadow-[0_24px_60px_-24px_rgba(11,15,20,0.18)]">
               {/* Category Pills */}
               <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0 snap-x">
-                <SlidersHorizontal className="w-4 h-4 text-[#22C55E] shrink-0 mr-1" />
+                <SlidersHorizontal className="w-4 h-4 text-[#16A34A] shrink-0 mr-1" />
                 {PRODUCT_CATEGORIES.map((category) => {
                   const active = selectedCategory === category;
                   return (
@@ -249,15 +249,15 @@ export const ProductsClient: React.FC = () => {
                       aria-pressed={active}
                       className={`relative isolate shrink-0 snap-start px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
                         active
-                          ? 'text-[#040E1A]'
-                          : 'text-white/80 hover:text-white hover:bg-white/10 bg-white/[0.05]'
+                          ? 'text-white'
+                          : 'text-[#0B0F14] hover:bg-[#E2E8F0]/70 bg-[#F4F7FA]'
                       }`}
                     >
                       {active && (
                         <motion.span
                           layoutId="product-filter-pill"
                           transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                          className="absolute inset-0 rounded-full bg-[#22C55E] z-0"
+                          className="absolute inset-0 rounded-full bg-[#0B0F14] z-0"
                         />
                       )}
                       <span className="relative z-10">{category}</span>
@@ -268,21 +268,21 @@ export const ProductsClient: React.FC = () => {
 
               {/* Rounded Search Input */}
               <div className="relative w-full lg:w-72">
-                <Search className="w-4 h-4 text-white/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search products or codes..."
                   aria-label="Search products"
-                  className="w-full pl-10 pr-9 py-2.5 rounded-full bg-white/[0.06] border border-white/15 text-base sm:text-sm text-white placeholder:text-white/45 focus:outline-none focus:border-[#22C55E] focus:bg-white/[0.1] transition-colors"
+                  className="w-full pl-10 pr-9 py-2.5 rounded-full bg-[#F4F7FA] border border-[#CBD5E1] text-base sm:text-sm text-[#0B0F14] placeholder:text-[#64748B] focus:outline-none focus:border-[#0B0F14] focus:bg-white transition-colors"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery('')}
                     aria-label="Clear search"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-white/50 hover:text-white cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#0B0F14] cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -294,63 +294,63 @@ export const ProductsClient: React.FC = () => {
           {/* Editorial Section Intro */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
             <BlurScaleReveal className="space-y-2.5 max-w-2xl">
-              <div className="inline-flex items-center gap-2.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#22C55E]">
+              <div className="inline-flex items-center gap-2.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#16A34A]">
                 <span>///</span>
                 <span>OFFICIAL CATALOGUE</span>
               </div>
-              <h2 className="text-[32px] sm:text-4xl lg:text-[48px] font-normal tracking-[-0.03em] leading-[1.08] text-white">
+              <h2 className="text-[32px] sm:text-4xl lg:text-[48px] font-normal tracking-[-0.03em] leading-[1.08] text-[#0B0F14]">
                 Architectural finishes &amp;{' '}
-                <span className="text-[#22C55E]">mineral systems.</span>
+                <span className="text-[#16A34A]">mineral systems.</span>
               </h2>
             </BlurScaleReveal>
 
             <BlurScaleReveal delay={0.08}>
-              <div className="font-mono text-xs text-white/55 tracking-[0.14em]">
-                Showing <span className="text-white">{filteredProducts.length}</span> of{' '}
+              <div className="font-mono text-xs text-[#64748B] tracking-[0.14em]">
+                Showing <span className="text-[#0B0F14] font-medium">{filteredProducts.length}</span> of{' '}
                 <span>{PRODUCTS.length}</span> solutions
               </div>
             </BlurScaleReveal>
           </div>
 
           {PRODUCTS.length === 0 ? (
-            <div className="py-20 px-6 sm:px-12 text-center bg-[#0D141D] border border-white/12 max-w-3xl mx-auto space-y-5">
-              <div className="w-14 h-14 bg-[#22C55E]/10 border border-[#22C55E]/30 text-[#22C55E] flex items-center justify-center mx-auto">
+            <div className="py-20 px-6 sm:px-12 text-center bg-[#F8FAFC] border border-[#E2E8F0] max-w-3xl mx-auto space-y-5">
+              <div className="w-14 h-14 bg-[#ECFDF3] border border-[#BBF7D0] text-[#16A34A] flex items-center justify-center mx-auto">
                 <Package className="w-6 h-6" />
               </div>
               <div className="space-y-2">
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#22C55E]">
+                <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#16A34A]">
                   /// CATALOGUE UPDATING
                 </p>
-                <h2 className="text-2xl sm:text-3xl font-normal text-white">
+                <h2 className="text-2xl sm:text-3xl font-normal text-[#0B0F14]">
                   Our official product lineup is coming soon
                 </h2>
               </div>
               <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-medium transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#0B0F14] hover:bg-[#16A34A] text-white text-sm font-medium transition-colors"
                 >
                   <span>Contact Sales Team</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/brochures"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-white/[0.05] border border-white/12 text-white text-sm font-medium transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-white border border-[#CBD5E1] text-[#0B0F14] text-sm font-medium transition-colors"
                 >
-                  <FileText className="w-4 h-4 text-[#22C55E]" />
+                  <FileText className="w-4 h-4 text-[#16A34A]" />
                   <span>View Brochures</span>
                 </Link>
               </div>
             </div>
           ) : filteredProducts.length === 0 ? (
-            <div className="py-20 px-6 text-center bg-[#0D141D] border border-white/12 space-y-4">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#22C55E]">
+            <div className="py-20 px-6 text-center bg-[#F8FAFC] border border-[#E2E8F0] space-y-4">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#16A34A]">
                 /// NO RESULTS
               </p>
-              <p className="text-xl font-normal text-white">
+              <p className="text-xl font-normal text-[#0B0F14]">
                 No matching products found
               </p>
-              <p className="text-sm text-white/60 max-w-md mx-auto">
+              <p className="text-sm text-[#475569] max-w-md mx-auto">
                 Try clearing your search term or switching back to all product categories.
               </p>
               <button
@@ -359,7 +359,7 @@ export const ProductsClient: React.FC = () => {
                   setQuery('');
                   handleCategoryChange('All');
                 }}
-                className="mt-2 inline-flex items-center gap-3 px-5 py-2.5 bg-white/[0.06] hover:bg-[#22C55E] border border-white/15 hover:border-[#22C55E] text-white hover:text-[#040E1A] text-sm font-medium transition-colors cursor-pointer"
+                className="mt-2 inline-flex items-center gap-3 px-5 py-2.5 bg-[#0B0F14] hover:bg-[#16A34A] text-white text-sm font-medium transition-colors cursor-pointer"
               >
                 Reset Filters
               </button>
@@ -391,42 +391,31 @@ export const ProductsClient: React.FC = () => {
                         }
                       }}
                       aria-label={`View specifications for ${product.name}`}
-                      className="group overflow-hidden bg-[#0D141D] border border-white/12 hover:border-[#22C55E]/60 hover:-translate-y-1 shadow-[0_24px_56px_-28px_rgba(0,0,0,0.85)] transition-all duration-300 flex flex-col cursor-pointer focus-visible:outline-2 focus-visible:outline-[#22C55E]"
+                      className="group overflow-hidden bg-white border border-[#E2E8F0] hover:border-[#0B0F14] hover:-translate-y-1 hover:shadow-[0_28px_60px_-28px_rgba(11,15,20,0.18)] transition-all duration-300 flex flex-col cursor-pointer focus-visible:outline-2 focus-visible:outline-[#16A34A]"
                     >
-                      {/* Dark Studio Stage with Background-Free Floating Product Cutout */}
-                      <div className="relative aspect-[4/3.3] overflow-hidden bg-gradient-to-b from-[#111B27] via-[#0C131C] to-[#080C12] flex items-center justify-center p-6">
-                        {/* Subtle Radial Spotlight */}
+                      {/* Clean Porcelain Studio Stage with Floating Cutout */}
+                      <div className="relative aspect-[4/3.3] overflow-hidden bg-gradient-to-b from-[#F8FAFC] to-[#F1F5F9] flex items-center justify-center p-6">
+                        {/* Subtle Soft Floor Contact Shadow */}
                         <div
                           aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 m-auto w-[72%] h-[72%] rounded-full blur-2xl opacity-45 group-hover:opacity-75 transition-opacity duration-500"
-                          style={{
-                            background:
-                              'radial-gradient(circle at center, rgba(34, 197, 94, 0.16) 0%, rgba(255, 255, 255, 0.04) 48%, transparent 74%)',
-                          }}
-                        />
-
-                        {/* Ground Contact Shadow */}
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute bottom-5 w-[52%] h-5 rounded-full bg-black/85 blur-lg"
+                          className="pointer-events-none absolute bottom-5 w-[48%] h-4 rounded-full bg-[#0B0F14]/14 blur-md"
                         />
 
                         <OptimizedImage
                           src={cutoutSrc}
                           alt={product.name}
                           priority={idx < 3}
-                          darkSkeleton
                           wrapperClassName="relative z-10 w-full h-full flex items-center justify-center"
-                          className="w-full h-full object-contain drop-shadow-[0_20px_28px_rgba(0,0,0,0.75)] transition-transform duration-500 ease-out group-hover:scale-105 group-hover:-translate-y-1"
+                          className="w-full h-full object-contain drop-shadow-[0_18px_24px_rgba(11,15,20,0.16)] transition-transform duration-500 ease-out group-hover:scale-105 group-hover:-translate-y-1"
                         />
 
                         {/* Top Corner Stamps */}
                         <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between gap-2">
-                          <span className="px-2.5 py-1 bg-[#070B11]/85 backdrop-blur-md border border-white/12 font-mono text-[10px] tracking-[0.16em] text-white/85">
+                          <span className="px-2.5 py-1 bg-[#0B0F14] font-mono text-[10px] tracking-[0.16em] text-white">
                             {product.code}
                           </span>
                           {product.isEcoCertified && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#22C55E]/12 border border-[#22C55E]/35 font-mono text-[10px] uppercase tracking-[0.14em] text-[#22C55E]">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#ECFDF3] border border-[#BBF7D0] font-mono text-[10px] uppercase tracking-[0.14em] text-[#15803D]">
                               <Leaf className="w-3 h-3" />
                               Eco
                             </span>
@@ -435,14 +424,14 @@ export const ProductsClient: React.FC = () => {
 
                         {/* Available Colour Swatches */}
                         {product.availableColors && product.availableColors.length > 0 && (
-                          <div className="absolute bottom-3.5 left-4 z-20 inline-flex items-center gap-2 px-2.5 py-1 bg-[#070B11]/80 backdrop-blur-md border border-white/12 text-[10px] font-mono text-white/75">
+                          <div className="absolute bottom-3.5 left-4 z-20 inline-flex items-center gap-2 px-2.5 py-1 bg-white/95 backdrop-blur-sm border border-[#E2E8F0] text-[10px] font-mono text-[#0B0F14]">
                             <span className="flex items-center gap-1">
                               {product.availableColors.slice(0, 4).map((c) => (
                                 <span
                                   key={c.name}
                                   title={c.name}
                                   style={{ backgroundColor: c.hex }}
-                                  className="w-2.5 h-2.5 rounded-full border border-white/30"
+                                  className="w-2.5 h-2.5 rounded-full border border-black/20"
                                 />
                               ))}
                             </span>
@@ -453,34 +442,34 @@ export const ProductsClient: React.FC = () => {
                         )}
                       </div>
 
-                      {/* Dark Editorial Specification Details */}
-                      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-5 border-t border-white/10">
+                      {/* Crisp White Specification Details */}
+                      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-5 border-t border-[#E2E8F0] bg-white">
                         <div className="space-y-2.5">
-                          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#22C55E]">
+                          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#16A34A]">
                             /// {product.category}
                           </p>
-                          <h3 className="text-xl font-normal tracking-[-0.015em] text-white group-hover:text-[#22C55E] transition-colors">
+                          <h3 className="text-xl font-medium tracking-[-0.015em] text-[#0B0F14] group-hover:text-[#16A34A] transition-colors">
                             {product.name}
                           </h3>
-                          <p className="text-sm text-white/65 line-clamp-3 leading-relaxed font-light">
+                          <p className="text-sm text-[#475569] line-clamp-3 leading-relaxed">
                             {product.description}
                           </p>
                         </div>
 
                         {/* Card Footer Spec + Emerald Square Arrow */}
-                        <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-4">
+                        <div className="pt-4 border-t border-[#E2E8F0] flex items-center justify-between gap-4">
                           <div className="min-w-0">
-                            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/45 truncate">
+                            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#64748B] truncate">
                               {product.specs[2]?.label || product.specs[0]?.label || 'Packaging'}
                             </p>
-                            <p className="text-xs font-normal text-white/90 truncate mt-0.5">
+                            <p className="text-xs font-medium text-[#0B0F14] truncate mt-0.5">
                               {product.specs[2]?.value ||
                                 product.specs[0]?.value ||
                                 'Commercial Pack'}
                             </p>
                           </div>
 
-                          <span className="w-8 h-8 shrink-0 border border-[#22C55E]/75 group-hover:bg-[#22C55E] text-[#22C55E] group-hover:text-[#040E1A] flex items-center justify-center transition-colors duration-250">
+                          <span className="w-8 h-8 shrink-0 border border-[#16A34A]/70 group-hover:bg-[#16A34A] text-[#16A34A] group-hover:text-white flex items-center justify-center transition-colors duration-250">
                             <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                           </span>
                         </div>
@@ -492,25 +481,19 @@ export const ProductsClient: React.FC = () => {
             </div>
           )}
 
-          {/* Custom Spec / Bulk Order Callout (Matching Home Trusted Project Partner CTA) */}
+          {/* Custom Spec / Bulk Order Callout (Clean White Architectural Panel) */}
           <BlurScaleReveal className="mt-16 sm:mt-20">
-            <div
-              className="relative overflow-hidden bg-[#0D141D] border border-white/12 p-7 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-end justify-between gap-8"
-              style={{
-                background:
-                  'radial-gradient(65% 110% at 96% 8%, rgba(22, 163, 74, 0.16) 0%, rgba(13, 20, 29, 0.96) 62%, #0D141D 100%)',
-              }}
-            >
+            <div className="relative overflow-hidden bg-[#F8FAFC] border border-[#E2E8F0] p-7 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
               <div className="space-y-4 max-w-2xl">
-                <div className="inline-flex items-center gap-2.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#22C55E]">
+                <div className="inline-flex items-center gap-2.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#16A34A]">
                   <span>///</span>
                   <span>CUSTOM FORMULATIONS &amp; BULK SUPPLY</span>
                 </div>
-                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-normal tracking-[-0.025em] text-white leading-tight">
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-normal tracking-[-0.025em] text-[#0B0F14] leading-tight">
                   Need custom mineral grading or{' '}
-                  <span className="text-[#22C55E]">project batch pricing?</span>
+                  <span className="text-[#16A34A]">project batch pricing?</span>
                 </h3>
-                <p className="text-sm sm:text-[15px] text-white/65 leading-relaxed font-light">
+                <p className="text-sm sm:text-[15px] text-[#475569] leading-relaxed">
                   We partner directly with contractors, architects, animal feed producers,
                   and industrial buyers to supply tailored packaging and specifications.
                 </p>
@@ -518,10 +501,10 @@ export const ProductsClient: React.FC = () => {
 
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-between gap-7 px-5 py-3.5 bg-white/[0.07] hover:bg-white/[0.14] border border-white/15 text-white text-sm font-medium transition-all duration-250 group shrink-0 self-start lg:self-auto"
+                className="inline-flex items-center justify-between gap-7 px-5 py-3.5 bg-[#0B0F14] hover:bg-[#16A34A] text-white text-sm font-medium transition-all duration-250 group shrink-0 self-start lg:self-auto"
               >
                 <span>Request Custom Specification</span>
-                <span className="w-7 h-7 border border-[#22C55E]/80 group-hover:bg-[#22C55E] text-[#22C55E] group-hover:text-[#040E1A] flex items-center justify-center transition-colors">
+                <span className="w-7 h-7 border border-white/30 group-hover:border-white flex items-center justify-center transition-colors">
                   <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
               </Link>

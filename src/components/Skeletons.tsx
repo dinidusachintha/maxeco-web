@@ -108,30 +108,30 @@ export const HomeSkeleton: React.FC = () => (
 );
 
 export const ProductsSkeleton: React.FC = () => (
-  <div aria-busy="true" aria-label="Loading Products" className="bg-[#0B0F14]">
+  <div aria-busy="true" aria-label="Loading Products" className="bg-white">
     <PageHeaderSkeleton />
-    <section className="py-14 sm:py-20 bg-[#0B0F14] border-t border-white/10">
+    <section className="pb-16 sm:pb-24 bg-white border-t border-[#E2E8F0]">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14 space-y-10">
-        <div className="p-4 bg-[#0D141D] border border-white/12 flex flex-col lg:flex-row justify-between gap-4">
+        <div className="-mt-9 p-4 rounded-2xl bg-white border border-[#E2E8F0] flex flex-col lg:flex-row justify-between gap-4">
           <div className="flex items-center gap-2 overflow-hidden">
             {Array.from({ length: 5 }).map((_, idx) => (
-              <SkeletonBox key={idx} dark className="h-9 w-28 shrink-0" />
+              <SkeletonBox key={idx} className="h-9 w-28 rounded-full shrink-0" />
             ))}
           </div>
-          <SkeletonBox dark className="h-10 w-full lg:w-72" />
+          <SkeletonBox className="h-10 w-full lg:w-72 rounded-full" />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {Array.from({ length: 6 }).map((_, idx) => (
             <div
               key={idx}
-              className="overflow-hidden bg-[#0D141D] border border-white/12 flex flex-col"
+              className="overflow-hidden bg-white border border-[#E2E8F0] flex flex-col"
             >
-              <SkeletonBox dark className="aspect-[4/3.3] w-full" />
-              <div className="p-6 space-y-3.5 border-t border-white/10">
-                <SkeletonBox dark className="h-3 w-28" />
-                <SkeletonBox dark className="h-6 w-3/4" />
-                <SkeletonBox dark className="h-4 w-full" />
-                <SkeletonBox dark className="h-4 w-5/6" />
+              <SkeletonBox className="aspect-[4/3.3] w-full" />
+              <div className="p-6 space-y-3.5 border-t border-[#E2E8F0]">
+                <SkeletonBox className="h-3 w-28" />
+                <SkeletonBox className="h-6 w-3/4" />
+                <SkeletonBox className="h-4 w-full" />
+                <SkeletonBox className="h-4 w-5/6" />
               </div>
             </div>
           ))}
