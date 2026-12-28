@@ -9,7 +9,6 @@ import {
   useTransform,
 } from 'framer-motion';
 import {
-  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Leaf,
@@ -20,12 +19,6 @@ import { ARCHITECTURAL_EASE } from './MotionPrimitives';
 import { OptimizedImage } from './OptimizedImage';
 
 const AUTO_SLIDE_MS = 5400;
-
-function getCutoutSrc(imagePath: string): string {
-  const match = imagePath.match(/^\/images\/products\/([^/]+)\.(jpg|jpeg|png)$/i);
-  if (!match) return imagePath;
-  return `/images/products/cutouts/${match[1]}.png`;
-}
 
 interface ProductCarouselProps {
   onSelectProduct: (product: ProductItem) => void;
@@ -47,7 +40,7 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
   // Smooth multi-plane parallax float as user scrolls through the hero slider
   const bgParallaxY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
   const cardParallaxY = useTransform(scrollYProgress, [0, 1], ['18px', '-18px']);
-  const productParallaxY = useTransform(scrollYProgress, [0, 1], ['34px', '-34px']);
+  const productParallaxY = useTransform(scrollYProgress, [0, 1], ['32px', '-32px']);
 
   const current = featuredProducts[activeIdx];
   const shouldAutoAdvance = !isHovered && featuredProducts.length > 1;
@@ -86,7 +79,6 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
       if (!start || !t) return;
       const dx = t.clientX - start.x;
       const dy = t.clientY - start.y;
-      // Only trigger slide change on clear horizontal swipe — never hijack vertical scroll!
       if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) {
         if (dx < 0) {
           navigate(activeIdx + 1);
@@ -102,13 +94,6 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
     return null;
   }
 
-  const formatIndex = (idx: number) => (idx + 1 < 10 ? `0${idx + 1}` : `${idx + 1}`);
-  const totalFormatted =
-    featuredProducts.length < 10
-      ? `0${featuredProducts.length}`
-      : `${featuredProducts.length}`;
-
-  const cutoutSrc = getCutoutSrc(current.image);
   const packagingSpec =
     current.specs.find((s) => s.label.toLowerCase().includes('pack'))?.value ||
     current.specs[2]?.value ||
@@ -120,7 +105,7 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
       ref={stageRef}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative w-full min-h-[600px] sm:min-h-[650px] lg:min-h-[700px] overflow-hidden bg-[#060B11] border-y border-white/10 flex flex-col justify-between"
+      className="relative w-full min-h-[560px] sm:min-h-[620px] lg:min-h-[680px] overflow-hidden bg-[#060B11] border-y border-white/10 flex items-center"
     >
       {/* LAYER 0: Full-Width Dark Textured Architectural Backdrop with Parallax */}
       <motion.div
@@ -135,7 +120,6 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
           decoding="async"
           className="w-full h-full object-cover object-center opacity-[0.24] brightness-[0.55] contrast-[1.15] scale-105"
         />
-        {/* Deep obsidian textured vignette */}
         <div
           className="absolute inset-0"
           style={{
@@ -152,7 +136,7 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
         className="pointer-events-none absolute top-1/2 right-[12%] -translate-y-1/2 w-[520px] h-[520px] rounded-full blur-[120px] opacity-35 z-0"
         style={{
           background:
-            'radial-gradient(circle, rgba(34, 197, 94, 0.32) 0%, rgba(16, 185, 129, 0.08) 45%, transparent 72%)',
+            'radial-gradient(circle, rgba(34, 197, 94, 0.28) 0%, rgba(16, 185, 129, 0.08) 45%, transparent 72%)',
         }}
       />
       <div
@@ -168,28 +152,22 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
       <div
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="relative z-10 flex-1 flex items-center w-full max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14 py-12 sm:py-16 lg:py-20 touch-pan-y"
+        className="relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14 py-12 sm:py-16 lg:py-20 touch-pan-y"
       >
-        <AnimatePresence mode="wait" custom={direction}>
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 items-center gap-8 sm:gap-10 lg:gap-10">
+          {/* LEFT: Frosted-Glass Glassmorphism Card (Auto-Sliding Per Solution) */}
           <motion.div
-            key={current.id}
-            custom={direction}
-            initial={{ opacity: 1 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.28 }}
-            className="w-full grid grid-cols-1 lg:grid-cols-12 items-center gap-8 sm:gap-10 lg:gap-8"
+            style={{ y: cardParallaxY }}
+            className="lg:col-span-5 order-2 lg:order-1 will-change-transform"
           >
-            {/* LEFT: Frosted-Glass Glassmorphism Card (Fades Up First) */}
-            <motion.div
-              style={{ y: cardParallaxY }}
-              className="lg:col-span-5 order-2 lg:order-1 will-change-transform"
-            >
+            <AnimatePresence mode="wait" custom={direction}>
               <motion.div
-                initial={{ opacity: 0, y: 30 }}
+                key={current.id}
+                custom={direction}
+                initial={{ opacity: 0, y: 26 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -18 }}
-                transition={{ duration: 0.52, ease: ARCHITECTURAL_EASE }}
+                exit={{ opacity: 0, y: -16 }}
+                transition={{ duration: 0.48, ease: ARCHITECTURAL_EASE }}
                 className="relative rounded-3xl p-7 sm:p-9 lg:p-10 bg-white/[0.065] backdrop-blur-2xl border border-white/18 shadow-[0_32px_80px_-20px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.22)] space-y-6"
               >
                 {/* Top Meta Row */}
@@ -256,158 +234,56 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
                   </Link>
                 </div>
               </motion.div>
-            </motion.div>
+            </AnimatePresence>
+          </motion.div>
 
-            {/* RIGHT / CENTER-RIGHT: Crisp Floating Transparent Product Cutout (Glides In Slightly Delayed) */}
+          {/* RIGHT: Crisp Floating Background-Free Tiling Kit Showcase */}
+          <motion.div
+            style={{ y: productParallaxY }}
+            className="lg:col-span-7 order-1 lg:order-2 relative flex items-center justify-center lg:pl-6 will-change-transform"
+          >
+            {/* Soft Studio Rim Backlight behind Floating Kit */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute w-[84%] h-[78%] rounded-full blur-3xl opacity-55"
+              style={{
+                background:
+                  'radial-gradient(ellipse at center, rgba(34, 197, 94, 0.18) 0%, rgba(255, 255, 255, 0.08) 46%, transparent 74%)',
+              }}
+            />
+
+            {/* Synced Levitating Ground Contact Shadow */}
             <motion.div
-              style={{ y: productParallaxY }}
-              className="lg:col-span-7 order-1 lg:order-2 relative flex items-center justify-center lg:pl-8 min-h-[300px] sm:min-h-[400px] lg:min-h-[490px] will-change-transform"
+              aria-hidden="true"
+              animate={{ scaleX: [1, 0.92, 1], opacity: [0.85, 0.6, 0.85] }}
+              transition={{ repeat: Infinity, duration: 5.6, ease: 'easeInOut' }}
+              className="pointer-events-none absolute bottom-1 sm:bottom-2 w-[78%] max-w-[600px] h-8 sm:h-10 rounded-full bg-black/90 blur-xl"
+            />
+
+            <motion.div
+              initial={{ opacity: 0, y: 24, scale: 0.95 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.72, delay: 0.12, ease: ARCHITECTURAL_EASE }}
+              className="relative z-10 w-full max-w-[740px]"
             >
-              {/* Subtle Monumental Background Slide Number */}
-              <motion.span
-                aria-hidden="true"
-                initial={{ opacity: 0, scale: 0.94 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.7, ease: ARCHITECTURAL_EASE }}
-                className="pointer-events-none select-none absolute inset-0 flex items-center justify-center font-monument text-[180px] sm:text-[250px] lg:text-[310px] leading-none tracking-[-0.06em] text-white/[0.03]"
-              >
-                {formatIndex(activeIdx)}
-              </motion.span>
-
-              {/* Soft Backlit Rim Halo behind Floating Bag */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute w-[68%] h-[68%] rounded-full blur-3xl opacity-65"
-                style={{
-                  background:
-                    'radial-gradient(circle at center, rgba(34, 197, 94, 0.2) 0%, rgba(255, 255, 255, 0.06) 46%, transparent 74%)',
-                }}
-              />
-
-              {/* Synced Levitating Floor Contact Shadow */}
               <motion.div
-                aria-hidden="true"
-                animate={{ scaleX: [1, 0.88, 1], opacity: [0.85, 0.55, 0.85] }}
-                transition={{ repeat: Infinity, duration: 5.4, ease: 'easeInOut' }}
-                className="pointer-events-none absolute bottom-1 sm:bottom-3 w-[52%] max-w-[300px] h-8 rounded-full bg-black/90 blur-xl"
-              />
-
-              {/* Delayed Product Glide Entrance + Continuous Smooth Levitation Float */}
-              <motion.div
-                initial={{
-                  opacity: 0,
-                  x: direction > 0 ? 78 : -78,
-                  y: 20,
-                  scale: 0.91,
-                  rotate: direction > 0 ? 3 : -3,
-                }}
-                animate={{ opacity: 1, x: 0, y: 0, scale: 1, rotate: 0 }}
-                exit={{
-                  opacity: 0,
-                  x: direction > 0 ? -56 : 56,
-                  scale: 0.92,
-                }}
-                transition={{
-                  duration: 0.7,
-                  delay: 0.16,
-                  ease: ARCHITECTURAL_EASE,
-                }}
-                className="relative z-10 w-full h-[290px] sm:h-[390px] lg:h-[470px] flex items-center justify-center"
+                animate={{ y: [0, -8, 0] }}
+                transition={{ repeat: Infinity, duration: 5.6, ease: 'easeInOut' }}
+                className="w-full flex items-center justify-center"
               >
-                <motion.div
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ repeat: Infinity, duration: 5.4, ease: 'easeInOut' }}
-                  className="w-full h-full flex items-center justify-center"
-                >
-                  <OptimizedImage
-                    src={cutoutSrc}
-                    alt={current.name}
-                    darkSkeleton
-                    wrapperClassName="w-full h-full flex items-center justify-center"
-                    className="w-full h-full object-contain drop-shadow-[0_34px_48px_rgba(0,0,0,0.85)]"
-                  />
-                </motion.div>
+                <OptimizedImage
+                  src="/images/signature-tiling-kit.png"
+                  alt="Professional tile adhesive bag, large-format porcelain slabs, leveling clips, notched trowel, rubber mallet, and spirit level"
+                  darkSkeleton
+                  wrapperClassName="w-full flex items-center justify-center"
+                  className="w-full h-auto object-contain drop-shadow-[0_32px_48px_rgba(0,0,0,0.88)]"
+                />
               </motion.div>
             </motion.div>
           </motion.div>
-        </AnimatePresence>
-      </div>
-
-      {/* BOTTOM FLOATING MINIMALIST NAVIGATION & SEGMENTED AUTO-PLAY TIMELINE */}
-      {featuredProducts.length > 1 && (
-        <div className="relative z-20 max-w-[1440px] w-full mx-auto px-5 sm:px-10 lg:px-14 pb-6 sm:pb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          {/* Segmented Glass Progress Timeline */}
-          <div
-            role="tablist"
-            aria-label="Signature product slides"
-            className="flex-1 grid gap-1.5 max-w-2xl"
-            style={{
-              gridTemplateColumns: `repeat(${featuredProducts.length}, minmax(0, 1fr))`,
-            }}
-          >
-            {featuredProducts.map((item, idx) => {
-              const isCurrent = idx === activeIdx;
-              const isPast = idx < activeIdx;
-              return (
-                <button
-                  key={`seg-${item.id}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={isCurrent}
-                  aria-label={`Show ${item.name}`}
-                  onClick={() => navigate(idx)}
-                  className="group relative h-5 flex items-center cursor-pointer focus-visible:outline-1 focus-visible:outline-[#22C55E]"
-                >
-                  <span className="w-full h-[2.5px] rounded-full bg-white/15 group-hover:bg-white/35 overflow-hidden relative transition-colors">
-                    {isPast && (
-                      <span className="absolute inset-0 bg-[#22C55E]/55" />
-                    )}
-                    {isCurrent && shouldAutoAdvance && (
-                      <motion.span
-                        key={`fill-${item.id}-${activeIdx}`}
-                        initial={{ scaleX: 0 }}
-                        animate={{ scaleX: 1 }}
-                        transition={{ duration: AUTO_SLIDE_MS / 1000, ease: 'linear' }}
-                        style={{ transformOrigin: 'left center' }}
-                        className="absolute inset-0 bg-[#22C55E] shadow-[0_0_10px_#22C55E]"
-                      />
-                    )}
-                    {isCurrent && !shouldAutoAdvance && (
-                      <span className="absolute inset-0 bg-[#22C55E]" />
-                    )}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Frosted Glass Slide Counter + Prev/Next Controls */}
-          <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
-            <span className="font-mono text-xs tracking-[0.18em] text-white/55">
-              <span className="text-white">{formatIndex(activeIdx)}</span> /{' '}
-              {totalFormatted}
-            </span>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => navigate(activeIdx - 1)}
-                aria-label="Previous product"
-                className="w-10 h-10 rounded-full bg-white/[0.06] hover:bg-[#22C55E] backdrop-blur-md border border-white/15 hover:border-[#22C55E] text-white hover:text-[#040E1A] flex items-center justify-center transition-all cursor-pointer"
-              >
-                <ArrowLeft className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate(activeIdx + 1)}
-                aria-label="Next product"
-                className="w-10 h-10 rounded-full bg-white/[0.06] hover:bg-[#22C55E] backdrop-blur-md border border-white/15 hover:border-[#22C55E] text-white hover:text-[#040E1A] flex items-center justify-center transition-all cursor-pointer"
-              >
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
         </div>
-      )}
+      </div>
     </div>
   );
 };
