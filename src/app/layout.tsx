@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import {
-  Cormorant_Garamond,
+  Instrument_Serif,
   JetBrains_Mono,
   Plus_Jakarta_Sans,
 } from 'next/font/google';
@@ -18,11 +18,11 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: 'swap',
 });
 
-const cormorantGaramond = Cormorant_Garamond({
+const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['400'],
   style: ['normal', 'italic'],
-  variable: '--font-cormorant',
+  variable: '--font-instrument-serif',
   display: 'swap',
 });
 
@@ -61,9 +61,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${cormorantGaramond.variable} ${jetBrainsMono.variable}`}
+      className={`${plusJakartaSans.variable} ${instrumentSerif.variable} ${jetBrainsMono.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-white text-[#0A2E1D] selection:bg-[#E9F3EC] selection:text-[#0A2E1D]">
+      <body className="min-h-screen flex flex-col bg-white text-[#07172B] selection:bg-[#07172B] selection:text-white">
         <MotionProvider>
           <ScrollProgressBar />
           <Navbar />
