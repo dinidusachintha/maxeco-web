@@ -20,7 +20,7 @@
       "static/chunks/4bd1b696-c023c6e3521b1417.js",
       "static/chunks/255-73938ce8a8eac1ad.js",
       "static/chunks/main-app-f856acede924afad.js",
-      "static/css/edf3c33423d650c3.css",
+      "static/css/bae8d70928c4022e.css",
       "static/chunks/993-81fb6bb34562f3f7.js",
       "static/chunks/619-ba102abea3e3d0e4.js",
       "static/chunks/673-1c6f858152d325d8.js",
@@ -32,34 +32,6 @@
       "static/chunks/255-73938ce8a8eac1ad.js",
       "static/chunks/main-app-f856acede924afad.js",
       "static/chunks/app/loading-8aeacd45125efc60.js"
-    ],
-    "/page": [
-      "static/chunks/webpack-de9ffb526ccbc8c3.js",
-      "static/chunks/4bd1b696-c023c6e3521b1417.js",
-      "static/chunks/255-73938ce8a8eac1ad.js",
-      "static/chunks/main-app-f856acede924afad.js",
-      "static/chunks/993-81fb6bb34562f3f7.js",
-      "static/chunks/619-ba102abea3e3d0e4.js",
-      "static/chunks/63-229a3f1c99228182.js",
-      "static/chunks/141-9c06da68d7fc2332.js",
-      "static/chunks/app/page-660ce61550ea6e0a.js"
-    ],
-    "/brochures/loading": [
-      "static/chunks/webpack-de9ffb526ccbc8c3.js",
-      "static/chunks/4bd1b696-c023c6e3521b1417.js",
-      "static/chunks/255-73938ce8a8eac1ad.js",
-      "static/chunks/main-app-f856acede924afad.js",
-      "static/chunks/app/brochures/loading-8aeacd45125efc60.js"
-    ],
-    "/brochures/page": [
-      "static/chunks/webpack-de9ffb526ccbc8c3.js",
-      "static/chunks/4bd1b696-c023c6e3521b1417.js",
-      "static/chunks/255-73938ce8a8eac1ad.js",
-      "static/chunks/main-app-f856acede924afad.js",
-      "static/chunks/993-81fb6bb34562f3f7.js",
-      "static/chunks/619-ba102abea3e3d0e4.js",
-      "static/chunks/765-c86fa7a2dafb97ac.js",
-      "static/chunks/app/brochures/page-bb2c5ec642f8426c.js"
     ],
     "/contact/loading": [
       "static/chunks/webpack-de9ffb526ccbc8c3.js",
@@ -94,6 +66,34 @@
       "static/chunks/63-229a3f1c99228182.js",
       "static/chunks/141-9c06da68d7fc2332.js",
       "static/chunks/app/products/page-11434319ccc8a717.js"
+    ],
+    "/brochures/loading": [
+      "static/chunks/webpack-de9ffb526ccbc8c3.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-73938ce8a8eac1ad.js",
+      "static/chunks/main-app-f856acede924afad.js",
+      "static/chunks/app/brochures/loading-8aeacd45125efc60.js"
+    ],
+    "/brochures/page": [
+      "static/chunks/webpack-de9ffb526ccbc8c3.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-73938ce8a8eac1ad.js",
+      "static/chunks/main-app-f856acede924afad.js",
+      "static/chunks/993-81fb6bb34562f3f7.js",
+      "static/chunks/619-ba102abea3e3d0e4.js",
+      "static/chunks/765-c86fa7a2dafb97ac.js",
+      "static/chunks/app/brochures/page-bb2c5ec642f8426c.js"
+    ],
+    "/page": [
+      "static/chunks/webpack-de9ffb526ccbc8c3.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-73938ce8a8eac1ad.js",
+      "static/chunks/main-app-f856acede924afad.js",
+      "static/chunks/993-81fb6bb34562f3f7.js",
+      "static/chunks/619-ba102abea3e3d0e4.js",
+      "static/chunks/63-229a3f1c99228182.js",
+      "static/chunks/141-9c06da68d7fc2332.js",
+      "static/chunks/app/page-eac820d3b48f0e11.js"
     ],
     "/company/loading": [
       "static/chunks/webpack-de9ffb526ccbc8c3.js",

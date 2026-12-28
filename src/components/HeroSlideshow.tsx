@@ -15,7 +15,6 @@ export const HeroSlideshow: React.FC = () => {
   });
 
   // Layered 3D depth parallax speeds as user scrolls
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
   const textY = useTransform(scrollYProgress, [0, 1], ['0%', '26%']);
   const fgY = useTransform(scrollYProgress, [0, 1], ['0%', '-6%']);
 
@@ -36,29 +35,18 @@ export const HeroSlideshow: React.FC = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#040E1A]"
+      className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#0B0F14]"
       aria-label="Maxeco Monumental Hero Showcase"
     >
-      {/* LAYER 0: Cinematic Twilight Architectural Backdrop */}
-      <motion.div
-        style={{ y: bgY }}
-        className="absolute inset-0 z-0 will-change-transform"
-      >
-        <motion.img
-          src="/images/hero-cinematic-bg.jpg"
-          alt="Luxury concrete and glass residence illuminated at twilight"
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
-          initial={{ scale: 1.07, opacity: 0.7 }}
-          animate={{ scale: 1.0, opacity: 1 }}
-          transition={{ duration: 1.4, ease: ARCHITECTURAL_EASE }}
-          className="w-full h-full object-cover object-center"
-        />
-        {/* Deep Twilight Vignette for High Contrast */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#040E1A]/70 via-[#07172B]/22 to-[#040E1A]/92" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#040E1A]/55 via-transparent to-[#040E1A]/45" />
-      </motion.div>
+      {/* LAYER 0: Clean Dark Architectural Studio Backdrop (No Background Image) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          background:
+            'radial-gradient(75% 65% at 50% 34%, rgba(25, 42, 62, 0.55) 0%, rgba(11, 15, 20, 0.92) 65%, #0B0F14 100%)',
+        }}
+      />
 
       {/* MAIN MONUMENTAL 3D DEPTH STAGE */}
       <div className="relative flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-8 pt-28 sm:pt-32 pb-8 sm:pb-12 flex flex-col justify-end">

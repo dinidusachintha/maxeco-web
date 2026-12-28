@@ -7,31 +7,7 @@ export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#040E1A] text-white border-t border-white/10">
-      {/* Executive Top Action Strip */}
-      <div className="border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-10 sm:py-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-1.5">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#4ADE80]">
-              Architectural &amp; Mineral Excellence
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-light text-white">
-              Building enduring spaces with{' '}
-              <span className="font-editorial italic text-[#4ADE80]">
-                precision &amp; sustainability
-              </span>
-            </h2>
-          </div>
-          <Link
-            href="/contact"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#16A34A] hover:bg-white hover:text-[#07172B] text-white text-sm font-medium transition-colors shrink-0 w-full sm:w-auto"
-          >
-            <span>Start a Conversation</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </div>
-
+    <footer className="bg-[#0B0F14] text-white border-t border-white/10">
       {/* Main Footer Grid */}
       <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-12 sm:pt-14 pb-8 sm:pb-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-9 sm:gap-12 pb-10 sm:pb-14 border-b border-white/10">
