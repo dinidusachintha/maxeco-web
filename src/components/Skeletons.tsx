@@ -172,21 +172,21 @@ export const BrochuresSkeleton: React.FC = () => (
 );
 
 export const CompanySkeleton: React.FC = () => (
-  <div aria-busy="true" aria-label="Loading Company">
+  <div aria-busy="true" aria-label="Loading Company" className="bg-[#0B0F14]">
     <PageHeaderSkeleton />
-    <section className="py-16 sm:py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+    <section className="py-16 sm:py-24 bg-[#0B0F14] border-t border-white/10">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12">
         <div className="lg:col-span-6 space-y-5">
-          <SkeletonBox className="h-9 w-3/4 rounded-xl" />
-          <SkeletonBox className="h-4 w-full rounded-lg" />
-          <SkeletonBox className="h-4 w-11/12 rounded-lg" />
-          <SkeletonBox className="h-28 w-full rounded-2xl" />
+          <SkeletonBox dark className="h-9 w-3/4" />
+          <SkeletonBox dark className="h-4 w-full" />
+          <SkeletonBox dark className="h-4 w-11/12" />
+          <SkeletonBox dark className="h-28 w-full" />
         </div>
         <div className="lg:col-span-6 space-y-5">
-          <SkeletonBox className="aspect-[4/3] w-full rounded-3xl" />
+          <SkeletonBox dark className="aspect-[16/10] w-full" />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <SkeletonBox className="h-40 rounded-2xl" />
-            <SkeletonBox className="h-40 rounded-2xl" />
+            <SkeletonBox dark className="h-40" />
+            <SkeletonBox dark className="h-40" />
           </div>
         </div>
       </div>
