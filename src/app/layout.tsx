@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import {
   Archivo_Black,
   Instrument_Serif,
@@ -41,6 +41,13 @@ const archivoBlack = Archivo_Black({
   display: 'swap',
 });
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#0B0F14',
+};
+
 export const metadata: Metadata = {
   title: {
     default: `${COMPANY_INFO.brandName} | ${COMPANY_INFO.tagline}`,
@@ -71,7 +78,7 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakartaSans.variable} ${instrumentSerif.variable} ${jetBrainsMono.variable} ${archivoBlack.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-white text-[#07172B] selection:bg-[#07172B] selection:text-white">
+      <body className="min-h-screen flex flex-col bg-[#0B0F14] text-white selection:bg-[#22C55E] selection:text-[#040E1A]">
         <MotionProvider>
           <ScrollProgressBar />
           <Navbar />

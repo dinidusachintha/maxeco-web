@@ -291,7 +291,7 @@ export const ContactClient: React.FC = () => {
                         onChange={(e) =>
                           setFormState({ ...formState, phone: e.target.value })
                         }
-                        placeholder="+94 77 000 0000"
+                        placeholder="+94 72 4000 360"
                         className={FIELD_CLASS}
                       />
                     </div>
@@ -333,9 +333,10 @@ export const ContactClient: React.FC = () => {
                         }
                         className={FIELD_CLASS}
                       >
-                        {initialProduct && (
-                          <option value={initialProduct}>{initialProduct}</option>
-                        )}
+                        {initialProduct &&
+                          !PRODUCTS.some((p) => p.name === initialProduct) && (
+                            <option value={initialProduct}>{initialProduct}</option>
+                          )}
                         <option value="General Product Inquiry">
                           General Product Inquiry
                         </option>

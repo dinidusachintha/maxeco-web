@@ -5,7 +5,6 @@ import Link from 'next/link';
 import {
   AnimatePresence,
   motion,
-  PanInfo,
   useScroll,
   useTransform,
 } from 'framer-motion';
@@ -39,6 +38,7 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
   const [isHovered, setIsHovered] = useState(false);
 
   const stageRef = useRef<HTMLDivElement>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const { scrollYProgress } = useScroll({
     target: stageRef,
     offset: ['start end', 'end start'],
@@ -71,12 +71,28 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
     return () => window.clearInterval(id);
   }, [shouldAutoAdvance, activeIdx, featuredProducts.length]);
 
-  const handleDragEnd = useCallback(
-    (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-      if (info.offset.x < -55) {
-        navigate(activeIdx + 1);
-      } else if (info.offset.x > 55) {
-        navigate(activeIdx - 1);
+  const handleTouchStart = useCallback((e: React.TouchEvent<HTMLDivElement>) => {
+    const t = e.touches[0];
+    if (t) {
+      touchStartRef.current = { x: t.clientX, y: t.clientY };
+    }
+  }, []);
+
+  const handleTouchEnd = useCallback(
+    (e: React.TouchEvent<HTMLDivElement>) => {
+      const start = touchStartRef.current;
+      touchStartRef.current = null;
+      const t = e.changedTouches[0];
+      if (!start || !t) return;
+      const dx = t.clientX - start.x;
+      const dy = t.clientY - start.y;
+      // Only trigger slide change on clear horizontal swipe — never hijack vertical scroll!
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) {
+          navigate(activeIdx + 1);
+        } else {
+          navigate(activeIdx - 1);
+        }
       }
     },
     [activeIdx, navigate]
@@ -149,20 +165,20 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
       />
 
       {/* MAIN FLOATING HERO SLIDER STAGE */}
-      <div className="relative z-10 flex-1 flex items-center w-full max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14 py-12 sm:py-16 lg:py-20">
+      <div
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        className="relative z-10 flex-1 flex items-center w-full max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14 py-12 sm:py-16 lg:py-20 touch-pan-y"
+      >
         <AnimatePresence mode="wait" custom={direction}>
           <motion.div
             key={current.id}
             custom={direction}
-            drag="x"
-            dragConstraints={{ left: 0, right: 0 }}
-            dragElastic={0.14}
-            onDragEnd={handleDragEnd}
             initial={{ opacity: 1 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.28 }}
-            className="w-full grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-8"
+            className="w-full grid grid-cols-1 lg:grid-cols-12 items-center gap-8 sm:gap-10 lg:gap-8"
           >
             {/* LEFT: Frosted-Glass Glassmorphism Card (Fades Up First) */}
             <motion.div

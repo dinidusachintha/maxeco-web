@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   experimental: {
+    cpus: 1,
+    workerThreads: false,
     optimizePackageImports: ['lucide-react', 'framer-motion'],
   },
 };

@@ -11,6 +11,12 @@ import {
 
 export const ARCHITECTURAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
+/**
+ * Mobile-safe viewport trigger: `amount: 'some'` ensures tall elements on short
+ * mobile viewports (e.g. 375x667) ALWAYS animate in and never remain stuck invisible.
+ */
+const SAFE_VIEWPORT = { once: true, amount: 'some' as const };
+
 interface RevealProps {
   children: React.ReactNode;
   className?: string;
@@ -24,9 +30,9 @@ export const Reveal: React.FC<RevealProps> = ({
   children,
   className = '',
   delay = 0,
-  duration = 0.65,
+  duration = 0.62,
   direction = 'up',
-  distance = 28,
+  distance = 24,
 }) => {
   const offsets = {
     up: { x: 0, y: distance },
@@ -40,7 +46,7 @@ export const Reveal: React.FC<RevealProps> = ({
     <motion.div
       initial={{ opacity: 0, ...offsets[direction] }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={SAFE_VIEWPORT}
       transition={{ duration, delay, ease: ARCHITECTURAL_EASE }}
       className={className}
     >
@@ -57,14 +63,16 @@ export const LandingCurtainReveal: React.FC<{
 }> = ({ children, className = '', delay = 0 }) => (
   <motion.div
     initial={{
-      y: 26,
+      opacity: 0,
+      y: 22,
       clipPath: 'inset(0% 0% 100% 0%)',
     }}
     animate={{
+      opacity: 1,
       y: 0,
       clipPath: 'inset(0% 0% 0% 0%)',
     }}
-    transition={{ duration: 0.78, delay, ease: ARCHITECTURAL_EASE }}
+    transition={{ duration: 0.72, delay, ease: ARCHITECTURAL_EASE }}
     className={className}
   >
     {children}
@@ -78,10 +86,10 @@ export const BlurScaleReveal: React.FC<{
   delay?: number;
 }> = ({ children, className = '', delay = 0 }) => (
   <motion.div
-    initial={{ opacity: 0, y: 26, scale: 0.96 }}
+    initial={{ opacity: 0, y: 22, scale: 0.97 }}
     whileInView={{ opacity: 1, y: 0, scale: 1 }}
-    viewport={{ once: true, amount: 0.16 }}
-    transition={{ duration: 0.68, delay, ease: ARCHITECTURAL_EASE }}
+    viewport={SAFE_VIEWPORT}
+    transition={{ duration: 0.62, delay, ease: ARCHITECTURAL_EASE }}
     className={className}
   >
     {children}
@@ -96,10 +104,10 @@ export const HorizonSlideReveal: React.FC<{
   delay?: number;
 }> = ({ children, className = '', from = 'left', delay = 0 }) => (
   <motion.div
-    initial={{ opacity: 0, x: from === 'left' ? -48 : 48 }}
+    initial={{ opacity: 0, x: from === 'left' ? -28 : 28 }}
     whileInView={{ opacity: 1, x: 0 }}
-    viewport={{ once: true, amount: 0.16 }}
-    transition={{ duration: 0.72, delay, ease: ARCHITECTURAL_EASE }}
+    viewport={SAFE_VIEWPORT}
+    transition={{ duration: 0.66, delay, ease: ARCHITECTURAL_EASE }}
     className={className}
   >
     {children}
@@ -113,11 +121,11 @@ export const TiltCardReveal: React.FC<{
   delay?: number;
 }> = ({ children, className = '', delay = 0 }) => (
   <motion.div
-    initial={{ opacity: 0, y: 34, rotateX: 14, scale: 0.95 }}
+    initial={{ opacity: 0, y: 26, rotateX: 10, scale: 0.96 }}
     whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-    viewport={{ once: true, amount: 0.15 }}
+    viewport={SAFE_VIEWPORT}
     transition={{
-      duration: 0.68,
+      duration: 0.64,
       delay,
       ease: ARCHITECTURAL_EASE,
     }}
@@ -128,7 +136,7 @@ export const TiltCardReveal: React.FC<{
   </motion.div>
 );
 
-/* 5. Aperture Shutter Image Reveal — expanding geometric window mask */
+/* 5. Aperture Shutter Image Reveal — expanding geometric window mask (preserves crisp edges) */
 export const ApertureImageReveal: React.FC<{
   children: React.ReactNode;
   className?: string;
@@ -136,22 +144,24 @@ export const ApertureImageReveal: React.FC<{
 }> = ({ children, className = '', delay = 0 }) => (
   <motion.div
     initial={{
-      clipPath: 'inset(10% 10% 10% 10% round 28px)',
-      scale: 0.96,
+      opacity: 0.15,
+      clipPath: 'inset(6% 6% 6% 6%)',
+      scale: 0.97,
     }}
     whileInView={{
-      clipPath: 'inset(0% 0% 0% 0% round 24px)',
+      opacity: 1,
+      clipPath: 'inset(0% 0% 0% 0%)',
       scale: 1,
     }}
-    viewport={{ once: true, amount: 0.18 }}
-    transition={{ duration: 0.88, delay, ease: ARCHITECTURAL_EASE }}
+    viewport={SAFE_VIEWPORT}
+    transition={{ duration: 0.78, delay, ease: ARCHITECTURAL_EASE }}
     className={className}
   >
     {children}
   </motion.div>
 );
 
-/* 6. Scroll-Linked Elevation Container — crisp scroll scale (always full opacity, no fade) */
+/* 6. Scroll-Linked Elevation Container — crisp scroll scale (always full opacity) */
 export const ScrollScaleContainer: React.FC<{
   children: React.ReactNode;
   className?: string;
@@ -161,8 +171,8 @@ export const ScrollScaleContainer: React.FC<{
     target: ref,
     offset: ['start end', 'center center'],
   });
-  const scale = useTransform(scrollYProgress, [0, 1], [0.95, 1]);
-  const y = useTransform(scrollYProgress, [0, 1], [28, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.96, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [22, 0]);
 
   return (
     <motion.div ref={ref} style={{ scale, y }} className={className}>
@@ -178,13 +188,13 @@ export const ElasticPopReveal: React.FC<{
   delay?: number;
 }> = ({ children, className = '', delay = 0 }) => (
   <motion.div
-    initial={{ opacity: 0, scale: 0.9, y: 22 }}
+    initial={{ opacity: 0, scale: 0.93, y: 18 }}
     whileInView={{ opacity: 1, scale: 1, y: 0 }}
-    viewport={{ once: true, amount: 0.18 }}
+    viewport={SAFE_VIEWPORT}
     transition={{
       type: 'spring',
-      stiffness: 210,
-      damping: 22,
+      stiffness: 220,
+      damping: 24,
       delay,
     }}
     className={className}
@@ -197,11 +207,11 @@ export const StaggerGroup: React.FC<{
   children: React.ReactNode;
   className?: string;
   staggerDelay?: number;
-}> = ({ children, className = '', staggerDelay = 0.08 }) => (
+}> = ({ children, className = '', staggerDelay = 0.07 }) => (
   <motion.div
     initial="hidden"
     whileInView="visible"
-    viewport={{ once: true, amount: 0.12 }}
+    viewport={SAFE_VIEWPORT}
     variants={{
       hidden: {},
       visible: {
@@ -222,11 +232,11 @@ export const StaggerItem: React.FC<{
 }> = ({ children, className = '' }) => (
   <motion.div
     variants={{
-      hidden: { opacity: 0, y: 22 },
+      hidden: { opacity: 0, y: 20 },
       visible: {
         opacity: 1,
         y: 0,
-        transition: { duration: 0.6, ease: ARCHITECTURAL_EASE },
+        transition: { duration: 0.56, ease: ARCHITECTURAL_EASE },
       },
     }}
     className={className}
@@ -241,13 +251,13 @@ export const DiagonalStaggerItem: React.FC<{
 }> = ({ children, className = '' }) => (
   <motion.div
     variants={{
-      hidden: { opacity: 0, x: -24, y: 18, scale: 0.96 },
+      hidden: { opacity: 0, x: -18, y: 16, scale: 0.97 },
       visible: {
         opacity: 1,
         x: 0,
         y: 0,
         scale: 1,
-        transition: { duration: 0.64, ease: ARCHITECTURAL_EASE },
+        transition: { duration: 0.58, ease: ARCHITECTURAL_EASE },
       },
     }}
     className={className}
@@ -267,7 +277,7 @@ export const ScrollProgressBar: React.FC = () => {
   return (
     <motion.div
       style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 h-[3px] bg-[#16A34A] origin-left z-[70] pointer-events-none"
+      className="fixed top-0 left-0 right-0 h-[3px] bg-[#22C55E] origin-left z-[70] pointer-events-none"
     />
   );
 };
@@ -277,7 +287,8 @@ export const ParallaxImage: React.FC<{
   alt: string;
   className?: string;
   imgClassName?: string;
-}> = ({ src, alt, className = '', imgClassName = '' }) => {
+  darkSkeleton?: boolean;
+}> = ({ src, alt, className = '', imgClassName = '', darkSkeleton = true }) => {
   const ref = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
   const [loaded, setLoaded] = useState(false);
@@ -287,7 +298,7 @@ export const ParallaxImage: React.FC<{
     offset: ['start end', 'end start'],
   });
 
-  const y = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
+  const y = useTransform(scrollYProgress, [0, 1], ['-5%', '5%']);
 
   useEffect(() => {
     if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
@@ -297,7 +308,12 @@ export const ParallaxImage: React.FC<{
 
   return (
     <div ref={ref} className={`overflow-hidden relative ${className}`}>
-      {!loaded && <div aria-hidden="true" className="absolute inset-0 skeleton z-0" />}
+      {!loaded && (
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 z-0 ${darkSkeleton ? 'skeleton-dark' : 'skeleton'}`}
+        />
+      )}
       <motion.img
         ref={imgRef}
         src={src}
@@ -306,7 +322,7 @@ export const ParallaxImage: React.FC<{
         decoding="async"
         onLoad={() => setLoaded(true)}
         onError={() => setLoaded(true)}
-        style={{ y, scale: 1.12 }}
+        style={{ y, scale: 1.1 }}
         className={`relative z-10 w-full h-full object-cover will-change-transform transition-opacity duration-500 ${
           loaded ? 'opacity-100' : 'opacity-0'
         } ${imgClassName}`}
@@ -321,7 +337,7 @@ export const AnimatedCounter: React.FC<{
   duration?: number;
 }> = ({ target, suffix = '', duration = 1.4 }) => {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const inView = useInView(ref, { once: true, amount: 'some' });
   const [count, setCount] = useState(0);
 
   useEffect(() => {
@@ -353,8 +369,8 @@ export const AnimatedCounter: React.FC<{
 
 export const PageTransition: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <motion.div
-    initial={{ opacity: 0 }}
-    animate={{ opacity: 1 }}
+    initial={{ opacity: 0, y: 8 }}
+    animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.35, ease: ARCHITECTURAL_EASE }}
   >
     {children}

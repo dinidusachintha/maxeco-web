@@ -88,7 +88,7 @@ export const Navbar: React.FC = () => {
                   <Link
                     key={link.path}
                     href={link.path}
-                    className={`relative px-5 py-2 rounded-full text-[13px] tracking-[0.02em] font-medium transition-colors duration-200 select-none ${
+                    className={`relative isolate px-5 py-2 rounded-full text-[13px] tracking-[0.02em] font-medium transition-colors duration-200 select-none ${
                       isActive
                         ? 'text-white'
                         : 'text-white/75 hover:text-white'
@@ -102,7 +102,7 @@ export const Navbar: React.FC = () => {
                           stiffness: 380,
                           damping: 32,
                         }}
-                        className="absolute inset-0 rounded-full bg-white/18 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] -z-10"
+                        className="absolute inset-0 rounded-full bg-white/18 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] z-0"
                       />
                     )}
                     <span className="relative z-10">{link.label}</span>

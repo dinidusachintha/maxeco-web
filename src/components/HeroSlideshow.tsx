@@ -160,24 +160,24 @@ export const HeroSlideshow: React.FC = () => {
           />
         </motion.div>
 
-        {/* LAYER 3 (z-30): Bottom-Right Secondary Link & Scroll Cue */}
-        <div className="relative z-30 w-full flex items-end justify-end lg:absolute lg:inset-x-8 lg:bottom-8">
+        {/* LAYER 3 (z-30): Bottom-Right Secondary Link & Mobile-Friendly Scroll Cue */}
+        <div className="relative z-30 w-full flex items-end justify-between sm:justify-end lg:absolute lg:inset-x-8 lg:bottom-8 pt-2 sm:pt-0">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.72, delay: 0.42, ease: ARCHITECTURAL_EASE }}
-            className="hidden sm:flex items-center gap-4"
+            className="flex w-full sm:w-auto items-center justify-between sm:justify-end gap-3 sm:gap-4"
           >
             <Link
               href="/contact"
-              className="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white text-xs font-mono uppercase tracking-[0.14em] transition-colors"
+              className="px-4 sm:px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white text-[11px] sm:text-xs font-mono uppercase tracking-[0.14em] transition-colors"
             >
               Start a Project →
             </Link>
             <a
               href="#overview"
               aria-label="Scroll to overview"
-              className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#16A34A] backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-colors"
+              className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#16A34A] backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-colors shrink-0"
             >
               <motion.span
                 animate={{ y: [0, 3, 0] }}

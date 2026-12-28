@@ -23,18 +23,26 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #ffffff;
+    scroll-padding-top: 96px;
+    background-color: #0b0f14;
     color: #07172b;
     font-family: var(--font-sans);
+    overscroll-behavior-y: none;
   }
 
   body {
     overflow-x: clip;
-    background-color: #ffffff;
+    background-color: #0b0f14;
     color: #07172b;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
   }
 }
 

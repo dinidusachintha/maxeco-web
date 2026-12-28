@@ -12,6 +12,7 @@ import {
   FileText,
   Search,
   Sparkles,
+  X,
 } from 'lucide-react';
 import {
   ARCHITECTURAL_EASE,
@@ -93,7 +94,8 @@ export const BrochuresClient: React.FC = () => {
                     key={category}
                     type="button"
                     onClick={() => setSelectedCategory(category)}
-                    className={`relative shrink-0 snap-start px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                    aria-pressed={active}
+                    className={`relative isolate shrink-0 snap-start px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
                       active
                         ? 'text-white'
                         : 'text-[#07172B] hover:bg-[#E2E8F0]/60 bg-[#F4F7FA]'
@@ -103,43 +105,72 @@ export const BrochuresClient: React.FC = () => {
                       <motion.span
                         layoutId="brochure-filter-pill"
                         transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                        className="absolute inset-0 rounded-full bg-[#07172B] -z-10"
+                        className="absolute inset-0 rounded-full bg-[#07172B] z-0"
                       />
                     )}
-                    {category}
+                    <span className="relative z-10">{category}</span>
                   </button>
                 );
               })}
             </div>
 
             <div className="relative w-full lg:w-72">
-              <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search documents..."
                 aria-label="Search brochures"
-                className="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#F4F7FA] border border-[#CBD5E1] text-base sm:text-sm text-[#07172B] placeholder:text-[#64748B] focus:outline-none focus:border-[#07172B] focus:bg-white transition-colors"
+                className="w-full pl-10 pr-9 py-2.5 rounded-full bg-[#F4F7FA] border border-[#CBD5E1] text-base sm:text-sm text-[#07172B] placeholder:text-[#64748B] focus:outline-none focus:border-[#07172B] focus:bg-white transition-colors"
               />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  aria-label="Clear search"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#07172B] cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
             </div>
           </div>
 
-          {/* Architectural Binder Spec Cards — Alternating Left/Right Slide */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-            {filtered.map((doc, idx) => (
-              <motion.article
-                key={doc.id}
-                initial={{ opacity: 0, x: idx % 2 === 0 ? -32 : 32 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.12 }}
-                transition={{
-                  duration: 0.56,
-                  delay: (idx % 2) * 0.08,
-                  ease: ARCHITECTURAL_EASE,
+          {/* Architectural Binder Spec Cards */}
+          {filtered.length === 0 ? (
+            <div className="py-16 px-6 text-center rounded-3xl bg-white border border-[#E2E8F0] space-y-4">
+              <p className="text-lg font-medium text-[#07172B]">
+                No matching brochures found
+              </p>
+              <p className="text-sm text-[#475569]">
+                Try clearing your search or selecting another category.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery('');
+                  setSelectedCategory('All');
                 }}
-                className="group relative overflow-hidden p-5 sm:p-8 rounded-3xl bg-white border border-[#E2E8F0] hover:border-[#07172B] hover:-translate-y-1 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+                className="px-5 py-2.5 rounded-full bg-[#07172B] hover:bg-[#16A34A] text-white text-sm font-medium transition-colors cursor-pointer"
               >
+                Reset Filters
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+              {filtered.map((doc, idx) => (
+                <motion.article
+                  key={doc.id}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.42,
+                    delay: Math.min(idx, 5) * 0.05,
+                    ease: ARCHITECTURAL_EASE,
+                  }}
+                  className="group relative overflow-hidden p-5 sm:p-8 rounded-3xl bg-white border border-[#E2E8F0] hover:border-[#07172B] hover:-translate-y-1 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+                >
                 {/* Left Binder Spine Accent */}
                 <span
                   aria-hidden="true"
@@ -217,8 +248,9 @@ export const BrochuresClient: React.FC = () => {
                   )}
                 </div>
               </motion.article>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
 
           {/* Physical Architectural Sample Box Callout */}
           <ElasticPopReveal className="mt-12 sm:mt-16">
