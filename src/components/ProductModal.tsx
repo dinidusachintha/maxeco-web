@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { ProductItem } from '@/data/products';
 import { ARCHITECTURAL_EASE } from './MotionPrimitives';
+import { OptimizedImage } from './OptimizedImage';
 
 interface ProductModalProps {
   product: ProductItem | null;
@@ -71,10 +72,12 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) 
             <div className="grid grid-cols-1 md:grid-cols-12 clear-both sm:clear-none">
               {/* Image Panel */}
               <div className="md:col-span-5 relative min-h-[240px] md:min-h-full bg-[#F6F9F6] flex flex-col items-center justify-center p-5 sm:p-6">
-                <img
+                <OptimizedImage
                   src={product.image}
                   alt={product.name}
-                  className="w-full max-h-[250px] sm:max-h-[380px] object-contain"
+                  priority
+                  wrapperClassName="w-full h-[250px] sm:h-[340px] rounded-2xl flex items-center justify-center"
+                  className="w-full h-full object-contain"
                 />
                 <div className="w-full mt-5 pt-4 border-t border-[#D8E6DC] flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-block px-3 py-1 rounded-full bg-white border border-[#D8E6DC] text-[#0E3B25] font-mono text-[11px] font-medium">

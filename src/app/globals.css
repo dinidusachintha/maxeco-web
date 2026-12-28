@@ -6,11 +6,11 @@
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 
   /* Strict 3-Tone Botanical System: Clean White + Dark Green + Light Green */
-  --color-brand-dark: #0e3b25;
-  --color-brand-dark-hover: #145033;
+  --color-brand-dark: #0a2e1d;
+  --color-brand-dark-hover: #0e3b25;
   --color-brand-light: #3fa34d;
-  --color-brand-light-soft: #eaf5ec;
-  --color-brand-border: #d8e6dc;
+  --color-brand-light-soft: #e9f3ec;
+  --color-brand-border: #d3e5d8;
   --color-brand-muted: #4a6155;
 }
 
@@ -18,14 +18,14 @@
   html {
     scroll-behavior: smooth;
     background-color: #ffffff;
-    color: #0e3b25;
+    color: #0a2e1d;
     font-family: var(--font-sans);
   }
 
   body {
     overflow-x: clip;
     background-color: #ffffff;
-    color: #0e3b25;
+    color: #0a2e1d;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
@@ -48,45 +48,34 @@
 }
 
 /* ============================================================================
-   CRISP CRYSTAL GLASSMORPHISM — NO COLOUR MIXING, NO GRADIENTS, NO BLUR ORBS
+   CRISP CRYSTAL GLASSMORPHISM — CLEAN WHITE, DARK GREEN, LIGHT GREEN
    ============================================================================ */
 
-/* Floating Pure-White Frosted Glass Navbar */
 .glass-nav-capsule {
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(22px) saturate(160%);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
-  border-color: rgba(255, 255, 255, 0.9);
+  border-color: rgba(255, 255, 255, 0.92);
   box-shadow:
-    0 12px 32px -12px rgba(14, 59, 37, 0.16),
+    0 12px 32px -12px rgba(10, 46, 29, 0.16),
     inset 0 1px 0 0 rgba(255, 255, 255, 1);
 }
 
 .glass-nav-capsule-scrolled {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(24px) saturate(170%);
   -webkit-backdrop-filter: blur(24px) saturate(170%);
-  border-color: #d8e6dc;
+  border-color: #d3e5d8;
   box-shadow:
-    0 16px 40px -14px rgba(14, 59, 37, 0.18),
+    0 16px 40px -14px rgba(10, 46, 29, 0.18),
     inset 0 1px 0 0 rgba(255, 255, 255, 1);
 }
 
 .glass-dock-track {
-  background: rgba(234, 245, 236, 0.65);
-  border-color: rgba(216, 230, 220, 0.9);
+  background: rgba(233, 243, 236, 0.7);
+  border-color: rgba(211, 229, 216, 0.95);
 }
 
-/* Clean Frosted White Glass Card */
-.glass-card {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid #d8e6dc;
-  box-shadow: 0 14px 36px -22px rgba(14, 59, 37, 0.14);
-}
-
-/* Clean Frosted Glass Card on Solid Dark Green */
 .glass-card-dark {
   background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(18px);
@@ -94,19 +83,77 @@
   border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-/* Floating Frosted White Glass Drawer / Modal */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  box-shadow: 0 24px 60px -18px rgba(14, 59, 37, 0.25);
+  box-shadow: 0 24px 60px -18px rgba(10, 46, 29, 0.25);
 }
 
-/* Sticky Sub-Bar Glass */
 .glass-subbar {
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+}
+
+/* ============================================================================
+   SKELETON SHIMMER LOADERS
+   ============================================================================ */
+
+@keyframes skeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: #e4efe7;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.7) 50%,
+    transparent 100%
+  );
+  animation: skeleton-shimmer 1.5s infinite ease-in-out;
+}
+
+.skeleton-dark {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.skeleton-dark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.16) 50%,
+    transparent 100%
+  );
+  animation: skeleton-shimmer 1.5s infinite ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after,
+  .skeleton-dark::after {
+    animation: none;
+  }
 }
 
 /* Clean custom scrollbar */
@@ -115,7 +162,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #f6f9f6;
+  background: #f4f8f5;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -124,13 +171,5 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #0e3b25;
-}
-
-/* Crisp subtle architectural grid (solid hairline, no colour wash) */
-.bg-arch-grid {
-  background-size: 64px 64px;
-  background-image:
-    linear-gradient(to right, rgba(14, 59, 37, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(14, 59, 37, 0.045) 1px, transparent 1px);
+  background: #0a2e1d;
 }

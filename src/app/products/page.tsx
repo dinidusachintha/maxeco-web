@@ -1,16 +1,17 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { ProductsClient } from '@/components/ProductsClient';
+import { ProductsSkeleton } from '@/components/Skeletons';
 
 export const metadata: Metadata = {
   title: 'Products',
   description:
-    'Browse Maxeco ready-mix wall plaster, architectural skim coat, high-bond tile mortar, titanium cement, waterproofing solutions, and high-purity dolomite, calcite, feldspar, and clay.',
+    'Browse Maxeco tile adhesives, architectural skim coats, ready-mix wall plasters, mason mortars, titanium cement, dolomite, and calcium carbonate minerals.',
 };
 
 export default function ProductsPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#FAF9F6]" />}>
+    <Suspense fallback={<ProductsSkeleton />}>
       <ProductsClient />
     </Suspense>
   );

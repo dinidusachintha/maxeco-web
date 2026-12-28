@@ -46,6 +46,9 @@ export const HeroSlideshow: React.FC = () => {
           <img
             src={activeSlide.image}
             alt={`${activeSlide.headline} ${activeSlide.accentWord}`}
+            loading="eager"
+            decoding="async"
+            fetchPriority={currentIndex === 0 ? 'high' : 'auto'}
             className="w-full h-full object-cover"
           />
           {/* Original architectural readability gradient */}

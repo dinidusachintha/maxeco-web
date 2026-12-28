@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useDeferredValue, useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
@@ -12,7 +13,6 @@ import {
   Search,
   Sparkles,
 } from 'lucide-react';
-import { BrochurePreviewModal } from '@/components/BrochurePreviewModal';
 import {
   ARCHITECTURAL_EASE,
   ElasticPopReveal,
@@ -26,13 +26,23 @@ import {
   BrochureItem,
 } from '@/data/brochures';
 
+const BrochurePreviewModal = dynamic(
+  () =>
+    import('@/components/BrochurePreviewModal').then(
+      (m) => m.BrochurePreviewModal
+    ),
+  { ssr: false }
+);
+
 export const BrochuresClient: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<'All' | BrochureCategory>('All');
   const [query, setQuery] = useState('');
+  const deferredQuery = useDeferredValue(query);
   const [previewBrochure, setPreviewBrochure] = useState<BrochureItem | null>(null);
+  const handleCloseModal = useCallback(() => setPreviewBrochure(null), []);
 
   const filtered = useMemo(() => {
-    const trimmed = query.trim().toLowerCase();
+    const trimmed = deferredQuery.trim().toLowerCase();
     return BROCHURES.filter((item) => {
       const catOk =
         selectedCategory === 'All' || item.category === selectedCategory;
@@ -43,7 +53,7 @@ export const BrochuresClient: React.FC = () => {
         item.code.toLowerCase().includes(trimmed);
       return catOk && queryOk;
     });
-  }, [selectedCategory, query]);
+  }, [selectedCategory, deferredQuery]);
 
   return (
     <PageTransition>
@@ -239,7 +249,7 @@ export const BrochuresClient: React.FC = () => {
 
       <BrochurePreviewModal
         brochure={previewBrochure}
-        onClose={() => setPreviewBrochure(null)}
+        onClose={handleCloseModal}
       />
     </PageTransition>
   );

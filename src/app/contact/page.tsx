@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { ContactClient } from '@/components/ContactClient';
+import { ContactSkeleton } from '@/components/Skeletons';
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#FAF9F6]" />}>
+    <Suspense fallback={<ContactSkeleton />}>
       <ContactClient />
     </Suspense>
   );

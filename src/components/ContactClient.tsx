@@ -22,6 +22,9 @@ import {
 import { COMPANY_INFO } from '@/data/company';
 import { PRODUCTS } from '@/data/products';
 
+const FIELD_CLASS =
+  'w-full px-4 py-3 rounded-xl bg-[#F6F9F6] border border-[#D8E6DC] text-base sm:text-sm text-[#0E3B25] focus:outline-none focus:border-[#3FA34D] focus:bg-white transition-colors';
+
 export const ContactClient: React.FC = () => {
   const searchParams = useSearchParams();
   const initialProduct = searchParams.get('product') || '';
@@ -233,7 +236,7 @@ export const ContactClient: React.FC = () => {
                               setFormState({ ...formState, name: e.target.value })
                             }
                             placeholder="Your full name"
-                            className="w-full px-4 py-3 rounded-xl bg-[#F6F9F6] border border-[#D8E6DC] text-base sm:text-sm text-[#0E3B25] focus:outline-none focus:border-[#3FA34D] focus:bg-white transition-colors"
+                            className={FIELD_CLASS}
                           />
                         </div>
 
@@ -252,7 +255,7 @@ export const ContactClient: React.FC = () => {
                               setFormState({ ...formState, company: e.target.value })
                             }
                             placeholder="Architecture studio, builder, etc."
-                            className="w-full px-4 py-3 rounded-xl bg-[#F6F9F6] border border-[#D8E6DC] text-base sm:text-sm text-[#0E3B25] focus:outline-none focus:border-[#3FA34D] focus:bg-white transition-colors"
+                            className={FIELD_CLASS}
                           />
                         </div>
                       </div>
@@ -274,7 +277,7 @@ export const ContactClient: React.FC = () => {
                               setFormState({ ...formState, email: e.target.value })
                             }
                             placeholder="name@company.com"
-                            className="w-full px-4 py-3 rounded-xl bg-[#F6F9F6] border border-[#D8E6DC] text-base sm:text-sm text-[#0E3B25] focus:outline-none focus:border-[#3FA34D] focus:bg-white transition-colors"
+                            className={FIELD_CLASS}
                           />
                         </div>
 
@@ -294,7 +297,7 @@ export const ContactClient: React.FC = () => {
                               setFormState({ ...formState, phone: e.target.value })
                             }
                             placeholder="+94 77 000 0000"
-                            className="w-full px-4 py-3 rounded-xl bg-[#F6F9F6] border border-[#D8E6DC] text-base sm:text-sm text-[#0E3B25] focus:outline-none focus:border-[#3FA34D] focus:bg-white transition-colors"
+                            className={FIELD_CLASS}
                           />
                         </div>
                       </div>
@@ -313,7 +316,7 @@ export const ContactClient: React.FC = () => {
                             onChange={(e) =>
                               setFormState({ ...formState, sector: e.target.value })
                             }
-                            className="w-full px-4 py-3 rounded-xl bg-[#F6F9F6] border border-[#D8E6DC] text-base sm:text-sm text-[#0E3B25] focus:outline-none focus:border-[#3FA34D] focus:bg-white transition-colors"
+                            className={FIELD_CLASS}
                           >
                             <option>Building &amp; Construction</option>
                             <option>Architecture &amp; Interior Design</option>
@@ -339,7 +342,7 @@ export const ContactClient: React.FC = () => {
                                 productInterest: e.target.value,
                               })
                             }
-                            className="w-full px-4 py-3 rounded-xl bg-[#F6F9F6] border border-[#D8E6DC] text-base sm:text-sm text-[#0E3B25] focus:outline-none focus:border-[#3FA34D] focus:bg-white transition-colors"
+                            className={FIELD_CLASS}
                           >
                             {initialProduct && (
                               <option value={initialProduct}>{initialProduct}</option>
@@ -375,7 +378,7 @@ export const ContactClient: React.FC = () => {
                             setFormState({ ...formState, message: e.target.value })
                           }
                           placeholder="Tell us about your project volume, required products, delivery location, or technical questions..."
-                          className="w-full px-4 py-3 rounded-xl bg-[#F6F9F6] border border-[#D8E6DC] text-base sm:text-sm text-[#0E3B25] focus:outline-none focus:border-[#3FA34D] focus:bg-white transition-colors resize-none"
+                          className={`${FIELD_CLASS} resize-none`}
                         />
                       </div>
 

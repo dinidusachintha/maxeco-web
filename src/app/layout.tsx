@@ -7,6 +7,7 @@ import {
 import './globals.css';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { MotionProvider } from '@/components/MotionProvider';
 import { ScrollProgressBar } from '@/components/MotionPrimitives';
 import { COMPANY_INFO } from '@/data/company';
 
@@ -38,19 +39,17 @@ export const metadata: Metadata = {
     template: `%s | ${COMPANY_INFO.brandName}`,
   },
   description:
-    'Maxeco Minerals and Coatings Pvt Ltd — Economical, ecological, and luxurious architectural wall plasters, skim coats, tile mortars, titanium cement, waterproofing solutions, and high-purity industrial minerals.',
+    'Maxeco Minerals and Coatings Pvt Ltd — Economical, ecological, and luxurious tile adhesives, skim coats, wall plasters, mason mortars, titanium cement, and high-purity industrial minerals.',
   keywords: [
     'Maxeco',
     'ecological building solutions',
+    'tile adhesive',
     'wall plaster',
     'skim coat',
-    'tile mortar',
+    'mason mortar',
     'titanium cement',
-    'waterproofing',
     'dolomite',
-    'calcite',
-    'feldspar',
-    'clay',
+    'calcium carbonate',
   ],
 };
 
@@ -64,11 +63,13 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakartaSans.variable} ${cormorantGaramond.variable} ${jetBrainsMono.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-white text-[#0E3B25] selection:bg-[#EAF5EC] selection:text-[#0E3B25]">
-        <ScrollProgressBar />
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
+      <body className="min-h-screen flex flex-col bg-white text-[#0A2E1D] selection:bg-[#E9F3EC] selection:text-[#0A2E1D]">
+        <MotionProvider>
+          <ScrollProgressBar />
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

@@ -279,6 +279,9 @@ export const ParallaxImage: React.FC<{
   imgClassName?: string;
 }> = ({ src, alt, className = '', imgClassName = '' }) => {
   const ref = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [loaded, setLoaded] = useState(false);
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end start'],
@@ -286,13 +289,27 @@ export const ParallaxImage: React.FC<{
 
   const y = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
 
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [src]);
+
   return (
     <div ref={ref} className={`overflow-hidden relative ${className}`}>
+      {!loaded && <div aria-hidden="true" className="absolute inset-0 skeleton z-0" />}
       <motion.img
+        ref={imgRef}
         src={src}
         alt={alt}
+        loading="lazy"
+        decoding="async"
+        onLoad={() => setLoaded(true)}
+        onError={() => setLoaded(true)}
         style={{ y, scale: 1.12 }}
-        className={`w-full h-full object-cover will-change-transform ${imgClassName}`}
+        className={`relative z-10 w-full h-full object-cover will-change-transform transition-opacity duration-500 ${
+          loaded ? 'opacity-100' : 'opacity-0'
+        } ${imgClassName}`}
       />
     </div>
   );

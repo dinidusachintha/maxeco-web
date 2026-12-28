@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -27,7 +28,6 @@ import {
   TiltCardReveal,
 } from '@/components/MotionPrimitives';
 import { ProductCarousel } from '@/components/ProductCarousel';
-import { ProductModal } from '@/components/ProductModal';
 import {
   COMPANY_INFO,
   CORE_PILLARS,
@@ -36,9 +36,15 @@ import {
 } from '@/data/company';
 import { PRODUCTS, ProductItem } from '@/data/products';
 
+const ProductModal = dynamic(
+  () => import('@/components/ProductModal').then((m) => m.ProductModal),
+  { ssr: false }
+);
+
 export const HomeClient: React.FC = () => {
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
-  const hasFeaturedProducts = PRODUCTS.some((p) => p.featured);
+  const hasFeaturedProducts = useMemo(() => PRODUCTS.some((p) => p.featured), []);
+  const handleCloseModal = useCallback(() => setSelectedProduct(null), []);
 
   return (
     <PageTransition>
@@ -364,7 +370,7 @@ export const HomeClient: React.FC = () => {
 
       <ProductModal
         product={selectedProduct}
-        onClose={() => setSelectedProduct(null)}
+        onClose={handleCloseModal}
       />
     </PageTransition>
   );

@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -11,13 +12,18 @@ import {
   LandingCurtainReveal,
   PageTransition,
 } from '@/components/MotionPrimitives';
-import { ProductModal } from '@/components/ProductModal';
+import { OptimizedImage } from '@/components/OptimizedImage';
 import {
   PRODUCT_CATEGORIES,
   PRODUCTS,
   ProductCategory,
   ProductItem,
 } from '@/data/products';
+
+const ProductModal = dynamic(
+  () => import('@/components/ProductModal').then((m) => m.ProductModal),
+  { ssr: false }
+);
 
 export const ProductsClient: React.FC = () => {
   const searchParams = useSearchParams();
@@ -34,7 +40,9 @@ export const ProductsClient: React.FC = () => {
       : 'All'
   );
   const [query, setQuery] = useState('');
+  const deferredQuery = useDeferredValue(query);
   const [activeProduct, setActiveProduct] = useState<ProductItem | null>(null);
+  const handleCloseModal = useCallback(() => setActiveProduct(null), []);
 
   useEffect(() => {
     const paramCat = searchParams.get('category') as 'All' | ProductCategory | null;
@@ -57,7 +65,7 @@ export const ProductsClient: React.FC = () => {
   };
 
   const filteredProducts = useMemo(() => {
-    const trimmed = query.trim().toLowerCase();
+    const trimmed = deferredQuery.trim().toLowerCase();
     return PRODUCTS.filter((p) => {
       const matchesCat =
         selectedCategory === 'All' || p.category === selectedCategory;
@@ -70,7 +78,7 @@ export const ProductsClient: React.FC = () => {
         p.code.toLowerCase().includes(trimmed);
       return matchesCat && matchesQuery;
     });
-  }, [selectedCategory, query]);
+  }, [selectedCategory, deferredQuery]);
 
   return (
     <PageTransition>
@@ -251,9 +259,11 @@ export const ProductsClient: React.FC = () => {
                       >
                         {/* Image Frame */}
                         <div className="relative aspect-[4/3] overflow-hidden bg-[#F6F9F6]">
-                          <img
+                          <OptimizedImage
                             src={product.image}
                             alt={product.name}
+                            priority={idx < 3}
+                            wrapperClassName="w-full h-full"
                             className="w-full h-full object-contain p-3 transition-transform duration-500 ease-out group-hover:scale-105"
                           />
                           <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
@@ -365,7 +375,7 @@ export const ProductsClient: React.FC = () => {
 
       <ProductModal
         product={activeProduct}
-        onClose={() => setActiveProduct(null)}
+        onClose={handleCloseModal}
       />
     </PageTransition>
   );

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { PRODUCTS, ProductItem } from '@/data/products';
 import { ARCHITECTURAL_EASE } from './MotionPrimitives';
+import { OptimizedImage } from './OptimizedImage';
 
 const AUTO_SLIDE_MS = 4200;
 
@@ -24,7 +25,7 @@ interface ProductCarouselProps {
 }
 
 export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduct }) => {
-  const featuredProducts = PRODUCTS.filter((p) => p.featured);
+  const featuredProducts = useMemo(() => PRODUCTS.filter((p) => p.featured), []);
   const [activeIdx, setActiveIdx] = useState(0);
   const [direction, setDirection] = useState(1);
   const [isPlaying, setIsPlaying] = useState(true);
@@ -60,15 +61,19 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
     };
   }, [dropdownOpen]);
 
+  const navigate = useCallback(
+    (nextIndex: number) => {
+      if (featuredProducts.length === 0) return;
+      const wrapped = (nextIndex + featuredProducts.length) % featuredProducts.length;
+      setDirection(nextIndex >= activeIdx ? 1 : -1);
+      setActiveIdx(wrapped);
+    },
+    [activeIdx, featuredProducts.length]
+  );
+
   if (featuredProducts.length === 0 || !current) {
     return null;
   }
-
-  const navigate = (nextIndex: number) => {
-    const wrapped = (nextIndex + featuredProducts.length) % featuredProducts.length;
-    setDirection(nextIndex >= activeIdx ? 1 : -1);
-    setActiveIdx(wrapped);
-  };
 
   return (
     <div className="relative">
@@ -142,6 +147,8 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
                             <img
                               src={item.image}
                               alt={item.name}
+                              loading="lazy"
+                              decoding="async"
                               className="w-full h-full object-contain"
                             />
                           </div>
@@ -241,13 +248,11 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
           >
             {/* Visual Pane */}
             <div className="lg:col-span-6 relative min-h-[260px] sm:min-h-[380px] lg:min-h-[500px] overflow-hidden bg-[#F6F9F6] flex items-center justify-center px-5 pt-14 pb-12 sm:p-10">
-              <motion.img
+              <OptimizedImage
                 src={current.image}
                 alt={current.name}
-                initial={{ scale: 1.04 }}
-                animate={{ scale: 1.0 }}
-                transition={{ duration: 0.75, ease: ARCHITECTURAL_EASE }}
-                className="w-full max-h-[240px] sm:max-h-[360px] lg:max-h-[420px] object-contain"
+                wrapperClassName="w-full h-[240px] sm:h-[360px] lg:h-[420px] rounded-2xl flex items-center justify-center"
+                className="w-full h-full object-contain"
               />
               <div className="absolute top-3.5 left-3.5 sm:top-5 sm:left-5 flex items-center gap-2">
                 <span className="px-2.5 sm:px-3 py-1 rounded-full bg-white border border-[#D8E6DC] text-[#0E3B25] font-mono text-[10px] sm:text-[11px] font-medium tracking-wider">
