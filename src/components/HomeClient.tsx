@@ -51,9 +51,7 @@ export const HomeClient: React.FC = () => {
           <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 mb-8 sm:mb-12">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 sm:gap-6">
               <div className="max-w-2xl space-y-3">
-                <div className="inline-flex items-center gap-2.5 sm:gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#FFD600]">
-                  <span>/// MATERIALS</span>
-                  <span className="w-6 sm:w-8 h-px bg-[#FF6B00]" />
+                <div className="inline-flex items-center font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#FFD600]">
                   <span>SIGNATURE SOLUTIONS</span>
                 </div>
                 <h2 className="text-fluid-section font-normal text-white">

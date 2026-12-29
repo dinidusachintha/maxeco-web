@@ -43,8 +43,8 @@ export const Footer: React.FC = () => {
               <ul className="space-y-1.5 sm:space-y-2.5 text-xs sm:text-sm">
                 {[
                   { label: 'Home', href: '/' },
-                  { label: 'Company', href: '/company' },
                   { label: 'Products', href: '/products' },
+                  { label: 'Company', href: '/company' },
                   { label: 'Brochures', href: '/brochures' },
                   { label: 'Contact', href: '/contact' },
                 ].map((item) => (

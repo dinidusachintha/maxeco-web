@@ -195,9 +195,7 @@ export const ServicesStackSection: React.FC = () => {
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-10 sm:mb-16 lg:mb-20">
           <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2.5 sm:gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#FFD600]">
-              <span>///</span>
-              <span className="w-6 sm:w-8 h-px bg-[#FF6B00]" />
+            <div className="inline-flex items-center font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#FFD600]">
               <span>CORE CAPABILITIES</span>
             </div>
             <h2 className="text-fluid-section font-normal text-white">
@@ -255,7 +253,7 @@ export const ServicesStackSection: React.FC = () => {
                             className="font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.22em]"
                             style={{ color: accentHex }}
                           >
-                            /// {service.tag}
+                            {service.tag}
                           </span>
                           <span className="font-monument text-lg sm:text-3xl text-white/18 shrink-0">
                             {service.number}

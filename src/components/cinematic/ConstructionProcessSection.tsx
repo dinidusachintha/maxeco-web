@@ -116,9 +116,7 @@ export const ConstructionProcessSection: React.FC = () => {
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-10 sm:mb-14 lg:mb-20">
           <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2.5 sm:gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#FFD600]">
-              <span>///</span>
-              <span className="w-6 sm:w-8 h-px bg-[#FF6B00]" />
+            <div className="inline-flex items-center font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#FFD600]">
               <span>CONSTRUCTION PROCESS</span>
             </div>
             <h2 className="text-fluid-section font-normal text-white">

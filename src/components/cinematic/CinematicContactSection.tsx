@@ -114,9 +114,7 @@ export const CinematicContactSection: React.FC = () => {
         className="relative z-10 max-w-[1440px] w-full mx-auto px-4 sm:px-8 lg:px-14 py-16 sm:py-24 lg:py-32"
       >
         <div className="max-w-4xl space-y-6 sm:space-y-7">
-          <div className="contact-reveal inline-flex items-center gap-2.5 sm:gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#FFD600]">
-            <span>///</span>
-            <span className="w-6 sm:w-8 h-px bg-[#FF6B00]" />
+          <div className="contact-reveal inline-flex items-center font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#FFD600]">
             <span>START A CONVERSATION</span>
           </div>
 

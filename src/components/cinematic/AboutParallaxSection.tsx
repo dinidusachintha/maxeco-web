@@ -168,9 +168,7 @@ export const AboutParallaxSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
           {/* LEFT: Editorial Statement */}
           <div ref={leftTextRef} className="lg:col-span-6 space-y-6 sm:space-y-8">
-            <div className="inline-flex items-center gap-2.5 sm:gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#FFD600]">
-              <span>///</span>
-              <span className="w-6 sm:w-8 h-px bg-[#FF6B00]" />
+            <div className="inline-flex items-center font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#FFD600]">
               <span>ARCHITECTURAL PRECISION</span>
             </div>
 
@@ -224,7 +222,7 @@ export const AboutParallaxSection: React.FC = () => {
               />
               <div className="absolute inset-x-3.5 bottom-3.5 sm:inset-x-6 sm:bottom-5 flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.18em] text-[#FFD600]">
-                  /// ZERO-LIPPAGE APPLICATION
+                  ZERO-LIPPAGE APPLICATION
                 </span>
                 <span className="font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.14em] text-white/75">
                   HIGHBOND &amp; TILEFIX

@@ -151,7 +151,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) 
               <div className="md:col-span-7 p-6 sm:p-8 lg:p-10 space-y-6 bg-[#151515]">
                 <div className="pr-8">
                   <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFD600]">
-                    /// {product.category}
+                    {product.category}
                   </p>
                   <h2 className="text-2xl sm:text-3xl font-normal tracking-[-0.02em] text-white mt-2">
                     {product.name}

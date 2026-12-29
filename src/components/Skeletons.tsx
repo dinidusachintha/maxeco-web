@@ -2,7 +2,7 @@ import React from 'react';
 
 export const SkeletonBox: React.FC<{ className?: string; dark?: boolean }> = ({
   className = '',
-  dark = false,
+  dark = true,
 }) => (
   <div
     aria-hidden="true"
@@ -11,61 +11,40 @@ export const SkeletonBox: React.FC<{ className?: string; dark?: boolean }> = ({
 );
 
 export const PageHeaderSkeleton: React.FC = () => (
-  <section className="pt-28 sm:pt-36 lg:pt-40 pb-16 sm:pb-24 bg-[#07172B]">
-    <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-5 max-w-3xl">
-      <SkeletonBox dark className="h-7 w-44 rounded-full" />
-      <div className="space-y-3">
-        <SkeletonBox dark className="h-10 sm:h-14 w-4/5 rounded-2xl" />
-        <SkeletonBox dark className="h-10 sm:h-14 w-3/5 rounded-2xl" />
+  <section className="pt-28 sm:pt-36 lg:pt-40 pb-16 sm:pb-24 bg-[#080808] border-b border-white/10">
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 space-y-5">
+      <SkeletonBox dark className="h-5 w-48" />
+      <div className="space-y-3 max-w-3xl">
+        <SkeletonBox dark className="h-12 sm:h-16 w-4/5" />
+        <SkeletonBox dark className="h-12 sm:h-16 w-3/5" />
       </div>
-      <div className="space-y-2 pt-1">
-        <SkeletonBox dark className="h-4 w-full max-w-xl rounded-lg" />
-        <SkeletonBox dark className="h-4 w-5/6 max-w-lg rounded-lg" />
+      <div className="space-y-2 pt-1 max-w-xl">
+        <SkeletonBox dark className="h-4 w-full" />
+        <SkeletonBox dark className="h-4 w-5/6" />
       </div>
     </div>
   </section>
 );
 
-export const ProductCardSkeleton: React.FC = () => (
-  <div className="rounded-3xl overflow-hidden bg-white border border-[#E2E8F0] flex flex-col">
-    <SkeletonBox className="aspect-[4/3] w-full" />
-    <div className="p-5 sm:p-6 space-y-4">
-      <div className="space-y-2.5">
-        <SkeletonBox className="h-3.5 w-28 rounded-full" />
-        <SkeletonBox className="h-6 w-3/4 rounded-lg" />
-        <SkeletonBox className="h-4 w-full rounded-lg" />
-        <SkeletonBox className="h-4 w-5/6 rounded-lg" />
-      </div>
-      <div className="pt-4 border-t border-[#E2E8F0] flex items-center justify-between">
-        <div className="space-y-1.5">
-          <SkeletonBox className="h-3 w-16 rounded" />
-          <SkeletonBox className="h-4 w-24 rounded" />
-        </div>
-        <SkeletonBox className="h-4 w-24 rounded-full" />
-      </div>
-    </div>
-  </div>
-);
-
 export const HomeSkeleton: React.FC = () => (
   <div aria-busy="true" aria-label="Loading Home" className="bg-[#080808]">
     <section className="min-h-[100svh] pt-32 pb-16 bg-[#080808] flex items-center">
-      <div className="max-w-[1440px] mx-auto w-full px-5 sm:px-10 lg:px-14 space-y-6">
+      <div className="max-w-[1440px] mx-auto w-full px-4 sm:px-8 lg:px-14 space-y-6">
         <SkeletonBox dark className="h-5 w-64" />
         <div className="space-y-3 max-w-3xl">
           <SkeletonBox dark className="h-14 sm:h-20 w-4/5" />
           <SkeletonBox dark className="h-14 sm:h-20 w-3/4" />
           <SkeletonBox dark className="h-14 sm:h-20 w-2/3" />
         </div>
-        <div className="flex flex-col sm:flex-row gap-3 pt-4">
-          <SkeletonBox dark className="h-12 w-full sm:w-44" />
-          <SkeletonBox dark className="h-12 w-full sm:w-44" />
+        <div className="flex flex-wrap gap-3 pt-4">
+          <SkeletonBox dark className="h-11 w-36 sm:w-44" />
+          <SkeletonBox dark className="h-11 w-36 sm:w-44" />
         </div>
       </div>
     </section>
 
     <section className="py-20 bg-[#080808] border-t border-white/10">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-6 space-y-5">
           <SkeletonBox dark className="h-4 w-44" />
           <SkeletonBox dark className="h-12 w-4/5" />
@@ -81,30 +60,30 @@ export const HomeSkeleton: React.FC = () => (
 );
 
 export const ProductsSkeleton: React.FC = () => (
-  <div aria-busy="true" aria-label="Loading Products" className="bg-white">
+  <div aria-busy="true" aria-label="Loading Products" className="bg-[#080808]">
     <PageHeaderSkeleton />
-    <section className="pb-16 sm:pb-24 bg-white border-t border-[#E2E8F0]">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14 space-y-10">
-        <div className="-mt-9 p-4 rounded-2xl bg-white border border-[#E2E8F0] flex flex-col lg:flex-row justify-between gap-4">
+    <section className="pb-16 sm:pb-24 bg-[#080808]">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 space-y-10">
+        <div className="-mt-9 p-4 bg-[#151515] border border-white/12 flex flex-col lg:flex-row justify-between gap-4">
           <div className="flex items-center gap-2 overflow-hidden">
             {Array.from({ length: 5 }).map((_, idx) => (
-              <SkeletonBox key={idx} className="h-9 w-28 rounded-full shrink-0" />
+              <SkeletonBox key={idx} dark className="h-9 w-28 rounded-full shrink-0" />
             ))}
           </div>
-          <SkeletonBox className="h-10 w-full lg:w-72 rounded-full" />
+          <SkeletonBox dark className="h-10 w-full lg:w-72 rounded-full" />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {Array.from({ length: 6 }).map((_, idx) => (
             <div
               key={idx}
-              className="overflow-hidden bg-white border border-[#E2E8F0] flex flex-col"
+              className="overflow-hidden bg-[#151515] border border-white/10 flex flex-col"
             >
-              <SkeletonBox className="aspect-[4/3.3] w-full" />
-              <div className="p-6 space-y-3.5 border-t border-[#E2E8F0]">
-                <SkeletonBox className="h-3 w-28" />
-                <SkeletonBox className="h-6 w-3/4" />
-                <SkeletonBox className="h-4 w-full" />
-                <SkeletonBox className="h-4 w-5/6" />
+              <SkeletonBox dark className="aspect-[4/3.3] w-full" />
+              <div className="p-6 space-y-3.5 border-t border-white/10">
+                <SkeletonBox dark className="h-3 w-28" />
+                <SkeletonBox dark className="h-6 w-3/4" />
+                <SkeletonBox dark className="h-4 w-full" />
+                <SkeletonBox dark className="h-4 w-5/6" />
               </div>
             </div>
           ))}
@@ -115,27 +94,27 @@ export const ProductsSkeleton: React.FC = () => (
 );
 
 export const BrochuresSkeleton: React.FC = () => (
-  <div aria-busy="true" aria-label="Loading Brochures">
+  <div aria-busy="true" aria-label="Loading Brochures" className="bg-[#080808]">
     <PageHeaderSkeleton />
-    <section className="py-12 sm:py-20 bg-[#F4F7FA]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+    <section className="py-12 sm:py-20 bg-[#080808]">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 grid grid-cols-1 md:grid-cols-2 gap-6">
         {Array.from({ length: 4 }).map((_, idx) => (
           <div
             key={idx}
-            className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E2E8F0] space-y-5"
+            className="p-6 sm:p-8 bg-[#151515] border border-white/10 space-y-5"
           >
             <div className="flex items-center justify-between">
-              <SkeletonBox className="w-12 h-12 rounded-2xl" />
-              <SkeletonBox className="h-6 w-28 rounded-full" />
+              <SkeletonBox dark className="w-12 h-12" />
+              <SkeletonBox dark className="h-6 w-28" />
             </div>
             <div className="space-y-2.5">
-              <SkeletonBox className="h-3.5 w-40 rounded-full" />
-              <SkeletonBox className="h-6 w-4/5 rounded-lg" />
-              <SkeletonBox className="h-4 w-full rounded-lg" />
+              <SkeletonBox dark className="h-3.5 w-40" />
+              <SkeletonBox dark className="h-6 w-4/5" />
+              <SkeletonBox dark className="h-4 w-full" />
             </div>
-            <div className="pt-5 border-t border-[#E2E8F0] flex gap-3">
-              <SkeletonBox className="h-10 w-40 rounded-full" />
-              <SkeletonBox className="h-10 w-36 rounded-full" />
+            <div className="pt-5 border-t border-white/10 flex gap-3">
+              <SkeletonBox dark className="h-10 w-40" />
+              <SkeletonBox dark className="h-10 w-36" />
             </div>
           </div>
         ))}
@@ -145,10 +124,10 @@ export const BrochuresSkeleton: React.FC = () => (
 );
 
 export const CompanySkeleton: React.FC = () => (
-  <div aria-busy="true" aria-label="Loading Company" className="bg-[#0B0F14]">
+  <div aria-busy="true" aria-label="Loading Company" className="bg-[#080808]">
     <PageHeaderSkeleton />
-    <section className="py-16 sm:py-24 bg-[#0B0F14] border-t border-white/10">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12">
+    <section className="py-16 sm:py-24 bg-[#080808] border-t border-white/10">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12">
         <div className="lg:col-span-6 space-y-5">
           <SkeletonBox dark className="h-9 w-3/4" />
           <SkeletonBox dark className="h-4 w-full" />
@@ -168,24 +147,24 @@ export const CompanySkeleton: React.FC = () => (
 );
 
 export const ContactSkeleton: React.FC = () => (
-  <div aria-busy="true" aria-label="Loading Contact">
+  <div aria-busy="true" aria-label="Loading Contact" className="bg-[#080808]">
     <PageHeaderSkeleton />
-    <section className="py-12 sm:py-20 bg-[#F4F7FA]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <section className="py-12 sm:py-20 bg-[#080808]">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div className="lg:col-span-5">
-          <SkeletonBox className="h-[460px] w-full rounded-3xl" />
+          <SkeletonBox dark className="h-[460px] w-full" />
         </div>
         <div className="lg:col-span-7">
-          <div className="p-6 sm:p-10 rounded-3xl bg-white border border-[#E2E8F0] space-y-6">
-            <SkeletonBox className="h-7 w-52 rounded-xl" />
+          <div className="p-6 sm:p-10 bg-[#151515] border border-white/10 space-y-6">
+            <SkeletonBox dark className="h-7 w-52" />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <SkeletonBox className="h-12 rounded-xl" />
-              <SkeletonBox className="h-12 rounded-xl" />
-              <SkeletonBox className="h-12 rounded-xl" />
-              <SkeletonBox className="h-12 rounded-xl" />
+              <SkeletonBox dark className="h-12" />
+              <SkeletonBox dark className="h-12" />
+              <SkeletonBox dark className="h-12" />
+              <SkeletonBox dark className="h-12" />
             </div>
-            <SkeletonBox className="h-28 rounded-xl" />
-            <SkeletonBox className="h-12 w-44 rounded-full" />
+            <SkeletonBox dark className="h-28" />
+            <SkeletonBox dark className="h-12 w-44" />
           </div>
         </div>
       </div>

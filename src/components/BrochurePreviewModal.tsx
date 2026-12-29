@@ -48,7 +48,7 @@ export const BrochurePreviewModal: React.FC<BrochurePreviewModalProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-[#040E1A]/65 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#080808]/85 backdrop-blur-md"
           />
 
           <motion.div
@@ -57,104 +57,109 @@ export const BrochurePreviewModal: React.FC<BrochurePreviewModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 14 }}
             transition={{ duration: 0.3, ease: ARCHITECTURAL_EASE }}
-            className="relative z-10 w-full max-w-2xl rounded-3xl bg-white border border-[#E2E8F0] shadow-2xl overflow-hidden"
+            className="relative z-10 w-full max-w-2xl bg-[#151515] text-white border border-white/15 shadow-[0_36px_90px_rgba(0,0,0,0.9)] overflow-hidden"
           >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] z-20"
+              style={{
+                background: 'linear-gradient(90deg, #FFD600, #FF6B00 65%, transparent)',
+              }}
+            />
+
             <button
               type="button"
               onClick={onClose}
               aria-label="Close brochure preview"
-              className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-20 w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-[#F4F7FA] hover:bg-[#07172B] hover:text-white text-[#07172B] flex items-center justify-center transition-colors cursor-pointer"
+              className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-20 w-11 h-11 min-w-[44px] min-h-[44px] bg-[#080808]/90 hover:bg-[#FFD600] text-white hover:text-[#080808] border border-white/15 hover:border-[#FFD600] flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
 
             <div data-lenis-prevent className="max-h-[90dvh] overflow-y-auto p-5 sm:p-10">
-
-            <div className="flex flex-wrap items-center justify-between gap-3 pr-10 pb-5 sm:pb-6 border-b border-[#E2E8F0]">
-              <div className="inline-flex items-center px-3 py-1.5 rounded-xl bg-[#080808]">
+              <div className="flex flex-wrap items-center justify-between gap-3 pr-12 pb-5 sm:pb-6 border-b border-white/10">
                 <img
                   src={COMPANY_INFO.logoPath}
                   alt="Findo360 by AI Desk — Company Logo"
-                  className="h-7 sm:h-8 w-auto object-contain"
+                  className="h-8 sm:h-9 w-auto object-contain"
                 />
+                <span className="px-3 py-1 bg-[#080808] border border-white/12 font-mono text-[11px] sm:text-xs text-[#FFD600]">
+                  {brochure.code}
+                </span>
               </div>
-              <span className="px-3 py-1 rounded-full bg-[#07172B] font-mono text-[11px] sm:text-xs text-white">
-                {brochure.code}
-              </span>
-            </div>
 
-            <div className="py-6 space-y-5">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#16A34A]">
-                  {brochure.category} · {brochure.edition}
+              <div className="py-6 space-y-5">
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#FF6B00]">
+                    {brochure.category} · {brochure.edition}
+                  </p>
+                  <h2 className="text-xl sm:text-2xl font-normal text-white mt-1.5">
+                    {brochure.title}
+                  </h2>
+                </div>
+
+                <p className="text-sm text-[#A5A5A5] leading-relaxed font-light">
+                  {brochure.summary}
                 </p>
-                <h2 className="text-2xl font-medium text-[#07172B] mt-1">
-                  {brochure.title}
-                </h2>
-              </div>
 
-              <p className="text-sm text-[#475569] leading-relaxed">
-                {brochure.summary}
-              </p>
-
-              <div className="p-5 rounded-2xl bg-[#F4F7FA] border border-[#E2E8F0] space-y-3">
-                <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#64748B]">
-                  Document Contents
-                </h3>
-                <ul className="space-y-2.5">
-                  {brochure.highlights.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2.5 text-sm text-[#07172B]"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="grid grid-cols-3 gap-2 sm:gap-3 text-center">
-                <div className="p-2.5 sm:p-3 rounded-xl bg-[#F4F7FA] border border-[#E2E8F0]">
-                  <p className="font-mono text-[10px] uppercase text-[#64748B]">Length</p>
-                  <p className="text-xs sm:text-sm font-medium text-[#07172B] mt-0.5">{brochure.pages}</p>
+                <div className="p-4 sm:p-5 bg-white/[0.03] border border-white/10 space-y-3">
+                  <h3 className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#FFD600]">
+                    Document Contents
+                  </h3>
+                  <ul className="space-y-2.5">
+                    {brochure.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2.5 text-sm text-white/85 font-light"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-[#FFD600] shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <div className="p-2.5 sm:p-3 rounded-xl bg-[#F4F7FA] border border-[#E2E8F0]">
-                  <p className="font-mono text-[10px] uppercase text-[#64748B]">Format</p>
-                  <p className="text-xs sm:text-sm font-medium text-[#07172B] mt-0.5">{brochure.fileSize}</p>
-                </div>
-                <div className="p-2.5 sm:p-3 rounded-xl bg-[#F4F7FA] border border-[#E2E8F0]">
-                  <p className="font-mono text-[10px] uppercase text-[#64748B]">Edition</p>
-                  <p className="text-xs sm:text-sm font-medium text-[#07172B] mt-0.5">{brochure.edition}</p>
+
+                <div className="grid grid-cols-3 gap-2 sm:gap-3 text-center">
+                  <div className="p-2.5 sm:p-3 bg-[#080808] border border-white/10">
+                    <p className="font-mono text-[10px] uppercase text-[#787878]">Length</p>
+                    <p className="text-xs sm:text-sm font-medium text-white mt-0.5">{brochure.pages}</p>
+                  </div>
+                  <div className="p-2.5 sm:p-3 bg-[#080808] border border-white/10">
+                    <p className="font-mono text-[10px] uppercase text-[#787878]">Format</p>
+                    <p className="text-xs sm:text-sm font-medium text-white mt-0.5">{brochure.fileSize}</p>
+                  </div>
+                  <div className="p-2.5 sm:p-3 bg-[#080808] border border-white/10">
+                    <p className="font-mono text-[10px] uppercase text-[#787878]">Edition</p>
+                    <p className="text-xs sm:text-sm font-medium text-white mt-0.5">{brochure.edition}</p>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="pt-5 border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3">
-              {brochure.pdfUrl ? (
-                <a
-                  href={brochure.pdfUrl}
-                  download
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 sm:py-2.5 rounded-full bg-[#16A34A] hover:bg-[#07172B] text-white text-sm font-medium transition-colors"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Download Full PDF</span>
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={handlePrint}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 sm:py-2.5 rounded-full bg-[#16A34A] hover:bg-[#07172B] text-white text-sm font-medium transition-colors cursor-pointer"
-                >
-                  <Printer className="w-4 h-4" />
-                  <span>Print / Save Summary PDF</span>
-                </button>
-              )}
+              <div className="pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3">
+                {brochure.pdfUrl ? (
+                  <a
+                    href={brochure.pdfUrl}
+                    download
+                    className="min-h-[42px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#FFD600] hover:bg-[#FF6B00] text-[#080808] hover:text-white text-xs sm:text-sm font-semibold transition-colors glow-yellow-btn"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>Download Full PDF</span>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handlePrint}
+                    className="min-h-[42px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#FFD600] hover:bg-[#FF6B00] text-[#080808] hover:text-white text-xs sm:text-sm font-semibold transition-colors glow-yellow-btn cursor-pointer"
+                  >
+                    <Printer className="w-4 h-4" />
+                    <span>Print / Save Summary PDF</span>
+                  </button>
+                )}
 
-              <p className="text-xs text-[#64748B] text-center sm:text-right">
-                {COMPANY_INFO.contact.email}
-              </p>
-            </div>
+                <p className="text-xs text-[#A5A5A5] text-center sm:text-right">
+                  {COMPANY_INFO.contact.email}
+                </p>
+              </div>
             </div>
           </motion.div>
         </div>

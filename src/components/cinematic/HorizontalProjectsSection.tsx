@@ -139,9 +139,7 @@ export const HorizontalProjectsSection: React.FC = () => {
         {/* Top Editorial Header Row */}
         <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-8 lg:px-14 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-5 shrink-0">
           <div className="space-y-1.5 sm:space-y-2.5">
-            <div className="inline-flex items-center gap-2.5 sm:gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#FFD600]">
-              <span>///</span>
-              <span className="w-6 sm:w-8 h-px bg-[#FF6B00]" />
+            <div className="inline-flex items-center font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#FFD600]">
               <span>SELECTED PROJECTS</span>
             </div>
             <h2 className="text-fluid-section font-normal text-white">
@@ -268,7 +266,7 @@ export const HorizontalProjectsSection: React.FC = () => {
                   <div className="space-y-5">
                     <div className="pr-12">
                       <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FFD600]">
-                        /// {activeProject.category}
+                        {activeProject.category}
                       </span>
                       <h3
                         id="h-project-modal-title"

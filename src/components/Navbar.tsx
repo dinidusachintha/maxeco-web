@@ -11,8 +11,8 @@ import { lockSmoothScroll, unlockSmoothScroll } from './SmoothScrollProvider';
 
 const NAV_LINKS = [
   { label: 'Home', path: '/' },
-  { label: 'Company', path: '/company' },
   { label: 'Products', path: '/products' },
+  { label: 'Company', path: '/company' },
   { label: 'Brochures', path: '/brochures' },
   { label: 'Contact', path: '/contact' },
 ];
