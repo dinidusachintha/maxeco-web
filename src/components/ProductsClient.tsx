@@ -4,7 +4,7 @@ import React, { useCallback, useDeferredValue, useEffect, useMemo, useState } fr
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
   FileText,
@@ -366,21 +366,19 @@ export const ProductsClient: React.FC = () => {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-              <AnimatePresence mode="sync">
-                {filteredProducts.map((product, idx) => {
-                  const cutoutSrc = getCutoutSrc(product.image);
-                  return (
-                    <motion.article
-                      key={product.id}
-                      layout="position"
-                      initial={{ opacity: 0, y: 18 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, scale: 0.97 }}
-                      transition={{
-                        duration: 0.35,
-                        delay: Math.min(idx, 5) * 0.04,
-                        ease: ARCHITECTURAL_EASE,
-                      }}
+              {filteredProducts.map((product, idx) => {
+                const cutoutSrc = getCutoutSrc(product.image);
+                return (
+                  <motion.article
+                    key={product.id}
+                    layout="position"
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.32,
+                      delay: Math.min(idx, 5) * 0.035,
+                      ease: ARCHITECTURAL_EASE,
+                    }}
                       role="button"
                       tabIndex={0}
                       onClick={() => setActiveProduct(product)}
@@ -477,7 +475,6 @@ export const ProductsClient: React.FC = () => {
                     </motion.article>
                   );
                 })}
-              </AnimatePresence>
             </div>
           )}
 

@@ -77,7 +77,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     headline: 'Velvet-Smooth Walls &',
     accentWord: 'Titanium Strength',
     subheadline:
-      'From effortless ready-mix wall plasters and gallery-grade skim coats to cutting-edge titanium cement and waterproofing systems.',
+      'From effortless ready-mix wall plasters and gallery-grade skim coats to cutting-edge titanium cement and high-bond tile adhesives.',
     image: '/images/hero-interior.jpg',
     ctaLabel: 'View Finishes',
     ctaTo: '/products',
@@ -136,7 +136,7 @@ export const INDUSTRIES_SERVED: SectorItem[] = [
     title: 'Building & Architecture',
     subtitle: 'Residential, Commercial & Hospitality',
     description:
-      'End-to-end finishing systems from substrate leveling plaster and silky skim coats to high-bond tile adhesives, titanium cement, and waterproofing.',
+      'End-to-end finishing systems from substrate leveling plaster and silky skim coats to high-bond tile adhesives, masonry mortars, and titanium cement.',
     highlights: ['Luxury Villas & Apartments', 'Commercial Developments', 'Architectural Restoration'],
   },
   {

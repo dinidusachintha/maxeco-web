@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import {
@@ -38,6 +38,15 @@ export const ContactClient: React.FC = () => {
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (initialProduct) {
+      setFormState((prev) => ({
+        ...prev,
+        productInterest: initialProduct,
+      }));
+    }
+  }, [initialProduct]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

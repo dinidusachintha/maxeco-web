@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Mail, Phone } from 'lucide-react';
 import { COMPANY_INFO } from '@/data/company';
 import { ARCHITECTURAL_EASE } from './MotionPrimitives';
+import { lockSmoothScroll, unlockSmoothScroll } from './SmoothScrollProvider';
 
 const NAV_LINKS = [
   { label: 'Home', path: '/' },
@@ -37,13 +38,10 @@ export const Navbar: React.FC = () => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMobileOpen(false);
     };
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    document.documentElement.classList.add('lenis-stopped');
+    lockSmoothScroll();
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
-      document.documentElement.classList.remove('lenis-stopped');
+      unlockSmoothScroll();
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [mobileOpen]);

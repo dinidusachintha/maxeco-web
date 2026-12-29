@@ -56,7 +56,7 @@ export const BROCHURES: BrochureItem[] = [
     pages: '24 Pages',
     fileSize: '6.8 MB PDF',
     summary:
-      'Visual specifier guide covering Ready-Mix High-Strength Wall Plaster, Skim Coat, High-Bond Tile Mortar, Titanium Cement Products, and Waterproofing Systems.',
+      'Visual specifier guide covering Ready-Mix High-Strength Wall Plaster, Skim Coat, High-Bond Tile Mortar, BlockWork Mason Mortar, and Titanium Cement Products.',
     highlights: [
       'System selection matrix by substrate and environment',
       'Coverage estimates, curing schedules & finish swatches',
@@ -125,22 +125,6 @@ export const BROCHURES: BrochureItem[] = [
       'Layer build-up & burnishing techniques',
       'Environmental & abrasion resistance benchmarks',
       'Sealing, cleaning & long-term care schedule',
-    ],
-  },
-  {
-    id: 'tds-waterproofing',
-    title: 'Waterproofing Solutions — Protection Manual',
-    category: 'Technical Data Sheets',
-    code: 'TDS-MX-WP05',
-    edition: 'Rev 2.0',
-    pages: '6 Pages',
-    fileSize: '2.1 MB PDF',
-    summary:
-      'Comprehensive technical manual for safeguarding rooftops, bathrooms, balconies, water tanks, and foundations against moisture ingress.',
-    highlights: [
-      'Positive & negative side waterproofing detailing',
-      'Corner filleting, joint reinforcement & flood-test checklist',
-      'Consumption rates & overcoat compatibility',
     ],
   },
   {

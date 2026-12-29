@@ -14,6 +14,7 @@ import {
 import { ProductItem } from '@/data/products';
 import { ARCHITECTURAL_EASE } from './MotionPrimitives';
 import { OptimizedImage } from './OptimizedImage';
+import { lockSmoothScroll, unlockSmoothScroll } from './SmoothScrollProvider';
 
 function getCutoutSrc(imagePath: string): string {
   const match = imagePath.match(/^\/images\/products\/([^/]+)\.(jpg|jpeg|png)$/i);
@@ -32,10 +33,10 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
-    document.body.style.overflow = 'hidden';
+    lockSmoothScroll();
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = '';
+      unlockSmoothScroll();
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [product, onClose]);
@@ -60,23 +61,27 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) 
           />
 
           <motion.div
+            data-lenis-prevent
             initial={{ opacity: 0, scale: 0.96, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 16 }}
             transition={{ duration: 0.3, ease: ARCHITECTURAL_EASE }}
-            className="relative z-10 w-full max-w-5xl max-h-[92dvh] sm:max-h-[90vh] overflow-y-auto bg-[#151515] text-white border border-white/15 shadow-[0_36px_90px_rgba(0,0,0,0.88)]"
+            className="relative z-10 w-full max-w-5xl bg-[#151515] text-white border border-white/15 shadow-[0_36px_90px_rgba(0,0,0,0.88)] overflow-hidden"
           >
-            {/* Clean Fixed Top-Right Close Button */}
+            {/* Persistent Close Button Anchored Outside the Scrollable Inner Body */}
             <button
               type="button"
               onClick={onClose}
               aria-label="Close product details"
-              className="fixed sm:absolute top-5 right-5 sm:top-4 sm:right-4 z-30 w-9 h-9 bg-[#080808]/90 hover:bg-[#FFD600] text-white hover:text-[#080808] border border-white/15 hover:border-[#FFD600] flex items-center justify-center transition-colors cursor-pointer"
+              className="absolute top-3.5 right-3.5 z-30 w-11 h-11 min-w-[44px] min-h-[44px] bg-[#080808]/90 hover:bg-[#FFD600] text-white hover:text-[#080808] border border-white/15 hover:border-[#FFD600] flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
 
-            <div className="grid grid-cols-1 md:grid-cols-12">
+            <div
+              data-lenis-prevent
+              className="max-h-[90dvh] overflow-y-auto grid grid-cols-1 md:grid-cols-12"
+            >
               {/* Dark Studio Floating Cutout Stage */}
               <div className="md:col-span-5 relative min-h-[280px] md:min-h-full bg-gradient-to-b from-[#1B1B1B] via-[#121212] to-[#080808] flex flex-col items-center justify-between p-6 sm:p-8 md:border-r border-white/10">
                 <div className="w-full flex items-center justify-between gap-2">

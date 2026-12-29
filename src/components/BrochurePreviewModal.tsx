@@ -6,6 +6,7 @@ import { CheckCircle2, Download, Printer, X } from 'lucide-react';
 import { BrochureItem } from '@/data/brochures';
 import { COMPANY_INFO } from '@/data/company';
 import { ARCHITECTURAL_EASE } from './MotionPrimitives';
+import { lockSmoothScroll, unlockSmoothScroll } from './SmoothScrollProvider';
 
 interface BrochurePreviewModalProps {
   brochure: BrochureItem | null;
@@ -21,10 +22,10 @@ export const BrochurePreviewModal: React.FC<BrochurePreviewModalProps> = ({
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
-    document.body.style.overflow = 'hidden';
+    lockSmoothScroll();
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = '';
+      unlockSmoothScroll();
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [brochure, onClose]);
@@ -51,20 +52,23 @@ export const BrochurePreviewModal: React.FC<BrochurePreviewModalProps> = ({
           />
 
           <motion.div
+            data-lenis-prevent
             initial={{ opacity: 0, scale: 0.96, y: 18 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 14 }}
             transition={{ duration: 0.3, ease: ARCHITECTURAL_EASE }}
-            className="relative z-10 w-full max-w-2xl max-h-[92dvh] sm:max-h-[90vh] overflow-y-auto rounded-3xl bg-white border border-[#E2E8F0] shadow-2xl p-5 sm:p-10"
+            className="relative z-10 w-full max-w-2xl rounded-3xl bg-white border border-[#E2E8F0] shadow-2xl overflow-hidden"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close brochure preview"
-              className="absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 rounded-full bg-[#F4F7FA] hover:bg-[#07172B] hover:text-white text-[#07172B] flex items-center justify-center transition-colors cursor-pointer"
+              className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-20 w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-[#F4F7FA] hover:bg-[#07172B] hover:text-white text-[#07172B] flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
+
+            <div data-lenis-prevent className="max-h-[90dvh] overflow-y-auto p-5 sm:p-10">
 
             <div className="flex flex-wrap items-center justify-between gap-3 pr-10 pb-5 sm:pb-6 border-b border-[#E2E8F0]">
               <img
@@ -148,6 +152,7 @@ export const BrochurePreviewModal: React.FC<BrochurePreviewModalProps> = ({
               <p className="text-xs text-[#64748B] text-center sm:text-right">
                 {COMPANY_INFO.contact.email}
               </p>
+            </div>
             </div>
           </motion.div>
         </div>
