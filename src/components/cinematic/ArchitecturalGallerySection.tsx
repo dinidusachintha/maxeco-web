@@ -60,6 +60,7 @@ export const ArchitecturalGallerySection: React.FC = () => {
         const zoomStart = mobile ? 1.12 : tablet ? 1.15 : 1.18;
 
         cards.forEach((card, idx) => {
+          if (mobile && idx > 0) return;
           const img = card.querySelector<HTMLImageElement>('.gallery-img');
           const depth = (GALLERY_FRAMES[idx]?.parallaxY ?? 0) * depthScale;
 
@@ -160,12 +161,14 @@ export const ArchitecturalGallerySection: React.FC = () => {
           </p>
         </div>
 
-        {/* Responsive Asymmetrical Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-5 sm:gap-6 lg:gap-9 items-start perspective-stage">
-          {GALLERY_FRAMES.map((frame) => (
+        {/* Responsive Grid — 1 Featured Image on Mobile, 2 Asymmetrical Images on Tablet & Desktop */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 lg:gap-9 items-start perspective-stage">
+          {GALLERY_FRAMES.map((frame, idx) => (
             <figure
               key={frame.id}
-              className={`gallery-frame ${frame.spanClass} relative overflow-hidden bg-[#151515] border border-white/10 will-change-transform`}
+              className={`gallery-frame ${frame.spanClass} ${
+                idx > 0 ? 'hidden md:block' : ''
+              } relative overflow-hidden bg-[#151515] border border-white/10 will-change-transform`}
             >
               <div className={`${frame.aspectClass} w-full overflow-hidden`}>
                 <img
