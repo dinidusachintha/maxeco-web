@@ -169,7 +169,7 @@ export const AboutParallaxSection: React.FC = () => {
           {/* LEFT: Editorial Statement */}
           <div ref={leftTextRef} className="lg:col-span-6 space-y-6 sm:space-y-8">
             <div className="inline-flex items-center gap-2.5 sm:gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#FFD600]">
-              <span>/// 01</span>
+              <span>///</span>
               <span className="w-6 sm:w-8 h-px bg-[#FF6B00]" />
               <span>ARCHITECTURAL PRECISION</span>
             </div>

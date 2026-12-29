@@ -80,13 +80,13 @@ export const CinematicContactSection: React.FC = () => {
       <div aria-hidden="true" className="absolute inset-0 z-0 overflow-hidden">
         <img
           ref={bgImgRef}
-          src="/images/aidesk-headquarters.jpg"
+          src="/images/contact-architectural-bg.jpg"
           alt=""
           loading="lazy"
           decoding="async"
-          className="w-full h-full object-cover object-center brightness-[0.32] contrast-[1.1] will-change-transform"
+          className="w-full h-full object-cover object-center brightness-[0.5] contrast-[1.08] will-change-transform"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#080808] via-[#080808]/66 to-[#080808]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#080808] via-[#080808]/55 to-[#080808]" />
       </div>
 
       {/* Unified Glowing Yellow & Orange Architectural Light Beams */}
@@ -114,7 +114,7 @@ export const CinematicContactSection: React.FC = () => {
       >
         <div className="max-w-4xl space-y-6 sm:space-y-7">
           <div className="contact-reveal inline-flex items-center gap-2.5 sm:gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#FFD600]">
-            <span>/// 06</span>
+            <span>///</span>
             <span className="w-6 sm:w-8 h-px bg-[#FF6B00]" />
             <span>START A CONVERSATION</span>
           </div>

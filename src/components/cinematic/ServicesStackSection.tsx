@@ -196,7 +196,7 @@ export const ServicesStackSection: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-10 sm:mb-16 lg:mb-20">
           <div className="space-y-3 max-w-2xl">
             <div className="inline-flex items-center gap-2.5 sm:gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#FFD600]">
-              <span>/// 02</span>
+              <span>///</span>
               <span className="w-6 sm:w-8 h-px bg-[#FF6B00]" />
               <span>CORE CAPABILITIES</span>
             </div>
@@ -232,7 +232,7 @@ export const ServicesStackSection: React.FC = () => {
                 className="sticky will-change-transform"
               >
                 <Tilt3DCard maxTilt={4}>
-                  <article className="relative overflow-hidden bg-[#151515] border border-white/12 shadow-[0_28px_72px_-20px_rgba(0,0,0,0.94)] grid grid-cols-1 lg:grid-cols-12 lg:min-h-[520px]">
+                  <article className="relative overflow-hidden bg-[#151515] border border-white/12 shadow-[0_28px_72px_-20px_rgba(0,0,0,0.94)] grid grid-cols-1 lg:grid-cols-12 lg:h-[520px]">
                     {/* Compositor-only dimming overlay when recessed behind the next stacked card */}
                     <div
                       aria-hidden="true"
@@ -307,14 +307,14 @@ export const ServicesStackSection: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Architectural Photography Column (Sleek 16:8.5 on Mobile to Keep Full Stacked Card In View) */}
-                    <div className="lg:col-span-6 relative aspect-[16/8.5] sm:aspect-[16/9] lg:aspect-auto lg:min-h-full overflow-hidden bg-[#0C0C0C] order-1 lg:order-2">
+                    {/* Architectural Photography Column (Uniform Height Across All 4 Cards) */}
+                    <div className="lg:col-span-6 relative aspect-[16/8.5] sm:aspect-[16/9] lg:aspect-auto lg:h-full overflow-hidden bg-[#0C0C0C] order-1 lg:order-2">
                       <img
                         src={service.image}
                         alt={service.imageAlt}
                         loading="lazy"
                         decoding="async"
-                        className="w-full h-full object-cover object-center lg:transition-transform lg:duration-700 lg:hover:scale-105"
+                        className="w-full h-full lg:absolute lg:inset-0 object-cover object-center lg:transition-transform lg:duration-700 lg:hover:scale-105"
                       />
                       <div
                         aria-hidden="true"
