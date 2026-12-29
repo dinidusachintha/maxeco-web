@@ -104,7 +104,6 @@ export const ConstructionProcessSection: React.FC = () => {
   }, []);
 
   const current = PROCESS_STAGES[activeStage] ?? PROCESS_STAGES[0];
-  const progressPercent = ((activeStage + 1) / PROCESS_STAGES.length) * 100;
 
   return (
     <section
@@ -176,55 +175,11 @@ export const ConstructionProcessSection: React.FC = () => {
                 </motion.div>
               </AnimatePresence>
 
-              {/* Top Floating Stage Counter & Interactive Switcher */}
-              <div className="absolute top-3.5 left-3.5 right-3.5 sm:top-5 sm:left-5 sm:right-5 z-20 flex items-center justify-between gap-3">
-                <div className="px-3 py-1 bg-[#080808]/82 backdrop-blur-md border border-white/12 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#FFD600]">
-                  STAGE {current.number} / 0{PROCESS_STAGES.length}
-                </div>
-
-                <div className="flex items-center gap-1.5 bg-[#080808]/78 backdrop-blur-md border border-white/12 px-2.5 py-1.5">
-                  {PROCESS_STAGES.map((s, idx) => (
-                    <button
-                      key={s.number}
-                      type="button"
-                      onClick={() => setActiveStage(idx)}
-                      aria-label={`Show stage ${s.number}: ${s.title}`}
-                      className="min-h-[28px] flex items-center px-0.5 cursor-pointer"
-                    >
-                      <span
-                        className={`block h-1.5 transition-all duration-300 ${
-                          idx === activeStage
-                            ? 'w-6 sm:w-7 bg-[#FFD600]'
-                            : 'w-2 sm:w-2.5 bg-white/30 hover:bg-white/60'
-                        }`}
-                      />
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Bottom Stage Caption + Live Scroll Progress Rail */}
-              <div className="absolute inset-x-3.5 bottom-3.5 sm:inset-x-5 sm:bottom-5 z-20 p-3.5 sm:p-5 bg-[#080808]/84 backdrop-blur-md border border-white/12 space-y-2.5 sm:space-y-3.5">
-                <div className="flex items-end justify-between gap-3">
-                  <div className="min-w-0">
-                    <span className="block font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.18em] text-[#FF6B00] truncate">
-                      {current.phase}
-                    </span>
-                    <h4 className="text-lg sm:text-2xl font-normal text-white tracking-tight mt-0.5 truncate">
-                      {current.title}
-                    </h4>
-                  </div>
-                  <span className="font-monument text-2xl sm:text-3xl text-white/18 shrink-0">
-                    {current.number}
-                  </span>
-                </div>
-
-                <div className="w-full h-[2px] bg-white/12 overflow-hidden">
-                  <div
-                    className="h-full bg-gradient-to-r from-[#FFD600] to-[#FF6B00] transition-all duration-500 ease-out"
-                    style={{ width: `${progressPercent}%` }}
-                  />
-                </div>
+              {/* Clean Bottom Stage Title */}
+              <div className="absolute inset-x-3.5 bottom-3.5 sm:inset-x-5 sm:bottom-5 z-20 px-4 py-3 sm:px-5 sm:py-4 bg-[#080808]/80 backdrop-blur-md border border-white/12">
+                <h4 className="text-lg sm:text-2xl font-normal text-white tracking-tight truncate">
+                  {current.title}
+                </h4>
               </div>
             </div>
           </div>

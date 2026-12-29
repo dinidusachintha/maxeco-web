@@ -1,12 +1,11 @@
 'use client';
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
@@ -19,7 +18,6 @@ import { TILE_FITTED_PROJECTS, TileProject } from '@/data/projects';
 import { ARCHITECTURAL_EASE } from '@/components/MotionPrimitives';
 import {
   lockSmoothScroll,
-  smoothScrollTo,
   unlockSmoothScroll,
 } from '@/components/SmoothScrollProvider';
 
@@ -29,10 +27,7 @@ export const HorizontalProjectsSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const trackViewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const progressBarRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<ScrollTrigger | null>(null);
   const [activeProject, setActiveProject] = useState<TileProject | null>(null);
-  const [activeIdx, setActiveIdx] = useState(0);
   const [isReducedMotion, setIsReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -55,31 +50,6 @@ export const HorizontalProjectsSection: React.FC = () => {
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [activeProject]);
-
-  // Smoothly scroll to any specific project panel across desktop, tablet, mobile & reduced motion
-  const jumpToProject = useCallback((idx: number) => {
-    const total = TILE_FITTED_PROJECTS.length;
-    const clamped = Math.max(0, Math.min(total - 1, idx));
-    if (total <= 1) return;
-
-    const st = triggerRef.current;
-    if (st && !isReducedMotion) {
-      const targetScroll = st.start + (clamped / (total - 1)) * (st.end - st.start);
-      smoothScrollTo(targetScroll);
-      return;
-    }
-
-    // Fallback for prefers-reduced-motion native horizontal scroll container
-    const viewport = trackViewportRef.current;
-    if (viewport) {
-      const panels = viewport.querySelectorAll<HTMLElement>('.h-project-panel');
-      const targetPanel = panels[clamped];
-      if (targetPanel) {
-        targetPanel.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
-        setActiveIdx(clamped);
-      }
-    }
-  }, [isReducedMotion]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -125,24 +95,8 @@ export const HorizontalProjectsSection: React.FC = () => {
             scrub: mobile ? 0.65 : 1,
             anticipatePin: 1,
             invalidateOnRefresh: true,
-            onRefresh: (self) => {
-              triggerRef.current = self;
-            },
-            onUpdate: (self) => {
-              triggerRef.current = self;
-              if (progressBarRef.current) {
-                progressBarRef.current.style.transform = `scaleX(${self.progress})`;
-              }
-              const nextIdx = Math.min(
-                TILE_FITTED_PROJECTS.length - 1,
-                Math.round(self.progress * (TILE_FITTED_PROJECTS.length - 1))
-              );
-              setActiveIdx((prev) => (prev === nextIdx ? prev : nextIdx));
-            },
           },
         });
-
-        triggerRef.current = horizontalTween.scrollTrigger ?? null;
 
         // Unified Inner Image Counter-Parallax & Scale Inside Each Horizontal Panel
         const imgScaleStart = mobile ? 1.1 : tablet ? 1.13 : 1.16;
@@ -167,10 +121,6 @@ export const HorizontalProjectsSection: React.FC = () => {
             }
           );
         });
-
-        return () => {
-          triggerRef.current = null;
-        };
       },
       sectionRef
     );
@@ -227,13 +177,13 @@ export const HorizontalProjectsSection: React.FC = () => {
             ref={trackRef}
             className="flex flex-row items-stretch gap-4 sm:gap-6 lg:gap-8 w-max will-change-transform"
           >
-            {TILE_FITTED_PROJECTS.map((project, idx) => (
+            {TILE_FITTED_PROJECTS.map((project) => (
               <button
                 key={project.id}
                 type="button"
                 onClick={() => setActiveProject(project)}
                 aria-label={`Inspect project: ${project.title}`}
-                className="h-project-panel group relative w-[84vw] sm:w-[74vw] md:w-[66vw] lg:w-[58vw] xl:w-[54vw] max-w-[820px] h-[48svh] sm:h-[54svh] lg:h-[58svh] min-h-[280px] max-h-[560px] shrink-0 overflow-hidden bg-[#151515] border border-white/12 hover:border-[#FFD600]/65 active:scale-[0.99] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FFD600] transition-all"
+                className="h-project-panel group relative w-[84vw] sm:w-[74vw] md:w-[66vw] lg:w-[58vw] xl:w-[54vw] max-w-[820px] h-[52svh] sm:h-[58svh] lg:h-[62svh] min-h-[290px] max-h-[580px] shrink-0 overflow-hidden bg-[#151515] border border-white/12 hover:border-[#FFD600]/65 active:scale-[0.99] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FFD600] transition-all"
               >
                 <img
                   src={project.image}
@@ -247,11 +197,6 @@ export const HorizontalProjectsSection: React.FC = () => {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#080808]/94 via-[#080808]/45 to-transparent"
                 />
-
-                {/* Top-Left Index Stamp */}
-                <div className="absolute top-3.5 left-3.5 sm:top-5 sm:left-5 z-10 px-3 py-1 bg-[#080808]/80 backdrop-blur-md border border-white/12 font-mono text-[10px] tracking-[0.2em] text-[#FFD600]">
-                  0{idx + 1} / 0{TILE_FITTED_PROJECTS.length}
-                </div>
 
                 {/* Bottom Inset Dark Glass Bar */}
                 <div className="absolute inset-x-3 bottom-3 sm:inset-x-5 sm:bottom-5 z-10 px-3.5 sm:px-6 py-3 sm:py-4 bg-[#080808]/82 group-hover:bg-[#080808]/92 backdrop-blur-md border border-white/12 flex items-center justify-between gap-3 transition-colors">
@@ -270,76 +215,6 @@ export const HorizontalProjectsSection: React.FC = () => {
                 </div>
               </button>
             ))}
-          </div>
-        </div>
-
-        {/* Unified Bottom Progress Bar, Project Indicators & Jump Controls (All Screens) */}
-        <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-8 lg:px-14 space-y-3 shrink-0">
-          <div className="w-full h-[2px] bg-white/12 overflow-hidden">
-            <div
-              ref={progressBarRef}
-              style={{
-                transform: isReducedMotion
-                  ? `scaleX(${(activeIdx + 1) / TILE_FITTED_PROJECTS.length})`
-                  : 'scaleX(0)',
-                transformOrigin: 'left center',
-              }}
-              className="w-full h-full bg-gradient-to-r from-[#FFD600] to-[#FF6B00] will-change-transform"
-            />
-          </div>
-
-          <div className="flex items-center justify-between gap-4">
-            <div
-              className="flex items-center gap-2"
-              role="tablist"
-              aria-label="Project indicators"
-            >
-              {TILE_FITTED_PROJECTS.map((project, idx) => {
-                const active = idx === activeIdx;
-                return (
-                  <button
-                    key={`proj-ind-${project.id}`}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    aria-label={`Jump to project ${idx + 1}: ${project.title}`}
-                    onClick={() => jumpToProject(idx)}
-                    className="min-h-[44px] flex items-center px-0.5 cursor-pointer"
-                  >
-                    <span
-                      className={`block h-1.5 rounded-full transition-all duration-300 ${
-                        active ? 'w-8 bg-[#FFD600]' : 'w-2.5 bg-white/25 hover:bg-white/55'
-                      }`}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-xs text-[#A5A5A5] mr-1">
-                <span className="text-white">0{activeIdx + 1}</span> / 0
-                {TILE_FITTED_PROJECTS.length}
-              </span>
-              <button
-                type="button"
-                onClick={() => jumpToProject(activeIdx - 1)}
-                disabled={activeIdx === 0}
-                aria-label="Previous project"
-                className="w-11 h-11 min-w-[44px] min-h-[44px] bg-[#151515] hover:border-[#FFD600] border border-white/15 text-white disabled:opacity-35 flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <ArrowLeft className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => jumpToProject(activeIdx + 1)}
-                disabled={activeIdx === TILE_FITTED_PROJECTS.length - 1}
-                aria-label="Next project"
-                className="w-11 h-11 min-w-[44px] min-h-[44px] bg-[#151515] hover:border-[#FFD600] border border-white/15 text-white disabled:opacity-35 flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
           </div>
         </div>
       </section>

@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { COMPANY_INFO } from '@/data/company';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -149,57 +149,6 @@ export const CinematicContactSection: React.FC = () => {
               <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FFD600] transition-transform duration-250 group-hover:translate-x-0.5" />
             </Link>
           </div>
-        </div>
-
-        {/* Direct Architectural Concierge Contact Strip */}
-        <div className="contact-reveal mt-12 sm:mt-16 lg:mt-20 pt-8 border-t border-white/12 grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-          <div className="flex items-start gap-3.5">
-            <div className="w-11 h-11 min-w-[44px] min-h-[44px] bg-white/[0.05] border border-white/12 text-[#FFD600] flex items-center justify-center shrink-0">
-              <MapPin className="w-4 h-4" />
-            </div>
-            <div>
-              <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#A5A5A5]">
-                Head Office &amp; Plant
-              </span>
-              <p className="text-sm text-white mt-1 leading-snug">
-                {COMPANY_INFO.contact.addressLine1}, {COMPANY_INFO.contact.addressLine2}
-              </p>
-            </div>
-          </div>
-
-          <a
-            href={`tel:${COMPANY_INFO.contact.phone.replace(/\s+/g, '')}`}
-            className="flex items-start gap-3.5 group active:opacity-80"
-          >
-            <div className="w-11 h-11 min-w-[44px] min-h-[44px] bg-white/[0.05] border border-white/12 group-hover:border-[#FF6B00] text-[#FF6B00] flex items-center justify-center shrink-0 transition-colors">
-              <Phone className="w-4 h-4" />
-            </div>
-            <div>
-              <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#A5A5A5]">
-                Sales Hotline
-              </span>
-              <span className="block text-sm text-white group-hover:text-[#FFD600] transition-colors mt-1">
-                {COMPANY_INFO.contact.phone}
-              </span>
-            </div>
-          </a>
-
-          <a
-            href={`mailto:${COMPANY_INFO.contact.email}`}
-            className="flex items-start gap-3.5 group active:opacity-80 min-w-0"
-          >
-            <div className="w-11 h-11 min-w-[44px] min-h-[44px] bg-white/[0.05] border border-white/12 group-hover:border-[#FFD600] text-[#FFD600] flex items-center justify-center shrink-0 transition-colors">
-              <Mail className="w-4 h-4" />
-            </div>
-            <div className="min-w-0">
-              <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#A5A5A5]">
-                Direct Email
-              </span>
-              <span className="block text-sm text-white group-hover:text-[#FFD600] transition-colors mt-1 truncate">
-                {COMPANY_INFO.contact.email}
-              </span>
-            </div>
-          </a>
         </div>
       </div>
     </section>
