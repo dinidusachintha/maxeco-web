@@ -138,8 +138,8 @@ export const ConstructionProcessSection: React.FC = () => {
 
         {/* Unified Sticky Storytelling Grid (Sticky Top Stage on Mobile/Tablet, Sticky Right Stage on Desktop) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
-          {/* PINNED VISUAL STAGE (Sticky at Top on Mobile/Tablet, Sticky on Right on Desktop) */}
-          <div className="order-1 lg:order-2 lg:col-span-7 sticky top-[68px] sm:top-[76px] lg:top-24 z-20">
+          {/* PINNED VISUAL STAGE (Sticky at Top on Mobile/Tablet with top mask shroud, Sticky on Right on Desktop) */}
+          <div className="order-1 lg:order-2 lg:col-span-7 sticky top-[58px] sm:top-[66px] lg:top-24 z-20 bg-[#080808] pt-2.5 pb-3 -mx-4 px-4 sm:-mx-8 sm:px-8 lg:bg-transparent lg:p-0 lg:m-0">
             <div className="relative h-[34svh] sm:h-[42svh] lg:h-[74vh] min-h-[235px] sm:min-h-[320px] lg:min-h-[520px] max-h-[720px] overflow-hidden bg-[#151515] border border-white/12 shadow-[0_32px_90px_-24px_rgba(0,0,0,0.95)] perspective-stage">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -239,8 +239,16 @@ export const ConstructionProcessSection: React.FC = () => {
                   ref={(el) => {
                     stepRefs.current[idx] = el;
                   }}
+                  role="button"
+                  tabIndex={0}
                   onClick={() => setActiveStage(idx)}
-                  className={`relative min-h-[34svh] sm:min-h-[38svh] lg:min-h-[52vh] flex flex-col justify-center py-7 sm:py-9 lg:py-12 pl-5 sm:pl-8 border-l-2 transition-all duration-400 cursor-pointer ${
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setActiveStage(idx);
+                    }
+                  }}
+                  className={`relative min-h-[34svh] sm:min-h-[38svh] lg:min-h-[52vh] flex flex-col justify-center py-7 sm:py-9 lg:py-12 pl-5 sm:pl-8 border-l-2 transition-all duration-400 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FFD600] ${
                     isActive
                       ? 'border-[#FFD600] opacity-100'
                       : 'border-white/14 opacity-45 hover:opacity-80'

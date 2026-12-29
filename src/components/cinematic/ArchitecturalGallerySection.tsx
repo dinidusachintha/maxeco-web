@@ -44,7 +44,7 @@ const GALLERY_FRAMES: GalleryFrame[] = [
     id: 'courtyard-living',
     src: '/images/hero-interior.jpg',
     alt: 'Minimalist modern living gallery with seamless honed limestone floor tiles overlooking garden',
-    spanClass: 'md:col-span-7 md:-mt-8',
+    spanClass: 'md:col-span-7',
     aspectClass: 'aspect-[4/3] sm:aspect-[16/10]',
     parallaxY: 24,
   },
@@ -137,8 +137,13 @@ export const ArchitecturalGallerySection: React.FC = () => {
           // Unified Responsive 3D Depth Parallax across All Screens
           gsap.fromTo(
             card,
-            { y: depth, rotateX: depth > 0 ? rotAngle : -rotAngle },
             {
+              transformPerspective: 1200,
+              y: depth,
+              rotateX: depth > 0 ? rotAngle : -rotAngle,
+            },
+            {
+              transformPerspective: 1200,
               y: -depth,
               rotateX: 0,
               ease: 'none',

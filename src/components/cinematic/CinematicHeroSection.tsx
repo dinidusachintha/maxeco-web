@@ -5,6 +5,7 @@ import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { smoothScrollTo } from '@/components/SmoothScrollProvider';
 import { PRODUCTS } from '@/data/products';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -12,6 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
 export const CinematicHeroSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const videoWrapRef = useRef<HTMLDivElement>(null);
+  const scrollDimRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const maskCurtainRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -114,11 +116,18 @@ export const CinematicHeroSection: React.FC = () => {
           {
             scale: mobile ? 1.12 : tablet ? 1.18 : 1.24,
             yPercent: mobile ? 5 : 8,
-            filter: mobile ? 'brightness(0.65)' : 'brightness(0.55)',
             ease: 'none',
           },
           0
         )
+          .to(
+            scrollDimRef.current,
+            {
+              opacity: mobile ? 0.35 : 0.45,
+              ease: 'none',
+            },
+            0
+          )
           .to(
             contentRef.current,
             {
@@ -191,6 +200,11 @@ export const CinematicHeroSection: React.FC = () => {
         <div
           aria-hidden="true"
           className="absolute inset-0 z-20 bg-gradient-to-r from-[#080808]/80 via-[#080808]/20 to-[#080808]/50"
+        />
+        <div
+          ref={scrollDimRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-20 bg-[#080808] opacity-0 will-change-[opacity]"
         />
         <div
           aria-hidden="true"
@@ -268,6 +282,10 @@ export const CinematicHeroSection: React.FC = () => {
           </div>
           <a
             href="#about-cinema"
+            onClick={(e) => {
+              e.preventDefault();
+              smoothScrollTo('#about-cinema');
+            }}
             aria-label="Scroll to About section"
             className="w-11 h-11 min-w-[44px] min-h-[44px] border border-white/20 hover:border-[#FFD600] active:scale-95 bg-[#080808]/65 backdrop-blur-md text-white hover:text-[#FFD600] flex items-center justify-center transition-colors shrink-0"
           >
@@ -280,7 +298,7 @@ export const CinematicHeroSection: React.FC = () => {
       <div
         ref={maskCurtainRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-25 bg-gradient-to-t from-[#080808] via-[#080808]/85 to-transparent"
+        className="pointer-events-none absolute inset-0 z-[25] bg-gradient-to-t from-[#080808] via-[#080808]/85 to-transparent"
         style={{ clipPath: 'inset(100% 0% 0% 0%)' }}
       />
 

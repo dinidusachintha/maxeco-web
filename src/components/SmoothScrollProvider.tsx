@@ -8,6 +8,69 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+let activeLenis: Lenis | null = null;
+let scrollLockCount = 0;
+
+/**
+ * Reference-counted scroll lock that safely pauses both Lenis (desktop)
+ * and native body scrolling (mobile/tablet) while modals or drawers are open.
+ */
+export function lockSmoothScroll(): void {
+  if (typeof document === 'undefined') return;
+  scrollLockCount += 1;
+  if (scrollLockCount === 1) {
+    document.body.style.overflow = 'hidden';
+    document.documentElement.classList.add('lenis-stopped');
+    activeLenis?.stop();
+  }
+}
+
+export function unlockSmoothScroll(): void {
+  if (typeof document === 'undefined') return;
+  scrollLockCount = Math.max(0, scrollLockCount - 1);
+  if (scrollLockCount === 0) {
+    document.body.style.overflow = '';
+    document.documentElement.classList.remove('lenis-stopped');
+    activeLenis?.start();
+  }
+}
+
+/**
+ * Scroll smoothly to a numeric Y offset, selector string, or HTMLElement,
+ * delegating to Lenis when active and native scrollTo on touch/reduced-motion.
+ */
+export function smoothScrollTo(
+  target: number | string | HTMLElement,
+  options?: { immediate?: boolean; offset?: number }
+): void {
+  if (typeof window === 'undefined') return;
+
+  if (activeLenis) {
+    activeLenis.scrollTo(target, {
+      immediate: options?.immediate ?? false,
+      offset: options?.offset ?? 0,
+    });
+    return;
+  }
+
+  let top = 0;
+  if (typeof target === 'number') {
+    top = target;
+  } else {
+    const el =
+      typeof target === 'string' ? document.querySelector<HTMLElement>(target) : target;
+    if (!el) return;
+    top = el.getBoundingClientRect().top + window.scrollY;
+  }
+
+  top += options?.offset ?? 0;
+
+  window.scrollTo({
+    top: Math.max(0, top),
+    behavior: options?.immediate ? 'auto' : 'smooth',
+  });
+}
+
 export const SmoothScrollProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
@@ -56,6 +119,11 @@ export const SmoothScrollProvider: React.FC<{ children: React.ReactNode }> = ({
       wheelMultiplier: 0.95,
     });
 
+    activeLenis = lenis;
+    if (scrollLockCount > 0) {
+      lenis.stop();
+    }
+
     lenis.on('scroll', ScrollTrigger.update);
 
     const tick = (time: number) => {
@@ -88,14 +156,25 @@ export const SmoothScrollProvider: React.FC<{ children: React.ReactNode }> = ({
       window.removeEventListener('resize', handleRefresh);
       gsap.ticker.remove(tick);
       lenis.destroy();
+      if (activeLenis === lenis) {
+        activeLenis = null;
+      }
     };
   }, []);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    // Ensure any stale modal scroll lock is released on route navigation
+    if (scrollLockCount > 0) {
+      scrollLockCount = 0;
+      document.body.style.overflow = '';
+      document.documentElement.classList.remove('lenis-stopped');
+      activeLenis?.start();
+    }
+
+    smoothScrollTo(0, { immediate: true });
     const id = window.setTimeout(() => {
       ScrollTrigger.refresh();
-    }, 120);
+    }, 140);
     return () => window.clearTimeout(id);
   }, [pathname]);
 

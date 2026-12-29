@@ -21,11 +21,22 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
   ...rest
 }) => {
   const imgRef = useRef<HTMLImageElement>(null);
+  const prevSrcRef = useRef(src);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    setLoaded(false);
-    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+    const img = imgRef.current;
+    if (prevSrcRef.current !== src) {
+      prevSrcRef.current = src;
+      if (img?.complete && img.naturalWidth > 0) {
+        setLoaded(true);
+      } else {
+        setLoaded(false);
+      }
+      return;
+    }
+
+    if (img?.complete && img.naturalWidth > 0) {
       setLoaded(true);
     }
   }, [src]);

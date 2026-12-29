@@ -115,6 +115,8 @@ export const ServicesStackSection: React.FC = () => {
         if (reduceMotion) return;
 
         // Unified 3D Sticky Stacking Deck across Desktop, Tablet, and Mobile
+        // Note: transformPerspective is applied directly on each card instead of a parent
+        // `perspective` wrapper so CSS `position: sticky` works reliably in all browsers.
         cardRefs.current.forEach((card, idx) => {
           if (!card) return;
 
@@ -122,10 +124,12 @@ export const ServicesStackSection: React.FC = () => {
           gsap.fromTo(
             card,
             {
+              transformPerspective: 1200,
               rotateX: mobile ? 5 : tablet ? 7 : 10,
               scale: mobile ? 0.96 : 0.94,
             },
             {
+              transformPerspective: 1200,
               rotateX: 0,
               scale: 1,
               ease: 'none',
@@ -139,11 +143,21 @@ export const ServicesStackSection: React.FC = () => {
             }
           );
 
-          // Underlying card smoothly recedes in scale, depth, pitch & shadow as the next card slides over it
+          // Underlying card smoothly recedes in scale, depth, pitch & compositor dimming
           const nextCard = cardRefs.current[idx + 1];
           if (!nextCard) return;
 
+          const dimOverlay = card.querySelector<HTMLElement>('.service-dim-overlay');
+          const recessTrigger = {
+            trigger: nextCard,
+            start: mobile ? 'top 86%' : 'top 82%',
+            end: mobile ? 'top 22%' : 'top 18%',
+            scrub: 0.8,
+            invalidateOnRefresh: true,
+          };
+
           gsap.to(card, {
+            transformPerspective: 1200,
             scale: mobile
               ? 0.94 - idx * 0.01
               : tablet
@@ -151,16 +165,17 @@ export const ServicesStackSection: React.FC = () => {
                 : 0.9 - idx * 0.012,
             y: mobile ? -10 : tablet ? -14 : -20,
             rotateX: mobile ? -2 : tablet ? -3 : -4,
-            filter: mobile ? 'brightness(0.68)' : 'brightness(0.58)',
             ease: 'none',
-            scrollTrigger: {
-              trigger: nextCard,
-              start: mobile ? 'top 86%' : 'top 82%',
-              end: mobile ? 'top 22%' : 'top 18%',
-              scrub: 0.8,
-              invalidateOnRefresh: true,
-            },
+            scrollTrigger: recessTrigger,
           });
+
+          if (dimOverlay) {
+            gsap.to(dimOverlay, {
+              opacity: mobile ? 0.32 : 0.42,
+              ease: 'none',
+              scrollTrigger: recessTrigger,
+            });
+          }
         });
       },
       sectionRef
@@ -198,7 +213,7 @@ export const ServicesStackSection: React.FC = () => {
         </div>
 
         {/* Unified Sticky 3D Stacking Deck (Active on Mobile, Tablet & Desktop) */}
-        <div className="space-y-10 sm:space-y-14 lg:space-y-24 perspective-stage pb-8 sm:pb-12">
+        <div className="space-y-10 sm:space-y-14 lg:space-y-24 pb-8 sm:pb-12">
           {SERVICES.map((service, idx) => {
             const isYellow = service.accent === 'yellow';
             const accentHex = isYellow ? '#FFD600' : '#FF6B00';
@@ -218,6 +233,11 @@ export const ServicesStackSection: React.FC = () => {
               >
                 <Tilt3DCard maxTilt={4}>
                   <article className="relative overflow-hidden bg-[#151515] border border-white/12 shadow-[0_28px_72px_-20px_rgba(0,0,0,0.94)] grid grid-cols-1 lg:grid-cols-12 lg:min-h-[520px]">
+                    {/* Compositor-only dimming overlay when recessed behind the next stacked card */}
+                    <div
+                      aria-hidden="true"
+                      className="service-dim-overlay pointer-events-none absolute inset-0 z-30 bg-[#080808] opacity-0 will-change-[opacity]"
+                    />
                     {/* Top Hairline Accent */}
                     <div
                       aria-hidden="true"

@@ -367,11 +367,16 @@ export const AnimatedCounter: React.FC<{
   );
 };
 
+/**
+ * Opacity-only page transition: intentionally avoids CSS `transform` (`y`) on the
+ * page root wrapper because any ancestor transform breaks `position: sticky` and
+ * shifts GSAP ScrollTrigger `pin: true` calculations.
+ */
 export const PageTransition: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <motion.div
-    initial={{ opacity: 0, y: 8 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.35, ease: ARCHITECTURAL_EASE }}
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    transition={{ duration: 0.3, ease: ARCHITECTURAL_EASE }}
   >
     {children}
   </motion.div>
