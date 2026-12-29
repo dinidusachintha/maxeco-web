@@ -61,17 +61,17 @@ export const Navbar: React.FC = () => {
           }`}
         >
           <div className="relative flex items-center justify-between gap-3">
-            {/* Left: Crisp Brand Logo Plinth */}
+            {/* Left: Transparent Brand Logo */}
             <Link
               href="/"
               onClick={() => setMobileOpen(false)}
-              className="flex items-center shrink-0 rounded-full bg-white/95 hover:bg-white px-3 sm:px-3.5 py-1.5 shadow-[0_6px_20px_-6px_rgba(0,0,0,0.45)] transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD600]"
+              className="flex items-center shrink-0 py-0.5 transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD600] rounded-lg"
               aria-label="Home"
             >
               <img
                 src={COMPANY_INFO.logoPath}
                 alt="Findo360 by AI Desk — Company Logo"
-                className="h-6 sm:h-8 w-auto object-contain"
+                className="h-8 sm:h-10 w-auto object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
               />
             </Link>
 

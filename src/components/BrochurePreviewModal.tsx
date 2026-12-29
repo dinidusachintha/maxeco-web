@@ -71,11 +71,13 @@ export const BrochurePreviewModal: React.FC<BrochurePreviewModalProps> = ({
             <div data-lenis-prevent className="max-h-[90dvh] overflow-y-auto p-5 sm:p-10">
 
             <div className="flex flex-wrap items-center justify-between gap-3 pr-10 pb-5 sm:pb-6 border-b border-[#E2E8F0]">
-              <img
-                src={COMPANY_INFO.logoPath}
-                alt="Company Logo"
-                className="h-8 sm:h-9 w-auto object-contain"
-              />
+              <div className="inline-flex items-center px-3 py-1.5 rounded-xl bg-[#080808]">
+                <img
+                  src={COMPANY_INFO.logoPath}
+                  alt="Findo360 by AI Desk — Company Logo"
+                  className="h-7 sm:h-8 w-auto object-contain"
+                />
+              </div>
               <span className="px-3 py-1 rounded-full bg-[#07172B] font-mono text-[11px] sm:text-xs text-white">
                 {brochure.code}
               </span>

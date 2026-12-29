@@ -15,12 +15,12 @@ export const Footer: React.FC = () => {
           <div className="lg:col-span-4 space-y-3 sm:space-y-5">
             <Link
               href="/"
-              className="inline-flex bg-white px-3 py-1.5 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-2xl shadow-sm"
+              className="inline-flex items-center transition-opacity hover:opacity-90"
             >
               <img
                 src={COMPANY_INFO.logoPath}
-                alt="Company Logo"
-                className="h-7 sm:h-10 w-auto object-contain"
+                alt="Findo360 by AI Desk — Company Logo"
+                className="h-9 sm:h-12 w-auto object-contain"
               />
             </Link>
             <p className="text-xs sm:text-sm leading-relaxed text-white/65 max-w-sm">
