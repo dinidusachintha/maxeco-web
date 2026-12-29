@@ -232,7 +232,7 @@ export const ServicesStackSection: React.FC = () => {
                 className="sticky will-change-transform"
               >
                 <Tilt3DCard maxTilt={4}>
-                  <article className="relative overflow-hidden bg-[#151515] border border-white/12 shadow-[0_28px_72px_-20px_rgba(0,0,0,0.94)] grid grid-cols-1 lg:grid-cols-12 lg:h-[520px]">
+                  <article className="relative overflow-hidden bg-[#151515] border border-white/12 shadow-[0_28px_72px_-20px_rgba(0,0,0,0.94)] grid grid-cols-1 lg:grid-cols-12 grid-rows-[195px_1fr] sm:grid-rows-[260px_1fr] lg:grid-rows-1 h-[495px] sm:h-[600px] lg:h-[520px]">
                     {/* Compositor-only dimming overlay when recessed behind the next stacked card */}
                     <div
                       aria-hidden="true"
@@ -247,9 +247,9 @@ export const ServicesStackSection: React.FC = () => {
                       }}
                     />
 
-                    {/* Content Column (Compact on Mobile so Full Card Stays Readable While Sticky) */}
-                    <div className="lg:col-span-6 p-4 sm:p-8 lg:p-12 xl:p-14 flex flex-col justify-between gap-4 sm:gap-7 order-2 lg:order-1">
-                      <div className="space-y-3 sm:space-y-5">
+                    {/* Content Column (Uniform Height Across All 4 Cards) */}
+                    <div className="lg:col-span-6 p-4 sm:p-7 lg:p-11 xl:p-12 flex flex-col justify-between gap-3 sm:gap-5 order-2 lg:order-1 min-h-0 overflow-hidden">
+                      <div className="space-y-2.5 sm:space-y-4 min-h-0">
                         <div className="flex items-center justify-between gap-4">
                           <span
                             className="font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.22em]"
@@ -262,19 +262,19 @@ export const ServicesStackSection: React.FC = () => {
                           </span>
                         </div>
 
-                        <h3 className="text-lg sm:text-3xl lg:text-[36px] font-normal tracking-[-0.025em] leading-[1.12] text-white">
+                        <h3 className="text-lg sm:text-2xl lg:text-[34px] font-normal tracking-[-0.025em] leading-[1.12] text-white line-clamp-2">
                           {service.title}
                         </h3>
 
-                        <p className="text-[12.5px] sm:text-[15px] text-[#A5A5A5] leading-relaxed font-light line-clamp-3 sm:line-clamp-none">
+                        <p className="text-[12px] sm:text-[14px] lg:text-[15px] text-[#A5A5A5] leading-relaxed font-light line-clamp-3">
                           {service.description}
                         </p>
 
-                        <ul className="space-y-1.5 sm:space-y-2.5 pt-2.5 border-t border-white/10">
+                        <ul className="space-y-1.5 sm:space-y-2 pt-2.5 border-t border-white/10">
                           {service.highlights.map((item, hIdx) => (
                             <li
                               key={item}
-                              className={`items-start gap-2 text-[12px] sm:text-[13.5px] text-white/85 font-light ${
+                              className={`items-start gap-2 text-[11.5px] sm:text-[13px] text-white/85 font-light ${
                                 hIdx === 2 ? 'hidden sm:flex' : 'flex'
                               }`}
                             >
@@ -282,13 +282,13 @@ export const ServicesStackSection: React.FC = () => {
                                 className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 mt-0.5"
                                 style={{ color: accentHex }}
                               />
-                              <span>{item}</span>
+                              <span className="line-clamp-1">{item}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
 
-                      <div className="pt-1">
+                      <div className="pt-1 shrink-0">
                         <Link
                           href={service.href}
                           className="min-h-[38px] sm:min-h-[48px] inline-flex items-center justify-between gap-3.5 sm:gap-5 px-3.5 py-2 sm:px-5 sm:py-3 bg-[#080808] hover:bg-white/[0.08] active:scale-[0.98] border border-white/15 text-white text-xs sm:text-sm font-medium transition-all duration-250 group"
@@ -307,14 +307,14 @@ export const ServicesStackSection: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Architectural Photography Column (Uniform Height Across All 4 Cards) */}
-                    <div className="lg:col-span-6 relative aspect-[16/8.5] sm:aspect-[16/9] lg:aspect-auto lg:h-full overflow-hidden bg-[#0C0C0C] order-1 lg:order-2">
+                    {/* Architectural Photography Column (Strict Identical Height Across All 4 Cards on Every Viewport) */}
+                    <div className="lg:col-span-6 relative w-full h-full overflow-hidden bg-[#0C0C0C] order-1 lg:order-2">
                       <img
                         src={service.image}
                         alt={service.imageAlt}
                         loading="lazy"
                         decoding="async"
-                        className="w-full h-full lg:absolute lg:inset-0 object-cover object-center lg:transition-transform lg:duration-700 lg:hover:scale-105"
+                        className="absolute inset-0 w-full h-full object-cover object-center lg:transition-transform lg:duration-700 lg:hover:scale-105"
                       />
                       <div
                         aria-hidden="true"

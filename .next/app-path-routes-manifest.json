@@ -1,8 +1,8 @@
 {
   "/_not-found/page": "/_not-found",
+  "/brochures/page": "/brochures",
+  "/products/page": "/products",
   "/page": "/",
   "/contact/page": "/contact",
-  "/products/page": "/products",
-  "/brochures/page": "/brochures",
   "/company/page": "/company"
 }

@@ -80,13 +80,14 @@ export const CinematicContactSection: React.FC = () => {
       <div aria-hidden="true" className="absolute inset-0 z-0 overflow-hidden">
         <img
           ref={bgImgRef}
-          src="/images/contact-architectural-bg.jpg"
+          src="/images/contact-landmark-bg.jpg"
           alt=""
           loading="lazy"
           decoding="async"
-          className="w-full h-full object-cover object-center brightness-[0.5] contrast-[1.08] will-change-transform"
+          className="w-full h-full object-cover object-center brightness-[0.62] contrast-[1.06] will-change-transform"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#080808] via-[#080808]/55 to-[#080808]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#080808]/90 via-[#080808]/36 to-[#080808]/92" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/76 via-[#080808]/25 to-transparent" />
       </div>
 
       {/* Unified Glowing Yellow & Orange Architectural Light Beams */}
