@@ -1,1 +1,38 @@
-{}
+{
+  "..\\node_modules\\next\\dist\\client\\index.js -> ../pages/_app": {
+    "id": 5139,
+    "files": [
+      "static/chunks/139.7a5a8e93a21948c1.js"
+    ]
+  },
+  "..\\node_modules\\next\\dist\\client\\index.js -> ../pages/_error": {
+    "id": 1646,
+    "files": [
+      "static/chunks/646.f342b7cffc01feb0.js"
+    ]
+  },
+  "components\\BrochuresClient.tsx -> @/components/BrochurePreviewModal": {
+    "id": 9838,
+    "files": [
+      "static/chunks/c15bf2b0-23b96f27db3d4449.js",
+      "static/chunks/26-b28767960b193bee.js",
+      "static/chunks/838.d1f126ce44a15590.js"
+    ]
+  },
+  "components\\HomeClient.tsx -> @/components/ProductModal": {
+    "id": 5729,
+    "files": [
+      "static/chunks/729.fc812bcebb169713.js",
+      "static/chunks/715.bcfa912981dc2b8e.js"
+    ]
+  },
+  "components\\ProductsClient.tsx -> @/components/ProductModal": {
+    "id": 5729,
+    "files": [
+      "static/chunks/c15bf2b0-23b96f27db3d4449.js",
+      "static/chunks/26-b28767960b193bee.js",
+      "static/chunks/729.fc812bcebb169713.js",
+      "static/chunks/726.5490e0d78e4f59ca.js"
+    ]
+  }
+}
