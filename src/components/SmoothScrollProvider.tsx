@@ -14,13 +14,37 @@ export const SmoothScrollProvider: React.FC<{ children: React.ReactNode }> = ({
   const pathname = usePathname();
 
   useEffect(() => {
+    // Prevent iOS Safari / Android Chrome dynamic URL bar resize from jarring ScrollTrigger pins
+    ScrollTrigger.config({
+      ignoreMobileResize: true,
+      limitCallbacks: true,
+    });
+
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
 
-    if (prefersReducedMotion) {
-      ScrollTrigger.refresh();
-      return;
+    // On coarse touch devices (phones/tablets), let native OS momentum scrolling shine
+    // while keeping GSAP ScrollTrigger synced cleanly with zero scroll-lock risk.
+    const isTouchPrimary = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+    if (prefersReducedMotion || isTouchPrimary) {
+      let resizeTimer: number | undefined;
+      const handleRefresh = () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => ScrollTrigger.refresh(), 200);
+      };
+      window.addEventListener('orientationchange', handleRefresh);
+      window.addEventListener('load', handleRefresh);
+      document.fonts?.ready.then(() => ScrollTrigger.refresh()).catch(() => {});
+
+      const initTimer = window.setTimeout(() => ScrollTrigger.refresh(), 250);
+      return () => {
+        window.clearTimeout(initTimer);
+        window.clearTimeout(resizeTimer);
+        window.removeEventListener('orientationchange', handleRefresh);
+        window.removeEventListener('load', handleRefresh);
+      };
     }
 
     const lenis = new Lenis({
@@ -30,7 +54,6 @@ export const SmoothScrollProvider: React.FC<{ children: React.ReactNode }> = ({
       gestureOrientation: 'vertical',
       smoothWheel: true,
       wheelMultiplier: 0.95,
-      touchMultiplier: 1.5,
     });
 
     lenis.on('scroll', ScrollTrigger.update);
@@ -42,13 +65,12 @@ export const SmoothScrollProvider: React.FC<{ children: React.ReactNode }> = ({
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    // Refresh ScrollTrigger once images, fonts, and layout settle
     let resizeTimer: number | undefined;
     const handleRefresh = () => {
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(() => {
         ScrollTrigger.refresh();
-      }, 150);
+      }, 160);
     };
 
     window.addEventListener('load', handleRefresh);
@@ -57,7 +79,7 @@ export const SmoothScrollProvider: React.FC<{ children: React.ReactNode }> = ({
 
     const initialRefreshTimer = window.setTimeout(() => {
       ScrollTrigger.refresh();
-    }, 350);
+    }, 320);
 
     return () => {
       window.clearTimeout(initialRefreshTimer);
@@ -69,7 +91,6 @@ export const SmoothScrollProvider: React.FC<{ children: React.ReactNode }> = ({
     };
   }, []);
 
-  // Keep ScrollTrigger geometry fresh after Next.js App Router navigation
   useEffect(() => {
     window.scrollTo(0, 0);
     const id = window.setTimeout(() => {

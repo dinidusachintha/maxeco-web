@@ -88,6 +88,34 @@
   font-family: var(--font-display);
 }
 
+/* Fluid Responsive Typography Scale (320px Small Mobile → 1440px+ Desktop) */
+.text-fluid-hero {
+  font-size: clamp(2.15rem, 9.8vw, 7.6rem);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+}
+
+.text-fluid-section {
+  font-size: clamp(1.95rem, 5.2vw, 3.65rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.text-fluid-contact {
+  font-size: clamp(2.05rem, 9.2vw, 5.25rem);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+/* Touch-Friendly Active Press Feedback */
+@media (hover: none) and (pointer: coarse) {
+  .glass-pill-dark,
+  .glass-nav-dark-scrolled {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+}
+
 /* 3D Perspective Stage Helpers */
 .perspective-stage {
   perspective: 1400px;
