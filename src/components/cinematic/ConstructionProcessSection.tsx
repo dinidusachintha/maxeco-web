@@ -70,15 +70,44 @@ export const ConstructionProcessSection: React.FC = () => {
     const section = sectionRef.current;
     if (!section) return;
 
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ctx = gsap.context(() => {
-      stepRefs.current.forEach((el, idx) => {
-        if (!el) return;
-        ScrollTrigger.create({
-          trigger: el,
-          start: 'top 55%',
-          end: 'bottom 45%',
-          onEnter: () => setActiveStage(idx),
-          onEnterBack: () => setActiveStage(idx),
+      const mm = gsap.matchMedia();
+
+      // Desktop (1024px+): Sticky visual stage synced with scroll chapter triggers
+      mm.add('(min-width: 1024px)', () => {
+        stepRefs.current.forEach((el, idx) => {
+          if (!el) return;
+          ScrollTrigger.create({
+            trigger: el,
+            start: 'top 55%',
+            end: 'bottom 45%',
+            onEnter: () => setActiveStage(idx),
+            onEnterBack: () => setActiveStage(idx),
+          });
+        });
+      });
+
+      // Mobile & Tablet (<1024px): Lightweight image clip-path reveal per timeline stage
+      mm.add('(max-width: 1023px)', () => {
+        if (prefersReduced) return;
+        const imgs = section.querySelectorAll<HTMLElement>('.mobile-stage-img');
+        imgs.forEach((imgWrap) => {
+          gsap.fromTo(
+            imgWrap,
+            { clipPath: 'inset(8% 0% 8% 0%)', opacity: 0.4 },
+            {
+              clipPath: 'inset(0% 0% 0% 0%)',
+              opacity: 1,
+              duration: 0.72,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: imgWrap,
+                start: 'top 88%',
+                once: true,
+              },
+            }
+          );
         });
       });
     }, sectionRef);
@@ -94,18 +123,18 @@ export const ConstructionProcessSection: React.FC = () => {
       id="construction-process"
       ref={sectionRef}
       aria-label="Construction Process Sticky Storytelling"
-      className="relative z-30 bg-[#080808] text-white border-t border-white/10 py-20 sm:py-28 lg:py-32"
+      className="relative z-30 bg-[#080808] text-white border-t border-white/10 py-16 sm:py-24 lg:py-32"
     >
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 sm:mb-20">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-12 sm:mb-16 lg:mb-20">
           <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-[#FFD600]">
+            <div className="inline-flex items-center gap-2.5 sm:gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#FFD600]">
               <span>/// 04</span>
-              <span className="w-8 h-px bg-[#FF6B00]" />
+              <span className="w-6 sm:w-8 h-px bg-[#FF6B00]" />
               <span>CONSTRUCTION PROCESS</span>
             </div>
-            <h2 className="text-[36px] sm:text-5xl lg:text-[56px] font-normal tracking-[-0.035em] leading-[1.05] text-white">
+            <h2 className="text-fluid-section font-normal text-white">
               From raw earth to{' '}
               <span className="bg-gradient-to-r from-[#FFD600] to-[#FF6B00] bg-clip-text text-transparent">
                 finished architecture.
@@ -119,9 +148,9 @@ export const ConstructionProcessSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Sticky Split Storytelling Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* LEFT: Scroll-Driven Narrative Chapters */}
+        {/* Sticky Split Storytelling Grid (Desktop) / Crisp Vertical Timeline (Mobile & Tablet) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+          {/* LEFT: Narrative Timeline Chapters */}
           <div className="lg:col-span-5 space-y-6 lg:space-y-0">
             {PROCESS_STAGES.map((stage, idx) => {
               const isActive = idx === activeStage;
@@ -132,24 +161,24 @@ export const ConstructionProcessSection: React.FC = () => {
                     stepRefs.current[idx] = el;
                   }}
                   onClick={() => setActiveStage(idx)}
-                  className={`relative lg:min-h-[52vh] flex flex-col justify-center py-8 lg:py-12 pl-6 sm:pl-8 border-l-2 transition-all duration-500 cursor-pointer ${
+                  className={`relative lg:min-h-[52vh] flex flex-col justify-center py-6 sm:py-8 lg:py-12 pl-5 sm:pl-8 border-l-2 transition-all duration-400 cursor-pointer ${
                     isActive
                       ? 'border-[#FFD600] opacity-100'
-                      : 'border-white/12 opacity-60 lg:opacity-40 hover:opacity-80'
+                      : 'border-[#FFD600]/45 lg:border-white/12 opacity-100 lg:opacity-40 lg:hover:opacity-80'
                   }`}
                 >
-                  {/* Active Glowing Milestone Dot */}
+                  {/* Milestone Node */}
                   <span
                     aria-hidden="true"
-                    className={`absolute -left-[7px] top-10 lg:top-1/2 lg:-translate-y-1/2 w-3 h-3 rounded-full transition-all duration-400 ${
+                    className={`absolute -left-[7px] top-8 lg:top-1/2 lg:-translate-y-1/2 w-3 h-3 rounded-full transition-all duration-400 ${
                       isActive
-                        ? 'bg-[#FFD600] shadow-[0_0_16px_#FFD600] scale-110'
-                        : 'bg-[#2A2A2A]'
+                        ? 'bg-[#FFD600] shadow-[0_0_14px_#FFD600] scale-110'
+                        : 'bg-[#FF6B00] lg:bg-[#2A2A2A]'
                     }`}
                   />
 
-                  {/* Mobile-Only Stage Image */}
-                  <div className="lg:hidden mb-5 overflow-hidden border border-white/12 bg-[#151515]">
+                  {/* Mobile & Tablet Inline Stage Image with Lightweight Reveal */}
+                  <div className="mobile-stage-img lg:hidden mb-4 overflow-hidden border border-white/12 bg-[#151515] relative">
                     <img
                       src={stage.image}
                       alt={stage.imageAlt}
@@ -157,11 +186,14 @@ export const ConstructionProcessSection: React.FC = () => {
                       decoding="async"
                       className="w-full aspect-[16/10] object-cover"
                     />
+                    <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#080808]/82 backdrop-blur-sm border border-white/12 font-mono text-[10px] tracking-[0.18em] text-[#FFD600]">
+                      STAGE {stage.number} / 0{PROCESS_STAGES.length}
+                    </span>
                   </div>
 
                   <span
-                    className={`font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] mb-2.5 transition-colors ${
-                      isActive ? 'text-[#FFD600]' : 'text-[#A5A5A5]'
+                    className={`font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.22em] mb-2 transition-colors ${
+                      isActive ? 'text-[#FFD600]' : 'text-[#FFD600] lg:text-[#A5A5A5]'
                     }`}
                   >
                     {stage.phase}
@@ -171,12 +203,12 @@ export const ConstructionProcessSection: React.FC = () => {
                     {stage.title}
                   </h3>
 
-                  <p className="mt-3.5 text-sm sm:text-[15px] text-[#A5A5A5] leading-relaxed font-light max-w-md">
+                  <p className="mt-3 text-[13.5px] sm:text-[15px] text-[#A5A5A5] leading-relaxed font-light max-w-md">
                     {stage.description}
                   </p>
 
-                  <div className="mt-5 inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#FF6B00]">
-                    <span className="w-4 h-px bg-[#FF6B00]" />
+                  <div className="mt-4 inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#FF6B00]">
+                    <span className="w-4 h-px bg-[#FF6B00] shrink-0" />
                     <span>{stage.metrics}</span>
                   </div>
                 </div>
@@ -222,13 +254,12 @@ export const ConstructionProcessSection: React.FC = () => {
                 </motion.div>
               </AnimatePresence>
 
-              {/* Top-Left Floating Stage Counter */}
+              {/* Top Floating Stage Counter & Switcher */}
               <div className="absolute top-6 left-6 right-6 z-20 flex items-center justify-between gap-4">
                 <div className="px-3.5 py-1.5 bg-[#080808]/80 backdrop-blur-md border border-white/12 font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFD600]">
                   STAGE {current.number} / 0{PROCESS_STAGES.length}
                 </div>
 
-                {/* Clickable Stage Switcher Dots */}
                 <div className="flex items-center gap-2 bg-[#080808]/75 backdrop-blur-md border border-white/12 px-3 py-2">
                   {PROCESS_STAGES.map((s, idx) => (
                     <button
@@ -246,7 +277,7 @@ export const ConstructionProcessSection: React.FC = () => {
                 </div>
               </div>
 
-              {/* Bottom Stage Caption + Live Scroll Progress Bar */}
+              {/* Bottom Stage Caption + Live Scroll Progress Rail */}
               <div className="absolute inset-x-6 bottom-6 z-20 p-5 bg-[#080808]/82 backdrop-blur-xl border border-white/12 space-y-3.5">
                 <div className="flex items-end justify-between gap-4">
                   <div>
@@ -262,7 +293,6 @@ export const ConstructionProcessSection: React.FC = () => {
                   </span>
                 </div>
 
-                {/* Animated Progress Rail */}
                 <div className="w-full h-[2px] bg-white/12 overflow-hidden">
                   <div
                     className="h-full bg-gradient-to-r from-[#FFD600] to-[#FF6B00] transition-all duration-500 ease-out"

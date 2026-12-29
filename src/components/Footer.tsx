@@ -38,7 +38,7 @@ export const Footer: React.FC = () => {
             <h3 className="text-xs font-mono uppercase tracking-[0.16em] text-[#FFD600]">
               Navigation
             </h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-1 sm:space-y-2.5 text-sm">
               {[
                 { label: 'Home', href: '/' },
                 { label: 'Company', href: '/company' },
@@ -49,7 +49,7 @@ export const Footer: React.FC = () => {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-white/75 hover:text-[#FFD600] transition-colors inline-flex items-center gap-1 group"
+                    className="min-h-[40px] sm:min-h-0 py-1 sm:py-0 text-white/75 hover:text-[#FFD600] transition-colors inline-flex items-center gap-1 group"
                   >
                     <span>{item.label}</span>
                     <ArrowUpRight className="w-3 h-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
@@ -64,11 +64,11 @@ export const Footer: React.FC = () => {
             <h3 className="text-xs font-mono uppercase tracking-[0.16em] text-[#FFD600]">
               Core Solutions
             </h3>
-            <ul className="space-y-2.5 text-sm text-white/75">
+            <ul className="space-y-1 sm:space-y-2.5 text-sm text-white/75">
               <li>
                 <Link
                   href="/products?category=Plasters%20%26%20Finishes"
-                  className="hover:text-[#FFD600] transition-colors"
+                  className="min-h-[40px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center hover:text-[#FFD600] transition-colors"
                 >
                   Ready-Mix Wall Plaster &amp; Skim Coat
                 </Link>
@@ -76,7 +76,7 @@ export const Footer: React.FC = () => {
               <li>
                 <Link
                   href="/products?category=Tile%20Adhesives"
-                  className="hover:text-[#FFD600] transition-colors"
+                  className="min-h-[40px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center hover:text-[#FFD600] transition-colors"
                 >
                   TileFix &amp; HighBond Tile Adhesives
                 </Link>
@@ -84,7 +84,7 @@ export const Footer: React.FC = () => {
               <li>
                 <Link
                   href="/products?category=Titanium%20Systems"
-                  className="hover:text-[#FFD600] transition-colors"
+                  className="min-h-[40px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center hover:text-[#FFD600] transition-colors"
                 >
                   GLORY TITA-CEMENT Systems
                 </Link>
@@ -92,7 +92,7 @@ export const Footer: React.FC = () => {
               <li>
                 <Link
                   href="/products?category=Industrial%20Minerals"
-                  className="hover:text-[#FFD600] transition-colors"
+                  className="min-h-[40px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center hover:text-[#FFD600] transition-colors"
                 >
                   Dolomite &amp; Calcium Carbonate
                 </Link>
@@ -116,7 +116,7 @@ export const Footer: React.FC = () => {
                   </span>
                 </span>
               </li>
-              <li className="flex items-center gap-3">
+              <li className="flex items-center gap-3 min-h-[40px]">
                 <Phone className="w-4 h-4 text-[#FF6B00] shrink-0" />
                 <a
                   href={`tel:${COMPANY_INFO.contact.phone.replace(/\s+/g, '')}`}
@@ -125,11 +125,11 @@ export const Footer: React.FC = () => {
                   {COMPANY_INFO.contact.phone}
                 </a>
               </li>
-              <li className="flex items-center gap-3">
+              <li className="flex items-center gap-3 min-h-[40px]">
                 <Mail className="w-4 h-4 text-[#FF6B00] shrink-0" />
                 <a
                   href={`mailto:${COMPANY_INFO.contact.email}`}
-                  className="hover:text-[#FFD600] transition-colors"
+                  className="hover:text-[#FFD600] transition-colors break-all"
                 >
                   {COMPANY_INFO.contact.email}
                 </a>

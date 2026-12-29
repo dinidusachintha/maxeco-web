@@ -29,6 +29,15 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
   const [activeIdx, setActiveIdx] = useState(0);
   const [direction, setDirection] = useState(1);
   const [isHovered, setIsHovered] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   const stageRef = useRef<HTMLDivElement>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
@@ -130,10 +139,10 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
         <div className="absolute inset-0 bg-gradient-to-b from-[#080808] via-transparent to-[#080808]" />
       </motion.div>
 
-      {/* Subtle Ambient Architectural Light Orbs */}
+      {/* Subtle Ambient Architectural Light Orbs (Desktop GPU only) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 right-[12%] -translate-y-1/2 w-[520px] h-[520px] rounded-full blur-[120px] opacity-30 z-0"
+        className="hidden md:block pointer-events-none absolute top-1/2 right-[12%] -translate-y-1/2 w-[520px] h-[520px] rounded-full blur-[120px] opacity-30 z-0"
         style={{
           background:
             'radial-gradient(circle, rgba(255, 214, 0, 0.28) 0%, rgba(255, 107, 0, 0.12) 45%, transparent 72%)',
@@ -141,7 +150,7 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-[8%] w-[380px] h-[380px] rounded-full blur-[110px] opacity-25 z-0"
+        className="hidden md:block pointer-events-none absolute bottom-0 left-[8%] w-[380px] h-[380px] rounded-full blur-[110px] opacity-25 z-0"
         style={{
           background:
             'radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, transparent 70%)',
@@ -152,23 +161,23 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
       <div
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14 py-12 sm:py-16 lg:py-20 touch-pan-y"
+        className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 py-12 sm:py-16 lg:py-20 touch-pan-y"
       >
-        <div className="w-full grid grid-cols-1 lg:grid-cols-12 items-center gap-8 sm:gap-10 lg:gap-10">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 items-center gap-7 sm:gap-10">
           {/* LEFT: Frosted-Glass Glassmorphism Card (Auto-Sliding Per Solution) */}
           <motion.div
-            style={{ y: cardParallaxY }}
+            style={isDesktop ? { y: cardParallaxY } : undefined}
             className="lg:col-span-5 order-2 lg:order-1 will-change-transform"
           >
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={current.id}
                 custom={direction}
-                initial={{ opacity: 0, y: 26 }}
+                initial={{ opacity: 0, y: 22 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.48, ease: ARCHITECTURAL_EASE }}
-                className="relative rounded-3xl p-7 sm:p-9 lg:p-10 bg-white/[0.065] backdrop-blur-2xl border border-white/18 shadow-[0_32px_80px_-20px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.22)] space-y-6"
+                exit={{ opacity: 0, y: -14 }}
+                transition={{ duration: 0.45, ease: ARCHITECTURAL_EASE }}
+                className="relative rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 bg-white/[0.065] backdrop-blur-md lg:backdrop-blur-2xl border border-white/18 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.2)] space-y-5 sm:space-y-6"
               >
                 {/* Top Meta Row */}
                 <div className="flex flex-wrap items-center justify-between gap-2.5">
@@ -214,12 +223,12 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
                   </div>
                 </div>
 
-                {/* Glowing Primary CTA Button + Secondary Action */}
-                <div className="flex flex-wrap items-center gap-3.5 pt-1">
+                {/* Glowing Primary CTA Button + Secondary Action (48px Touch Targets) */}
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
                   <button
                     type="button"
                     onClick={() => onSelectProduct(current)}
-                    className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#FFD600] hover:bg-[#FF6B00] text-[#080808] hover:text-white text-sm font-semibold tracking-tight transition-all duration-300 glow-yellow-btn cursor-pointer group"
+                    className="min-h-[48px] inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#FFD600] hover:bg-[#FF6B00] active:scale-[0.98] text-[#080808] hover:text-white text-sm font-semibold tracking-tight transition-all duration-300 glow-yellow-btn cursor-pointer group"
                   >
                     <span>Explore Specs</span>
                     <ArrowUpRight className="w-4 h-4 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -227,7 +236,7 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
 
                   <Link
                     href={`/contact?product=${encodeURIComponent(current.name)}`}
-                    className="inline-flex items-center gap-1.5 px-5 py-3.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/15 text-white text-sm font-medium transition-colors"
+                    className="min-h-[48px] inline-flex items-center justify-center gap-1.5 px-5 py-3.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] active:scale-[0.98] border border-white/15 text-white text-sm font-medium transition-colors"
                   >
                     <span>Get Quote</span>
                     <ArrowRight className="w-3.5 h-3.5 text-[#FFD600]" />
@@ -239,36 +248,40 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
 
           {/* RIGHT: Crisp Floating Background-Free Tiling Kit Showcase */}
           <motion.div
-            style={{ y: productParallaxY }}
+            style={isDesktop ? { y: productParallaxY } : undefined}
             className="lg:col-span-7 order-1 lg:order-2 relative flex items-center justify-center lg:pl-6 will-change-transform"
           >
-            {/* Soft Studio Rim Backlight behind Floating Kit */}
+            {/* Soft Studio Rim Backlight behind Floating Kit (Desktop) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute w-[84%] h-[78%] rounded-full blur-3xl opacity-50"
+              className="hidden sm:block pointer-events-none absolute w-[84%] h-[78%] rounded-full blur-3xl opacity-50"
               style={{
                 background:
                   'radial-gradient(ellipse at center, rgba(255, 214, 0, 0.16) 0%, rgba(255, 107, 0, 0.08) 46%, transparent 74%)',
               }}
             />
 
-            {/* Synced Levitating Ground Contact Shadow */}
+            {/* Ground Contact Shadow (Static on Mobile to Save GPU) */}
             <motion.div
               aria-hidden="true"
-              animate={{ scaleX: [1, 0.92, 1], opacity: [0.85, 0.6, 0.85] }}
+              animate={
+                isDesktop
+                  ? { scaleX: [1, 0.92, 1], opacity: [0.85, 0.6, 0.85] }
+                  : undefined
+              }
               transition={{ repeat: Infinity, duration: 5.6, ease: 'easeInOut' }}
-              className="pointer-events-none absolute bottom-1 sm:bottom-2 w-[78%] max-w-[600px] h-8 sm:h-10 rounded-full bg-black/90 blur-xl"
+              className="pointer-events-none absolute bottom-1 sm:bottom-2 w-[78%] max-w-[600px] h-7 sm:h-10 rounded-full bg-black/90 blur-xl"
             />
 
             <motion.div
-              initial={{ opacity: 0, y: 24, scale: 0.95 }}
+              initial={{ opacity: 0, y: 20, scale: 0.96 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 'some' }}
-              transition={{ duration: 0.72, delay: 0.12, ease: ARCHITECTURAL_EASE }}
+              transition={{ duration: 0.68, delay: 0.1, ease: ARCHITECTURAL_EASE }}
               className="relative z-10 w-full max-w-[740px]"
             >
               <motion.div
-                animate={{ y: [0, -8, 0] }}
+                animate={isDesktop ? { y: [0, -8, 0] } : undefined}
                 transition={{ repeat: Infinity, duration: 5.6, ease: 'easeInOut' }}
                 className="w-full flex items-center justify-center"
               >
@@ -277,7 +290,7 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
                   alt="Professional tile adhesive bag, large-format porcelain slabs, leveling clips, notched trowel, rubber mallet, and spirit level"
                   darkSkeleton
                   wrapperClassName="w-full flex items-center justify-center"
-                  className="w-full h-auto object-contain drop-shadow-[0_32px_48px_rgba(0,0,0,0.88)]"
+                  className="w-full h-auto object-contain drop-shadow-[0_24px_38px_rgba(0,0,0,0.85)]"
                 />
               </motion.div>
             </motion.div>

@@ -46,17 +46,17 @@ export const HomeClient: React.FC = () => {
       {hasFeaturedProducts && (
         <section
           id="signature-solutions"
-          className="relative z-30 pt-20 sm:pt-28 bg-[#080808] text-white border-t border-white/10 overflow-hidden"
+          className="relative z-30 pt-16 sm:pt-24 lg:pt-28 bg-[#080808] text-white border-t border-white/10 overflow-hidden"
         >
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14 mb-10 sm:mb-12">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 mb-8 sm:mb-12">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 sm:gap-6">
               <div className="max-w-2xl space-y-3">
-                <div className="inline-flex items-center gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-[#FFD600]">
+                <div className="inline-flex items-center gap-2.5 sm:gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#FFD600]">
                   <span>/// MATERIALS</span>
-                  <span className="w-8 h-px bg-[#FF6B00]" />
+                  <span className="w-6 sm:w-8 h-px bg-[#FF6B00]" />
                   <span>SIGNATURE SOLUTIONS</span>
                 </div>
-                <h2 className="text-[36px] sm:text-5xl lg:text-[54px] font-normal tracking-[-0.03em] leading-[1.06] text-white">
+                <h2 className="text-fluid-section font-normal text-white">
                   Engineered for every{' '}
                   <span className="block text-[#FFD600]">
                     architectural surface.
@@ -66,10 +66,10 @@ export const HomeClient: React.FC = () => {
 
               <Link
                 href="/products"
-                className="inline-flex items-center justify-between gap-7 px-5 py-3 bg-[#151515] hover:bg-[#1E1E1E] border border-white/12 hover:border-[#FFD600]/60 text-white text-sm font-medium transition-all duration-250 group self-start sm:self-auto"
+                className="min-h-[48px] w-full sm:w-auto inline-flex items-center justify-between gap-7 px-5 py-3 bg-[#151515] hover:bg-[#1E1E1E] active:scale-[0.98] border border-white/12 hover:border-[#FFD600]/60 text-white text-sm font-medium transition-all duration-250 group"
               >
                 <span>Explore Catalogue</span>
-                <span className="w-7 h-7 border border-[#FFD600]/80 group-hover:bg-[#FFD600] text-[#FFD600] group-hover:text-[#080808] flex items-center justify-center transition-colors">
+                <span className="w-7 h-7 border border-[#FFD600]/80 group-hover:bg-[#FFD600] text-[#FFD600] group-hover:text-[#080808] flex items-center justify-center transition-colors shrink-0">
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-250 group-hover:translate-x-0.5" />
                 </span>
               </Link>
