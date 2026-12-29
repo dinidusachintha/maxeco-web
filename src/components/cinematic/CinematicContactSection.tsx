@@ -17,16 +17,24 @@ export const CinematicContactSection: React.FC = () => {
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
+    const mm = gsap.matchMedia();
 
-      // Desktop scrubbed background zoom; lightweight fade on mobile
-      mm.add('(min-width: 1024px)', () => {
+    mm.add(
+      {
+        desktop: '(min-width: 1024px)',
+        tablet: '(min-width: 768px) and (max-width: 1023px)',
+        mobile: '(max-width: 767px)',
+        reduceMotion: '(prefers-reduced-motion: reduce)',
+      },
+      (context) => {
+        const { mobile, tablet, reduceMotion } = context.conditions ?? {};
+        if (reduceMotion) return;
+
+        // Unified Scrubbed Architectural Background Zoom across All Screen Sizes
         gsap.fromTo(
           bgImgRef.current,
-          { scale: 1.14 },
+          { scale: mobile ? 1.09 : tablet ? 1.12 : 1.15 },
           {
             scale: 1.0,
             ease: 'none',
@@ -34,28 +42,31 @@ export const CinematicContactSection: React.FC = () => {
               trigger: section,
               start: 'top bottom',
               end: 'bottom top',
-              scrub: true,
+              scrub: 0.7,
+              invalidateOnRefresh: true,
             },
           }
         );
-      });
 
-      gsap.from(section.querySelectorAll('.contact-reveal'), {
-        y: 30,
-        opacity: 0,
-        duration: 0.78,
-        stagger: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform',
-        scrollTrigger: {
-          trigger: contentRef.current,
-          start: 'top 84%',
-          once: true,
-        },
-      });
-    }, sectionRef);
+        // Unified Staggered Upward Cinematic Reveal
+        gsap.from(section.querySelectorAll('.contact-reveal'), {
+          y: mobile ? 26 : 38,
+          opacity: 0,
+          duration: mobile ? 0.72 : 0.85,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: contentRef.current,
+            start: 'top 84%',
+            once: true,
+          },
+        });
+      },
+      sectionRef
+    );
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (
@@ -63,9 +74,9 @@ export const CinematicContactSection: React.FC = () => {
       id="contact-cinema"
       ref={sectionRef}
       aria-label="Start Your Architectural Project"
-      className="relative z-30 min-h-[78svh] sm:min-h-[84svh] flex items-center overflow-hidden bg-[#080808] text-white border-t border-white/10"
+      className="relative z-30 min-h-[80svh] sm:min-h-[86svh] flex items-center overflow-hidden bg-[#080808] text-white border-t border-white/10"
     >
-      {/* Full-Screen Architectural Background */}
+      {/* Full-Screen Architectural Background with Unified Scroll Zoom */}
       <div aria-hidden="true" className="absolute inset-0 z-0 overflow-hidden">
         <img
           ref={bgImgRef}
@@ -75,21 +86,13 @@ export const CinematicContactSection: React.FC = () => {
           decoding="async"
           className="w-full h-full object-cover object-center brightness-[0.32] contrast-[1.1] will-change-transform"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#080808] via-[#080808]/68 to-[#080808]" />
-        {/* Lightweight gradient light wash visible on all devices */}
-        <div
-          className="absolute inset-0 opacity-60 md:hidden"
-          style={{
-            background:
-              'radial-gradient(ellipse at 50% 18%, rgba(255, 214, 0, 0.14) 0%, rgba(255, 107, 0, 0.1) 36%, transparent 72%)',
-          }}
-        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#080808] via-[#080808]/66 to-[#080808]" />
       </div>
 
-      {/* Glowing Atmospheric Light Beams (Tablet & Desktop GPU) */}
+      {/* Unified Glowing Yellow & Orange Architectural Light Beams */}
       <div
         aria-hidden="true"
-        className="hidden md:block pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full blur-[150px] opacity-30 z-0"
+        className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-[340px] sm:w-[600px] lg:w-[780px] h-[240px] sm:h-[360px] lg:h-[420px] rounded-full blur-[95px] md:blur-[150px] opacity-28 z-0"
         style={{
           background:
             'radial-gradient(ellipse at center, rgba(255, 214, 0, 0.45) 0%, rgba(255, 107, 0, 0.35) 45%, transparent 74%)',
@@ -97,7 +100,7 @@ export const CinematicContactSection: React.FC = () => {
       />
       <div
         aria-hidden="true"
-        className="hidden md:block pointer-events-none absolute bottom-0 right-[8%] w-[460px] h-[320px] rounded-full blur-[130px] opacity-25 z-0"
+        className="pointer-events-none absolute bottom-0 right-[6%] w-[260px] md:w-[460px] h-[200px] md:h-[320px] rounded-full blur-[90px] md:blur-[130px] opacity-24 z-0"
         style={{
           background:
             'radial-gradient(circle, rgba(255, 107, 0, 0.5) 0%, transparent 72%)',
@@ -129,7 +132,6 @@ export const CinematicContactSection: React.FC = () => {
             mineral pricing, and turnkey building material supply.
           </p>
 
-          {/* Vertically Stacked Mobile CTAs (min 50px touch target) */}
           <div className="contact-reveal flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 pt-1">
             <Link
               href="/contact"
@@ -149,7 +151,7 @@ export const CinematicContactSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Direct Architectural Concierge Contact Strip (44px+ Touch Targets) */}
+        {/* Direct Architectural Concierge Contact Strip */}
         <div className="contact-reveal mt-12 sm:mt-16 lg:mt-20 pt-8 border-t border-white/12 grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
           <div className="flex items-start gap-3.5">
             <div className="w-11 h-11 min-w-[44px] min-h-[44px] bg-white/[0.05] border border-white/12 text-[#FFD600] flex items-center justify-center shrink-0">

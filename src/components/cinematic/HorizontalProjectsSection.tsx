@@ -22,11 +22,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 export const HorizontalProjectsSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<ScrollTrigger | null>(null);
   const [activeProject, setActiveProject] = useState<TileProject | null>(null);
-  const [mobileSlideIdx, setMobileSlideIdx] = useState(0);
+  const [activeIdx, setActiveIdx] = useState(0);
 
   useEffect(() => {
     if (!activeProject) return;
@@ -43,83 +43,83 @@ export const HorizontalProjectsSection: React.FC = () => {
     };
   }, [activeProject]);
 
-  // Track active slide cleanly while swiping on mobile/tablet
-  const handleMobileScroll = useCallback(() => {
-    const container = scrollContainerRef.current;
-    if (!container || window.innerWidth >= 1024) return;
-    const cards = container.querySelectorAll<HTMLElement>('.h-project-panel');
-    if (cards.length === 0) return;
-
-    const center = container.scrollLeft + container.clientWidth / 2;
-    let closest = 0;
-    let minDist = Infinity;
-    cards.forEach((card, idx) => {
-      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-      const dist = Math.abs(center - cardCenter);
-      if (dist < minDist) {
-        minDist = dist;
-        closest = idx;
-      }
-    });
-    setMobileSlideIdx(closest);
-  }, []);
-
-  const scrollToMobileSlide = useCallback((idx: number) => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
-    const clamped = Math.max(0, Math.min(TILE_FITTED_PROJECTS.length - 1, idx));
-    const cards = container.querySelectorAll<HTMLElement>('.h-project-panel');
-    const target = cards[clamped];
-    if (!target) return;
-    const left = Math.max(
-      0,
-      target.offsetLeft - (container.clientWidth - target.offsetWidth) / 2
-    );
-    container.scrollTo({ left, behavior: 'smooth' });
-    setMobileSlideIdx(clamped);
+  // Smoothly scroll vertical timeline to any specific project panel (desktop, tablet & mobile)
+  const jumpToProject = useCallback((idx: number) => {
+    const st = triggerRef.current;
+    const total = TILE_FITTED_PROJECTS.length;
+    const clamped = Math.max(0, Math.min(total - 1, idx));
+    if (!st || total <= 1) return;
+    const targetScroll = st.start + (clamped / (total - 1)) * (st.end - st.start);
+    window.scrollTo({ top: targetScroll, behavior: 'smooth' });
   }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
     const track = trackRef.current;
     if (!section || !track) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
+    const mm = gsap.matchMedia();
 
-      // Desktop (1024px+): Pinned Vertical-to-Horizontal Architectural Scroll Showcase
-      mm.add('(min-width: 1024px)', () => {
+    mm.add(
+      {
+        desktop: '(min-width: 1024px)',
+        tablet: '(min-width: 768px) and (max-width: 1023px)',
+        mobile: '(max-width: 767px)',
+        reduceMotion: '(prefers-reduced-motion: reduce)',
+      },
+      (context) => {
+        const { mobile, tablet, reduceMotion } = context.conditions ?? {};
+        if (reduceMotion) return;
+
+        const padAllowance = mobile ? 32 : tablet ? 64 : 112;
+        const pinMultiplier = mobile ? 0.92 : tablet ? 1.02 : 1.12;
+        const minPinSpan = mobile ? 580 : tablet ? 760 : 900;
+
         const getScrollDistance = () =>
-          Math.max(0, track.scrollWidth - window.innerWidth + 112);
+          Math.max(0, track.scrollWidth - window.innerWidth + padAllowance);
 
+        // Unified Pinned Vertical-to-Horizontal Scroll across Desktop, Tablet, and Mobile
         const horizontalTween = gsap.to(track, {
           x: () => -getScrollDistance(),
           ease: 'none',
           scrollTrigger: {
             trigger: section,
             start: 'top top',
-            end: () => `+=${Math.max(900, getScrollDistance() * 1.15)}`,
+            end: () => `+=${Math.max(minPinSpan, getScrollDistance() * pinMultiplier)}`,
             pin: true,
-            scrub: 1,
+            scrub: mobile ? 0.65 : 1,
             anticipatePin: 1,
             invalidateOnRefresh: true,
+            onRefresh: (self) => {
+              triggerRef.current = self;
+            },
             onUpdate: (self) => {
+              triggerRef.current = self;
               if (progressBarRef.current) {
                 progressBarRef.current.style.transform = `scaleX(${self.progress})`;
               }
+              const nextIdx = Math.min(
+                TILE_FITTED_PROJECTS.length - 1,
+                Math.round(self.progress * (TILE_FITTED_PROJECTS.length - 1))
+              );
+              setActiveIdx((prev) => (prev === nextIdx ? prev : nextIdx));
             },
           },
         });
 
+        triggerRef.current = horizontalTween.scrollTrigger ?? null;
+
+        // Unified Inner Image Counter-Parallax & Scale Inside Each Horizontal Panel
+        const imgScaleStart = mobile ? 1.1 : tablet ? 1.13 : 1.16;
+        const imgDrift = mobile ? 3.5 : tablet ? 5 : 6;
         const imgs = section.querySelectorAll<HTMLImageElement>('.h-project-img');
         imgs.forEach((img) => {
           gsap.fromTo(
             img,
-            { scale: 1.16, xPercent: -6 },
+            { scale: imgScaleStart, xPercent: -imgDrift },
             {
-              scale: 1.02,
-              xPercent: 6,
+              scale: 1.01,
+              xPercent: imgDrift,
               ease: 'none',
               scrollTrigger: {
                 trigger: img.closest('.h-project-panel'),
@@ -127,32 +127,20 @@ export const HorizontalProjectsSection: React.FC = () => {
                 start: 'left right',
                 end: 'right left',
                 scrub: true,
+                invalidateOnRefresh: true,
               },
             }
           );
         });
-      });
 
-      // Tablet & Mobile (<1024px): Natural swipe with lightweight entrance
-      mm.add('(max-width: 1023px)', () => {
-        const panels = section.querySelectorAll('.h-project-panel');
-        gsap.from(panels, {
-          y: 22,
-          opacity: 0,
-          duration: 0.6,
-          stagger: 0.08,
-          ease: 'power3.out',
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 86%',
-            once: true,
-          },
-        });
-      });
-    }, sectionRef);
+        return () => {
+          triggerRef.current = null;
+        };
+      },
+      sectionRef
+    );
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (
@@ -160,11 +148,11 @@ export const HorizontalProjectsSection: React.FC = () => {
       id="projects-horizontal"
       ref={sectionRef}
       aria-label="Selected Architectural Projects"
-      className="relative z-30 bg-[#0D0D0D] text-white border-t border-white/10 overflow-hidden lg:h-[100svh] flex flex-col justify-between py-16 sm:py-20 lg:py-10"
+      className="relative z-30 bg-[#0D0D0D] text-white border-t border-white/10 overflow-hidden h-[100svh] w-full max-w-full flex flex-col justify-between pt-20 sm:pt-24 lg:pt-16 pb-6 sm:pb-8 lg:pb-10"
     >
       {/* Top Editorial Header Row */}
-      <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-8 lg:px-14 pt-2 lg:pt-12 flex flex-col sm:flex-row sm:items-end justify-between gap-5 shrink-0">
-        <div className="space-y-2.5">
+      <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-8 lg:px-14 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-5 shrink-0">
+        <div className="space-y-1.5 sm:space-y-2.5">
           <div className="inline-flex items-center gap-2.5 sm:gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#FFD600]">
             <span>/// 03</span>
             <span className="w-6 sm:w-8 h-px bg-[#FF6B00]" />
@@ -176,18 +164,15 @@ export const HorizontalProjectsSection: React.FC = () => {
           </h2>
         </div>
 
-        <div className="flex items-center justify-between sm:justify-end gap-4">
-          <span className="hidden lg:inline font-mono text-[11px] uppercase tracking-[0.2em] text-[#A5A5A5]">
-            Scroll to pan gallery →
-          </span>
-          <span className="lg:hidden font-mono text-[10px] uppercase tracking-[0.18em] text-[#A5A5A5]">
-            Swipe to explore →
+        <div className="flex items-center justify-between sm:justify-end gap-3 sm:gap-4">
+          <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#A5A5A5]">
+            Scroll to shift →
           </span>
           <Link
             href="/products"
-            className="min-h-[44px] inline-flex items-center justify-between gap-4 px-4 py-2.5 bg-[#151515] hover:bg-[#1E1E1E] active:scale-[0.98] border border-white/12 text-white text-xs sm:text-sm font-medium transition-colors group"
+            className="min-h-[40px] sm:min-h-[44px] inline-flex items-center justify-between gap-3.5 px-3.5 sm:px-4 py-2 bg-[#151515] hover:bg-[#1E1E1E] active:scale-[0.98] border border-white/12 text-white text-xs sm:text-sm font-medium transition-colors group"
           >
-            <span>Explore Systems</span>
+            <span>Systems</span>
             <span className="w-6 h-6 border border-[#FF6B00]/80 group-hover:bg-[#FF6B00] text-[#FF6B00] group-hover:text-[#080808] flex items-center justify-center transition-colors">
               <ArrowRight className="w-3.5 h-3.5" />
             </span>
@@ -195,12 +180,8 @@ export const HorizontalProjectsSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Horizontal Track (Desktop Pinned Scroll / Mobile & Tablet Native Touch Swipe) */}
-      <div
-        ref={scrollContainerRef}
-        onScroll={handleMobileScroll}
-        className="flex-1 flex items-center my-7 sm:my-8 lg:my-6 overflow-x-auto lg:overflow-visible no-scrollbar snap-x snap-mandatory px-4 sm:px-8 lg:px-14"
-      >
+      {/* Unified Horizontal Pinned Scroll Track (Zero Page Overflow) */}
+      <div className="w-full max-w-full min-w-0 flex-1 flex items-center overflow-hidden px-4 sm:px-8 lg:px-14 my-3 sm:my-5">
         <div
           ref={trackRef}
           className="flex flex-row items-stretch gap-4 sm:gap-6 lg:gap-8 w-max will-change-transform"
@@ -211,7 +192,7 @@ export const HorizontalProjectsSection: React.FC = () => {
               type="button"
               onClick={() => setActiveProject(project)}
               aria-label={`Inspect project: ${project.title}`}
-              className="h-project-panel snap-center group relative w-[86vw] sm:w-[76vw] md:w-[66vw] lg:w-[62vw] xl:w-[56vw] max-w-[820px] h-[340px] sm:h-[420px] lg:h-[60vh] max-h-[560px] shrink-0 overflow-hidden bg-[#151515] border border-white/12 hover:border-[#FFD600]/65 active:scale-[0.99] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FFD600] transition-all"
+              className="h-project-panel group relative w-[84vw] sm:w-[74vw] md:w-[66vw] lg:w-[58vw] xl:w-[54vw] max-w-[820px] h-[48svh] sm:h-[54svh] lg:h-[58svh] min-h-[280px] max-h-[560px] shrink-0 overflow-hidden bg-[#151515] border border-white/12 hover:border-[#FFD600]/65 active:scale-[0.99] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FFD600] transition-all"
             >
               <img
                 src={project.image}
@@ -223,18 +204,18 @@ export const HorizontalProjectsSection: React.FC = () => {
 
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#080808]/94 via-[#080808]/45 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#080808]/94 via-[#080808]/45 to-transparent"
               />
 
-              {/* Top-Left Project Index */}
-              <div className="absolute top-3.5 left-3.5 sm:top-6 sm:left-6 z-10 px-3 py-1 bg-[#080808]/80 backdrop-blur-md border border-white/12 font-mono text-[10px] tracking-[0.2em] text-[#FFD600]">
+              {/* Top-Left Index Stamp */}
+              <div className="absolute top-3.5 left-3.5 sm:top-5 sm:left-5 z-10 px-3 py-1 bg-[#080808]/80 backdrop-blur-md border border-white/12 font-mono text-[10px] tracking-[0.2em] text-[#FFD600]">
                 0{idx + 1} / 0{TILE_FITTED_PROJECTS.length}
               </div>
 
               {/* Bottom Inset Dark Glass Bar */}
-              <div className="absolute inset-x-3.5 bottom-3.5 sm:inset-x-6 sm:bottom-6 z-10 px-4 sm:px-6 py-3.5 sm:py-4 bg-[#080808]/82 group-hover:bg-[#080808]/92 backdrop-blur-md border border-white/12 flex items-center justify-between gap-3 transition-colors">
+              <div className="absolute inset-x-3 bottom-3 sm:inset-x-5 sm:bottom-5 z-10 px-3.5 sm:px-6 py-3 sm:py-4 bg-[#080808]/82 group-hover:bg-[#080808]/92 backdrop-blur-md border border-white/12 flex items-center justify-between gap-3 transition-colors">
                 <div className="min-w-0">
-                  <span className="block font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.18em] text-[#FF6B00] truncate">
+                  <span className="block font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.16em] text-[#FF6B00] truncate">
                     {project.category} · {project.location}
                   </span>
                   <h3 className="text-base sm:text-2xl font-normal text-white tracking-[-0.02em] truncate mt-0.5">
@@ -251,69 +232,68 @@ export const HorizontalProjectsSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Mobile & Tablet (<1024px) Interactive Project Indicators & 44px Touch Swipe Controls */}
-      <div className="lg:hidden max-w-[1440px] w-full mx-auto px-4 sm:px-8 flex items-center justify-between gap-4">
-        <div
-          className="flex items-center gap-2"
-          role="tablist"
-          aria-label="Project slides"
-        >
-          {TILE_FITTED_PROJECTS.map((project, idx) => {
-            const active = idx === mobileSlideIdx;
-            return (
-              <button
-                key={`mob-dot-${project.id}`}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                aria-label={`View project ${idx + 1}: ${project.title}`}
-                onClick={() => scrollToMobileSlide(idx)}
-                className="min-h-[44px] flex items-center cursor-pointer px-0.5"
-              >
-                <span
-                  className={`block h-1.5 rounded-full transition-all duration-300 ${
-                    active ? 'w-8 bg-[#FFD600]' : 'w-2.5 bg-white/25'
-                  }`}
-                />
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="flex items-center gap-2">
-          <span className="font-mono text-xs text-[#A5A5A5] mr-1">
-            <span className="text-white">0{mobileSlideIdx + 1}</span> / 0
-            {TILE_FITTED_PROJECTS.length}
-          </span>
-          <button
-            type="button"
-            onClick={() => scrollToMobileSlide(mobileSlideIdx - 1)}
-            disabled={mobileSlideIdx === 0}
-            aria-label="Previous project"
-            className="w-11 h-11 min-w-[44px] min-h-[44px] bg-[#151515] border border-white/15 active:border-[#FFD600] text-white disabled:opacity-35 flex items-center justify-center transition-colors cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollToMobileSlide(mobileSlideIdx + 1)}
-            disabled={mobileSlideIdx === TILE_FITTED_PROJECTS.length - 1}
-            aria-label="Next project"
-            className="w-11 h-11 min-w-[44px] min-h-[44px] bg-[#151515] border border-white/15 active:border-[#FFD600] text-white disabled:opacity-35 flex items-center justify-center transition-colors cursor-pointer"
-          >
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </div>
-      </div>
-
-      {/* Desktop Horizontal Scroll Progress Rail */}
-      <div className="hidden lg:block max-w-[1440px] w-full mx-auto px-14 pb-2 shrink-0">
-        <div className="w-full h-[2px] bg-white/10 overflow-hidden">
+      {/* Unified Bottom Progress Bar, Project Indicators & Jump Controls (All Screens) */}
+      <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-8 lg:px-14 space-y-3 shrink-0">
+        <div className="w-full h-[2px] bg-white/12 overflow-hidden">
           <div
             ref={progressBarRef}
             style={{ transform: 'scaleX(0)', transformOrigin: 'left center' }}
             className="w-full h-full bg-gradient-to-r from-[#FFD600] to-[#FF6B00] will-change-transform"
           />
+        </div>
+
+        <div className="flex items-center justify-between gap-4">
+          <div
+            className="flex items-center gap-2"
+            role="tablist"
+            aria-label="Project indicators"
+          >
+            {TILE_FITTED_PROJECTS.map((project, idx) => {
+              const active = idx === activeIdx;
+              return (
+                <button
+                  key={`proj-ind-${project.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  aria-label={`Jump to project ${idx + 1}: ${project.title}`}
+                  onClick={() => jumpToProject(idx)}
+                  className="min-h-[44px] flex items-center px-0.5 cursor-pointer"
+                >
+                  <span
+                    className={`block h-1.5 rounded-full transition-all duration-300 ${
+                      active ? 'w-8 bg-[#FFD600]' : 'w-2.5 bg-white/25 hover:bg-white/55'
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-xs text-[#A5A5A5] mr-1">
+              <span className="text-white">0{activeIdx + 1}</span> / 0
+              {TILE_FITTED_PROJECTS.length}
+            </span>
+            <button
+              type="button"
+              onClick={() => jumpToProject(activeIdx - 1)}
+              disabled={activeIdx === 0}
+              aria-label="Previous project"
+              className="w-11 h-11 min-w-[44px] min-h-[44px] bg-[#151515] hover:border-[#FFD600] border border-white/15 text-white disabled:opacity-35 flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => jumpToProject(activeIdx + 1)}
+              disabled={activeIdx === TILE_FITTED_PROJECTS.length - 1}
+              aria-label="Next project"
+              className="w-11 h-11 min-w-[44px] min-h-[44px] bg-[#151515] hover:border-[#FFD600] border border-white/15 text-white disabled:opacity-35 flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       </div>
 

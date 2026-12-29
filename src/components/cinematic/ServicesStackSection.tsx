@@ -100,76 +100,73 @@ export const ServicesStackSection: React.FC = () => {
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
+    const mm = gsap.matchMedia();
 
-      // Desktop (1024px+): Full 3D sticky stacking deck with scale, pitch & depth
-      mm.add('(min-width: 1024px)', () => {
+    mm.add(
+      {
+        desktop: '(min-width: 1024px)',
+        tablet: '(min-width: 768px) and (max-width: 1023px)',
+        mobile: '(max-width: 767px)',
+        reduceMotion: '(prefers-reduced-motion: reduce)',
+      },
+      (context) => {
+        const { mobile, tablet, reduceMotion } = context.conditions ?? {};
+        if (reduceMotion) return;
+
+        // Unified 3D Sticky Stacking Deck across Desktop, Tablet, and Mobile
         cardRefs.current.forEach((card, idx) => {
+          if (!card) return;
+
+          // Subtle 3D perspective entrance unfold as each card rises into its sticky slot
+          gsap.fromTo(
+            card,
+            {
+              rotateX: mobile ? 5 : tablet ? 7 : 10,
+              scale: mobile ? 0.96 : 0.94,
+            },
+            {
+              rotateX: 0,
+              scale: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 92%',
+                end: mobile ? 'top 38%' : 'top 30%',
+                scrub: 0.7,
+                invalidateOnRefresh: true,
+              },
+            }
+          );
+
+          // Underlying card smoothly recedes in scale, depth, pitch & shadow as the next card slides over it
           const nextCard = cardRefs.current[idx + 1];
-          if (!card || !nextCard) return;
+          if (!nextCard) return;
 
           gsap.to(card, {
-            scale: 0.91 - idx * 0.012,
-            y: -20,
-            rotateX: -4,
-            filter: 'brightness(0.58)',
+            scale: mobile
+              ? 0.94 - idx * 0.01
+              : tablet
+                ? 0.92 - idx * 0.01
+                : 0.9 - idx * 0.012,
+            y: mobile ? -10 : tablet ? -14 : -20,
+            rotateX: mobile ? -2 : tablet ? -3 : -4,
+            filter: mobile ? 'brightness(0.68)' : 'brightness(0.58)',
             ease: 'none',
             scrollTrigger: {
               trigger: nextCard,
-              start: 'top 82%',
-              end: 'top 18%',
-              scrub: true,
+              start: mobile ? 'top 86%' : 'top 82%',
+              end: mobile ? 'top 22%' : 'top 18%',
+              scrub: 0.8,
               invalidateOnRefresh: true,
             },
           });
         });
-      });
+      },
+      sectionRef
+    );
 
-      // Tablet (768px–1023px): Gentler sticky stacking with lighter scale only
-      mm.add('(min-width: 768px) and (max-width: 1023px)', () => {
-        cardRefs.current.forEach((card, idx) => {
-          const nextCard = cardRefs.current[idx + 1];
-          if (!card || !nextCard) return;
-
-          gsap.to(card, {
-            scale: 0.95,
-            opacity: 0.82,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: nextCard,
-              start: 'top 85%',
-              end: 'top 22%',
-              scrub: true,
-            },
-          });
-        });
-      });
-
-      // Mobile (<768px): Clean unclipped vertical cards with subtle lightweight 3D perspective lift
-      mm.add('(max-width: 767px)', () => {
-        cardRefs.current.forEach((card) => {
-          if (!card) return;
-          gsap.from(card, {
-            y: 30,
-            rotateX: 5,
-            opacity: 0,
-            duration: 0.65,
-            ease: 'power3.out',
-            clearProps: 'transform',
-            scrollTrigger: {
-              trigger: card,
-              start: 'top 88%',
-              once: true,
-            },
-          });
-        });
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (
@@ -195,13 +192,13 @@ export const ServicesStackSection: React.FC = () => {
           </div>
 
           <p className="text-sm sm:text-[15px] text-[#A5A5A5] max-w-md leading-relaxed font-light">
-            Explore our four integrated architectural &amp; material pillars—each
+            Scroll through our four integrated architectural &amp; material pillars—each
             designed to interlock from raw structural concrete to final luxury finish.
           </p>
         </div>
 
-        {/* Responsive Stacking Deck (Vertical Cards on Mobile, Sticky 3D Deck on Tablet/Desktop) */}
-        <div className="space-y-6 sm:space-y-10 md:space-y-16 lg:space-y-24 perspective-stage">
+        {/* Unified Sticky 3D Stacking Deck (Active on Mobile, Tablet & Desktop) */}
+        <div className="space-y-10 sm:space-y-14 lg:space-y-24 perspective-stage pb-8 sm:pb-12">
           {SERVICES.map((service, idx) => {
             const isYellow = service.accent === 'yellow';
             const accentHex = isYellow ? '#FFD600' : '#FF6B00';
@@ -213,14 +210,14 @@ export const ServicesStackSection: React.FC = () => {
                   cardRefs.current[idx] = el;
                 }}
                 style={{
-                  top: `${84 + idx * 18}px`,
+                  top: `calc(68px + ${idx * 12}px)`,
                   zIndex: 10 + idx,
                   transformOrigin: '50% 0%',
                 }}
-                className="md:sticky will-change-transform"
+                className="sticky will-change-transform"
               >
                 <Tilt3DCard maxTilt={4}>
-                  <article className="relative overflow-hidden bg-[#151515] border border-white/12 shadow-[0_28px_72px_-24px_rgba(0,0,0,0.92)] grid grid-cols-1 lg:grid-cols-12 lg:min-h-[520px]">
+                  <article className="relative overflow-hidden bg-[#151515] border border-white/12 shadow-[0_28px_72px_-20px_rgba(0,0,0,0.94)] grid grid-cols-1 lg:grid-cols-12 lg:min-h-[520px]">
                     {/* Top Hairline Accent */}
                     <div
                       aria-hidden="true"
@@ -230,37 +227,39 @@ export const ServicesStackSection: React.FC = () => {
                       }}
                     />
 
-                    {/* Content Column */}
-                    <div className="lg:col-span-6 p-5 sm:p-8 lg:p-12 xl:p-14 flex flex-col justify-between gap-6 sm:gap-8 order-2 lg:order-1">
-                      <div className="space-y-4 sm:space-y-5">
+                    {/* Content Column (Compact on Mobile so Full Card Stays Readable While Sticky) */}
+                    <div className="lg:col-span-6 p-4 sm:p-8 lg:p-12 xl:p-14 flex flex-col justify-between gap-4 sm:gap-7 order-2 lg:order-1">
+                      <div className="space-y-3 sm:space-y-5">
                         <div className="flex items-center justify-between gap-4">
                           <span
-                            className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.22em]"
+                            className="font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.22em]"
                             style={{ color: accentHex }}
                           >
                             /// {service.tag}
                           </span>
-                          <span className="font-monument text-xl sm:text-3xl text-white/15 shrink-0">
+                          <span className="font-monument text-lg sm:text-3xl text-white/18 shrink-0">
                             {service.number}
                           </span>
                         </div>
 
-                        <h3 className="text-xl sm:text-3xl lg:text-[36px] font-normal tracking-[-0.025em] leading-[1.12] text-white">
+                        <h3 className="text-lg sm:text-3xl lg:text-[36px] font-normal tracking-[-0.025em] leading-[1.12] text-white">
                           {service.title}
                         </h3>
 
-                        <p className="text-[13.5px] sm:text-[15px] text-[#A5A5A5] leading-relaxed font-light">
+                        <p className="text-[12.5px] sm:text-[15px] text-[#A5A5A5] leading-relaxed font-light line-clamp-3 sm:line-clamp-none">
                           {service.description}
                         </p>
 
-                        <ul className="space-y-2 sm:space-y-2.5 pt-3 border-t border-white/10">
-                          {service.highlights.map((item) => (
+                        <ul className="space-y-1.5 sm:space-y-2.5 pt-2.5 border-t border-white/10">
+                          {service.highlights.map((item, hIdx) => (
                             <li
                               key={item}
-                              className="flex items-start gap-2.5 text-[13px] sm:text-[13.5px] text-white/85 font-light"
+                              className={`items-start gap-2 text-[12px] sm:text-[13.5px] text-white/85 font-light ${
+                                hIdx === 2 ? 'hidden sm:flex' : 'flex'
+                              }`}
                             >
                               <CheckCircle2
-                                className="w-4 h-4 shrink-0 mt-0.5"
+                                className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 mt-0.5"
                                 style={{ color: accentHex }}
                               />
                               <span>{item}</span>
@@ -272,7 +271,7 @@ export const ServicesStackSection: React.FC = () => {
                       <div className="pt-1">
                         <Link
                           href={service.href}
-                          className="min-h-[48px] w-full sm:w-auto inline-flex items-center justify-between gap-6 px-5 py-3 bg-[#080808] hover:bg-white/[0.08] active:scale-[0.98] border border-white/15 text-white text-sm font-medium transition-all duration-250 group"
+                          className="min-h-[44px] sm:min-h-[48px] w-full sm:w-auto inline-flex items-center justify-between gap-5 px-4 sm:px-5 py-2.5 sm:py-3 bg-[#080808] hover:bg-white/[0.08] active:scale-[0.98] border border-white/15 text-white text-xs sm:text-sm font-medium transition-all duration-250 group"
                         >
                           <span>{service.ctaLabel}</span>
                           <span
@@ -288,8 +287,8 @@ export const ServicesStackSection: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Architectural Photography Column */}
-                    <div className="lg:col-span-6 relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:min-h-full overflow-hidden bg-[#0C0C0C] order-1 lg:order-2">
+                    {/* Architectural Photography Column (Sleek 16:8.5 on Mobile to Keep Full Stacked Card In View) */}
+                    <div className="lg:col-span-6 relative aspect-[16/8.5] sm:aspect-[16/9] lg:aspect-auto lg:min-h-full overflow-hidden bg-[#0C0C0C] order-1 lg:order-2">
                       <img
                         src={service.image}
                         alt={service.imageAlt}

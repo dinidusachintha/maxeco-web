@@ -30,7 +30,6 @@ export const CinematicHeroSection: React.FC = () => {
         ];
 
   useEffect(() => {
-    // Respect mobile data-saver / reduced-motion preferences cleanly
     const navConn = (
       navigator as Navigator & {
         connection?: { saveData?: boolean; effectiveType?: string };
@@ -65,54 +64,47 @@ export const CinematicHeroSection: React.FC = () => {
     const section = sectionRef.current;
     if (!section) return;
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    const mm = gsap.matchMedia();
 
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
+    mm.add(
+      {
+        desktop: '(min-width: 1024px)',
+        tablet: '(min-width: 768px) and (max-width: 1023px)',
+        mobile: '(max-width: 767px)',
+        reduceMotion: '(prefers-reduced-motion: reduce)',
+      },
+      (context) => {
+        const { mobile, tablet, reduceMotion } = context.conditions ?? {};
+        if (reduceMotion) return;
 
-      // Entrance animation (crisp 3D on desktop, lightweight upward fade on mobile)
-      mm.add('(min-width: 768px)', () => {
+        // Unified 3D Perspective Entrance across Desktop, Tablet, and Mobile
         gsap.from('.hero-3d-line', {
-          yPercent: 110,
-          rotateX: -30,
+          yPercent: 105,
+          rotateX: mobile ? -16 : tablet ? -24 : -32,
           opacity: 0,
           transformOrigin: '50% 100%',
-          duration: 1.0,
-          stagger: 0.11,
+          duration: mobile ? 0.85 : 1.05,
+          stagger: mobile ? 0.09 : 0.11,
           ease: 'power4.out',
           clearProps: 'transform',
         });
-      });
 
-      mm.add('(max-width: 767px)', () => {
-        gsap.from('.hero-3d-line', {
-          y: 28,
+        gsap.from('.hero-meta-fade', {
+          y: mobile ? 18 : 24,
           opacity: 0,
-          duration: 0.72,
-          stagger: 0.08,
+          duration: 0.78,
+          delay: 0.3,
+          stagger: 0.07,
           ease: 'power3.out',
-          clearProps: 'transform',
         });
-      });
 
-      gsap.from('.hero-meta-fade', {
-        y: 20,
-        opacity: 0,
-        duration: 0.75,
-        delay: 0.28,
-        stagger: 0.07,
-        ease: 'power3.out',
-      });
-
-      // Desktop (1024px+): Full cinematic camera zoom + 3D perspective lift + shutter mask
-      mm.add('(min-width: 1024px)', () => {
+        // Unified Scroll-Controlled Camera Zoom + 3D Lift + Mask Curtain Shift
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: section,
             start: 'top top',
             end: 'bottom top',
-            scrub: true,
+            scrub: 0.8,
             invalidateOnRefresh: true,
           },
         });
@@ -120,9 +112,9 @@ export const CinematicHeroSection: React.FC = () => {
         tl.to(
           videoWrapRef.current,
           {
-            scale: 1.22,
-            yPercent: 8,
-            filter: 'brightness(0.55)',
+            scale: mobile ? 1.12 : tablet ? 1.18 : 1.24,
+            yPercent: mobile ? 5 : 8,
+            filter: mobile ? 'brightness(0.65)' : 'brightness(0.55)',
             ease: 'none',
           },
           0
@@ -130,8 +122,8 @@ export const CinematicHeroSection: React.FC = () => {
           .to(
             contentRef.current,
             {
-              yPercent: -26,
-              rotateX: 8,
+              yPercent: mobile ? -18 : tablet ? -22 : -26,
+              rotateX: mobile ? 4 : tablet ? 6 : 8,
               opacity: 0,
               ease: 'none',
             },
@@ -140,42 +132,14 @@ export const CinematicHeroSection: React.FC = () => {
           .fromTo(
             maskCurtainRef.current,
             { clipPath: 'inset(100% 0% 0% 0%)' },
-            { clipPath: 'inset(52% 0% 0% 0%)', ease: 'none' },
-            0.25
+            { clipPath: mobile ? 'inset(62% 0% 0% 0%)' : 'inset(52% 0% 0% 0%)', ease: 'none' },
+            0.22
           );
-      });
+      },
+      sectionRef
+    );
 
-      // Mobile & Tablet (<1024px): Lightweight GPU-friendly zoom + clean opacity shift (zero jank)
-      mm.add('(max-width: 1023px)', () => {
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: section,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        });
-
-        tl.to(
-          videoWrapRef.current,
-          {
-            scale: 1.07,
-            ease: 'none',
-          },
-          0
-        ).to(
-          contentRef.current,
-          {
-            yPercent: -12,
-            opacity: 0.15,
-            ease: 'none',
-          },
-          0
-        );
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (
@@ -184,7 +148,7 @@ export const CinematicHeroSection: React.FC = () => {
       aria-label="Cinematic Architectural Construction Hero"
       className="relative min-h-[100svh] w-full flex flex-col justify-between overflow-hidden bg-[#080808] text-white perspective-stage"
     >
-      {/* LAYER 0: Full-Screen Architectural Video with Mobile Poster Fallback */}
+      {/* LAYER 0: Full-Screen Architectural Video with Unified Scroll Camera Zoom */}
       <div
         ref={videoWrapRef}
         className="absolute inset-0 z-0 will-change-transform origin-center"
@@ -219,19 +183,18 @@ export const CinematicHeroSection: React.FC = () => {
           />
         )}
 
-        {/* High-Contrast Mobile & Desktop Readability Gradients */}
+        {/* Cinematic Depth & Lighting Gradients */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-20 bg-gradient-to-b from-[#080808]/84 via-[#080808]/38 to-[#080808]/95"
+          className="absolute inset-0 z-20 bg-gradient-to-b from-[#080808]/84 via-[#080808]/36 to-[#080808]/95"
         />
         <div
           aria-hidden="true"
           className="absolute inset-0 z-20 bg-gradient-to-r from-[#080808]/80 via-[#080808]/20 to-[#080808]/50"
         />
-        {/* Desktop-only large atmospheric glow (skipped on small mobile for 60fps GPU efficiency) */}
         <div
           aria-hidden="true"
-          className="hidden md:block pointer-events-none absolute -top-24 right-[10%] w-[520px] h-[520px] rounded-full blur-[140px] opacity-28 z-20"
+          className="pointer-events-none absolute -top-24 right-[6%] w-[320px] sm:w-[460px] lg:w-[540px] h-[320px] sm:h-[460px] lg:h-[540px] rounded-full blur-[95px] md:blur-[140px] opacity-25 z-20"
           style={{
             background:
               'radial-gradient(circle, rgba(255, 214, 0, 0.42) 0%, rgba(255, 107, 0, 0.28) 45%, transparent 72%)',
@@ -239,10 +202,10 @@ export const CinematicHeroSection: React.FC = () => {
         />
       </div>
 
-      {/* LAYER 1: Foreground Monumental Editorial Stage */}
+      {/* LAYER 1: Foreground 3D Perspective Monumental Editorial Stage */}
       <div
         ref={contentRef}
-        className="relative z-20 flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 pt-24 sm:pt-32 lg:pt-36 pb-6 sm:pb-12 flex flex-col justify-between will-change-transform"
+        className="relative z-20 flex-1 w-full max-w-[1440px] min-w-0 mx-auto px-4 sm:px-8 lg:px-14 pt-24 sm:pt-32 lg:pt-36 pb-6 sm:pb-12 flex flex-col justify-between will-change-transform"
         style={{ transformStyle: 'preserve-3d' }}
       >
         {/* Top Swiss Technical Bar */}
@@ -256,7 +219,7 @@ export const CinematicHeroSection: React.FC = () => {
           </span>
         </div>
 
-        {/* Center Fluid Clamp Monumental Headline (Zero Overflow on 320px+) */}
+        {/* Center Fluid Monumental Headline */}
         <div className="my-auto py-8 sm:py-12 space-y-5 sm:space-y-8">
           <h1 className="font-monument uppercase text-fluid-hero text-white break-words">
             <span className="block overflow-hidden">
@@ -278,7 +241,6 @@ export const CinematicHeroSection: React.FC = () => {
               skim coats, and luxury residential builds—executed with disciplined craft.
             </p>
 
-            {/* Mobile-First Touch-Friendly Stacked / Row CTAs (min 48px height) */}
             <div className="lg:col-span-6 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center lg:justify-end gap-3">
               <Link
                 href="/contact"
@@ -298,7 +260,7 @@ export const CinematicHeroSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Scroll Indicator (44x44px Touch Target) */}
+        {/* Bottom Scroll Cue */}
         <div className="hero-meta-fade flex items-center justify-between gap-4 pt-2">
           <div className="flex items-center gap-2.5 sm:gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[#A5A5A5]">
             <span className="w-6 sm:w-8 h-px bg-[#FFD600] shrink-0" />
@@ -314,16 +276,16 @@ export const CinematicHeroSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Scroll-Driven Mask Curtain (Desktop Seamless Transition into Section B) */}
+      {/* Unified Scroll-Driven Mask Transition Curtain Bridging Into About (All Screens) */}
       <div
         ref={maskCurtainRef}
         aria-hidden="true"
-        className="hidden lg:block pointer-events-none absolute inset-0 z-25 bg-gradient-to-t from-[#080808] via-[#080808]/85 to-transparent"
+        className="pointer-events-none absolute inset-0 z-25 bg-gradient-to-t from-[#080808] via-[#080808]/85 to-transparent"
         style={{ clipPath: 'inset(100% 0% 0% 0%)' }}
       />
 
       {/* Bottom Live Capability Ticker */}
-      <div className="relative z-30 border-t border-white/10 bg-[#080808]/94 py-3 sm:py-3.5 overflow-hidden">
+      <div className="relative z-30 w-full max-w-full min-w-0 border-t border-white/10 bg-[#080808]/94 py-3 sm:py-3.5 overflow-hidden">
         <div className="animate-marquee items-center gap-6 sm:gap-8 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#A5A5A5]">
           {[...marqueeItems, ...marqueeItems].map((name, i) => (
             <span key={`${name}-${i}`} className="inline-flex items-center gap-6 sm:gap-8 shrink-0">

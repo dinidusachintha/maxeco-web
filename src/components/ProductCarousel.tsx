@@ -30,13 +30,22 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
   const [direction, setDirection] = useState(1);
   const [isHovered, setIsHovered] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 1024px)');
-    const update = () => setIsDesktop(mq.matches);
+    const mqDesktop = window.matchMedia('(min-width: 1024px)');
+    const mqMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => {
+      setIsDesktop(mqDesktop.matches);
+      setPrefersReducedMotion(mqMotion.matches);
+    };
     update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
+    mqDesktop.addEventListener('change', update);
+    mqMotion.addEventListener('change', update);
+    return () => {
+      mqDesktop.removeEventListener('change', update);
+      mqMotion.removeEventListener('change', update);
+    };
   }, []);
 
   const stageRef = useRef<HTMLDivElement>(null);
@@ -46,10 +55,14 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
     offset: ['start end', 'end start'],
   });
 
-  // Smooth multi-plane parallax float as user scrolls through the hero slider
+  // Smooth multi-plane parallax float across desktop, tablet & mobile (scaled responsively)
   const bgParallaxY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
-  const cardParallaxY = useTransform(scrollYProgress, [0, 1], ['18px', '-18px']);
-  const productParallaxY = useTransform(scrollYProgress, [0, 1], ['32px', '-32px']);
+  const cardParallaxDesktopY = useTransform(scrollYProgress, [0, 1], ['18px', '-18px']);
+  const cardParallaxMobileY = useTransform(scrollYProgress, [0, 1], ['10px', '-10px']);
+  const productParallaxDesktopY = useTransform(scrollYProgress, [0, 1], ['32px', '-32px']);
+  const productParallaxMobileY = useTransform(scrollYProgress, [0, 1], ['18px', '-18px']);
+  const cardParallaxY = isDesktop ? cardParallaxDesktopY : cardParallaxMobileY;
+  const productParallaxY = isDesktop ? productParallaxDesktopY : productParallaxMobileY;
 
   const current = featuredProducts[activeIdx];
   const shouldAutoAdvance = !isHovered && featuredProducts.length > 1;
@@ -118,7 +131,7 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
     >
       {/* LAYER 0: Full-Width Dark Textured Architectural Backdrop with Parallax */}
       <motion.div
-        style={{ y: bgParallaxY }}
+        style={prefersReducedMotion ? undefined : { y: bgParallaxY }}
         aria-hidden="true"
         className="pointer-events-none absolute -inset-y-12 inset-x-0 z-0 will-change-transform"
       >
@@ -166,7 +179,7 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 items-center gap-7 sm:gap-10">
           {/* LEFT: Frosted-Glass Glassmorphism Card (Auto-Sliding Per Solution) */}
           <motion.div
-            style={isDesktop ? { y: cardParallaxY } : undefined}
+            style={prefersReducedMotion ? undefined : { y: cardParallaxY }}
             className="lg:col-span-5 order-2 lg:order-1 will-change-transform"
           >
             <AnimatePresence mode="wait" custom={direction}>
@@ -248,7 +261,7 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
 
           {/* RIGHT: Crisp Floating Background-Free Tiling Kit Showcase */}
           <motion.div
-            style={isDesktop ? { y: productParallaxY } : undefined}
+            style={prefersReducedMotion ? undefined : { y: productParallaxY }}
             className="lg:col-span-7 order-1 lg:order-2 relative flex items-center justify-center lg:pl-6 will-change-transform"
           >
             {/* Soft Studio Rim Backlight behind Floating Kit (Desktop) */}

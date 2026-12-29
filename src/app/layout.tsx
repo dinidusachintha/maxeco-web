@@ -84,7 +84,7 @@ export default function RootLayout({
           <MotionProvider>
             <ScrollProgressBar />
             <Navbar />
-            <main className="flex-1">{children}</main>
+            <main className="flex-1 w-full max-w-full overflow-x-clip">{children}</main>
             <Footer />
           </MotionProvider>
         </SmoothScrollProvider>

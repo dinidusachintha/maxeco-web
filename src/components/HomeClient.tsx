@@ -36,7 +36,7 @@ export const HomeClient: React.FC = () => {
       {/* C. Services Section — Sticky 3D Stacking Cards with Mouse Tilt */}
       <ServicesStackSection />
 
-      {/* D. Projects Section — Pinned Horizontal Scroll Gallery (Desktop) & Swipeable Showcase (Mobile) */}
+      {/* D. Projects Section — Unified Pinned Horizontal Scroll Gallery (Desktop, Tablet & Mobile) */}
       <HorizontalProjectsSection />
 
       {/* E. Construction Process — 4-Stage Sticky Storytelling (Foundation → Completed Modern House) */}

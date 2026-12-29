@@ -34,6 +34,8 @@
     font-family: var(--font-sans);
     scroll-padding-top: 96px;
     overscroll-behavior-y: none;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   html.lenis,
@@ -55,6 +57,7 @@
 
   body {
     overflow-x: clip;
+    max-width: 100%;
     background-color: #080808;
     color: #ffffff;
     -webkit-font-smoothing: antialiased;
@@ -90,8 +93,8 @@
 
 /* Fluid Responsive Typography Scale (320px Small Mobile → 1440px+ Desktop) */
 .text-fluid-hero {
-  font-size: clamp(1.62rem, 8.1vw, 7.2rem);
-  line-height: 0.94;
+  font-size: clamp(1.48rem, 7.5vw, 7.2rem);
+  line-height: 0.95;
   letter-spacing: -0.035em;
 }
 

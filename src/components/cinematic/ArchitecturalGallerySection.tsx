@@ -72,42 +72,54 @@ export const ArchitecturalGallerySection: React.FC = () => {
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-      const cards = section.querySelectorAll<HTMLElement>('.gallery-frame');
+    const mm = gsap.matchMedia();
 
-      // Lightweight clip-path reveal across all screen sizes
-      cards.forEach((card, idx) => {
-        const img = card.querySelector<HTMLImageElement>('.gallery-img');
-        const depth = GALLERY_FRAMES[idx]?.parallaxY ?? 0;
+    mm.add(
+      {
+        desktop: '(min-width: 1024px)',
+        tablet: '(min-width: 768px) and (max-width: 1023px)',
+        mobile: '(max-width: 767px)',
+        reduceMotion: '(prefers-reduced-motion: reduce)',
+      },
+      (context) => {
+        const { mobile, tablet, reduceMotion } = context.conditions ?? {};
+        if (reduceMotion) return;
 
-        gsap.fromTo(
-          card,
-          {
-            clipPath: 'inset(10% 0% 10% 0%)',
-            opacity: 0.35,
-          },
-          {
-            clipPath: 'inset(0% 0% 0% 0%)',
-            opacity: 1,
-            duration: 0.85,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: card,
-              start: 'top 88%',
-              once: true,
+        const cards = section.querySelectorAll<HTMLElement>('.gallery-frame');
+        const depthScale = mobile ? 0.42 : tablet ? 0.68 : 1;
+        const rotAngle = mobile ? 1.5 : tablet ? 2.2 : 3;
+        const zoomStart = mobile ? 1.12 : tablet ? 1.15 : 1.18;
+
+        cards.forEach((card, idx) => {
+          const img = card.querySelector<HTMLImageElement>('.gallery-img');
+          const depth = (GALLERY_FRAMES[idx]?.parallaxY ?? 0) * depthScale;
+
+          // Unified Clip-Path Aperture Reveal across All Screens
+          gsap.fromTo(
+            card,
+            {
+              clipPath: mobile ? 'inset(10% 0% 10% 0%)' : 'inset(14% 0% 14% 0%)',
+              opacity: 0.35,
             },
-          }
-        );
+            {
+              clipPath: 'inset(0% 0% 0% 0%)',
+              opacity: 1,
+              duration: mobile ? 0.78 : 0.95,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 88%',
+                once: true,
+              },
+            }
+          );
 
-        // Desktop-only scrubbed zoom + opposing 3D depth parallax (saves mobile GPU)
-        mm.add('(min-width: 1024px)', () => {
+          // Unified Scroll-Triggered Zoom across All Screens
           if (img) {
             gsap.fromTo(
               img,
-              { scale: 1.18 },
+              { scale: zoomStart },
               {
                 scale: 1.0,
                 ease: 'none',
@@ -115,15 +127,17 @@ export const ArchitecturalGallerySection: React.FC = () => {
                   trigger: card,
                   start: 'top bottom',
                   end: 'bottom top',
-                  scrub: true,
+                  scrub: 0.7,
+                  invalidateOnRefresh: true,
                 },
               }
             );
           }
 
+          // Unified Responsive 3D Depth Parallax across All Screens
           gsap.fromTo(
             card,
-            { y: depth, rotateX: depth > 0 ? 3 : -3 },
+            { y: depth, rotateX: depth > 0 ? rotAngle : -rotAngle },
             {
               y: -depth,
               rotateX: 0,
@@ -132,15 +146,17 @@ export const ArchitecturalGallerySection: React.FC = () => {
                 trigger: card,
                 start: 'top bottom',
                 end: 'bottom top',
-                scrub: true,
+                scrub: 0.7,
+                invalidateOnRefresh: true,
               },
             }
           );
         });
-      });
-    }, sectionRef);
+      },
+      sectionRef
+    );
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (
@@ -171,8 +187,8 @@ export const ArchitecturalGallerySection: React.FC = () => {
           </p>
         </div>
 
-        {/* Responsive Editorial Grid: 1-col (<480px), 2-col (480px-767px), 12-col Asymmetric (768px+) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-4 sm:gap-6 lg:gap-9 items-start perspective-stage">
+        {/* Responsive Asymmetrical Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-5 sm:gap-6 lg:gap-9 items-start perspective-stage">
           {GALLERY_FRAMES.map((frame) => (
             <figure
               key={frame.id}

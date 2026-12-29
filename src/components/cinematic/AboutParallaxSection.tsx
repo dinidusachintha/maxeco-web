@@ -21,35 +21,46 @@ export const AboutParallaxSection: React.FC = () => {
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
+    const mm = gsap.matchMedia();
 
-      // Desktop (1024px+): Full multi-speed parallax + 3D perspective expanding image mask
-      mm.add('(min-width: 1024px)', () => {
+    mm.add(
+      {
+        desktop: '(min-width: 1024px)',
+        tablet: '(min-width: 768px) and (max-width: 1023px)',
+        mobile: '(max-width: 767px)',
+        reduceMotion: '(prefers-reduced-motion: reduce)',
+      },
+      (context) => {
+        const { mobile, tablet, reduceMotion } = context.conditions ?? {};
+        if (reduceMotion) return;
+
+        // Unified multi-speed background parallax across all screen sizes
+        const bgShift = mobile ? 5 : tablet ? 8 : 11;
         gsap.fromTo(
           bgParallaxRef.current,
-          { yPercent: -10 },
+          { yPercent: -bgShift },
           {
-            yPercent: 12,
+            yPercent: bgShift,
             ease: 'none',
             scrollTrigger: {
               trigger: section,
               start: 'top bottom',
               end: 'bottom top',
-              scrub: true,
+              scrub: 0.8,
+              invalidateOnRefresh: true,
             },
           }
         );
 
+        // Unified Expanding Clip-Path Image Mask + 3D Perspective Rotation
         gsap.fromTo(
           maskFrameRef.current,
           {
-            clipPath: 'inset(14% 10% 14% 10%)',
-            rotateY: -8,
-            rotateX: 5,
-            scale: 0.94,
+            clipPath: mobile ? 'inset(10% 6% 10% 6%)' : 'inset(14% 10% 14% 10%)',
+            rotateY: mobile ? -3.5 : tablet ? -6 : -8,
+            rotateX: mobile ? 2.5 : tablet ? 4 : 5,
+            scale: mobile ? 0.96 : 0.93,
           },
           {
             clipPath: 'inset(0% 0% 0% 0%)',
@@ -58,89 +69,66 @@ export const AboutParallaxSection: React.FC = () => {
             scale: 1,
             ease: 'none',
             scrollTrigger: {
-              trigger: section,
-              start: 'top 85%',
-              end: 'center center',
+              trigger: maskFrameRef.current,
+              start: 'top 90%',
+              end: mobile ? 'center 62%' : 'center center',
               scrub: 0.8,
+              invalidateOnRefresh: true,
             },
           }
         );
 
+        // Unified Inner Image Parallax Zoom
         gsap.fromTo(
           maskImgRef.current,
-          { scale: 1.18, yPercent: -6 },
+          { scale: mobile ? 1.12 : 1.18, yPercent: mobile ? -4 : -6 },
           {
-            scale: 1.02,
-            yPercent: 6,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: section,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true,
-            },
-          }
-        );
-
-        gsap.from(leftTextRef.current, {
-          x: -44,
-          opacity: 0,
-          duration: 0.95,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: section, start: 'top 74%', once: true },
-        });
-
-        gsap.from(rightTextRef.current, {
-          x: 44,
-          opacity: 0,
-          duration: 0.95,
-          delay: 0.1,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: section, start: 'top 74%', once: true },
-        });
-      });
-
-      // Tablet & Mobile (<1024px): Clean vertical reveal + lightweight image parallax
-      mm.add('(max-width: 1023px)', () => {
-        gsap.from(leftTextRef.current, {
-          y: 26,
-          opacity: 0,
-          duration: 0.72,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: leftTextRef.current, start: 'top 88%', once: true },
-        });
-
-        gsap.fromTo(
-          maskFrameRef.current,
-          { clipPath: 'inset(8% 3% 8% 3%)', opacity: 0.35 },
-          {
-            clipPath: 'inset(0% 0% 0% 0%)',
-            opacity: 1,
-            duration: 0.82,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: maskFrameRef.current, start: 'top 88%', once: true },
-          }
-        );
-
-        gsap.fromTo(
-          maskImgRef.current,
-          { scale: 1.08, yPercent: -3 },
-          {
-            scale: 1.0,
-            yPercent: 3,
+            scale: 1.01,
+            yPercent: mobile ? 4 : 6,
             ease: 'none',
             scrollTrigger: {
               trigger: maskFrameRef.current,
               start: 'top bottom',
               end: 'bottom top',
-              scrub: true,
+              scrub: 0.8,
+              invalidateOnRefresh: true,
             },
           }
         );
-      });
-    }, sectionRef);
 
-    return () => ctx.revert();
+        // Unified Opposing Left & Right Split Text Reveal
+        const xOffset = mobile ? 24 : tablet ? 34 : 44;
+        gsap.from(leftTextRef.current, {
+          x: -xOffset,
+          opacity: 0,
+          duration: mobile ? 0.78 : 0.95,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: leftTextRef.current,
+            start: 'top 84%',
+            once: true,
+          },
+        });
+
+        gsap.from(rightTextRef.current, {
+          x: xOffset,
+          opacity: 0,
+          duration: mobile ? 0.78 : 0.95,
+          delay: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: rightTextRef.current,
+            start: 'top 84%',
+            once: true,
+          },
+        });
+      },
+      sectionRef
+    );
+
+    return () => mm.revert();
   }, []);
 
   return (
@@ -166,10 +154,10 @@ export const AboutParallaxSection: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-[#080808] via-[#080808]/68 to-[#080808]" />
       </div>
 
-      {/* Desktop-only warm atmospheric radial glow */}
+      {/* Subtle Warm Radial Atmospheric Depth */}
       <div
         aria-hidden="true"
-        className="hidden md:block pointer-events-none absolute top-1/3 left-[-8%] w-[460px] h-[460px] rounded-full blur-[130px] opacity-20 z-0"
+        className="pointer-events-none absolute top-1/3 left-[-8%] w-[280px] md:w-[460px] h-[280px] md:h-[460px] rounded-full blur-[90px] md:blur-[130px] opacity-18 z-0"
         style={{
           background:
             'radial-gradient(circle, rgba(255, 107, 0, 0.5) 0%, rgba(255, 214, 0, 0.2) 45%, transparent 72%)',
@@ -213,7 +201,7 @@ export const AboutParallaxSection: React.FC = () => {
             </div>
           </div>
 
-          {/* RIGHT: Expanding Clip-Path Masked Image */}
+          {/* RIGHT: Expanding Clip-Path Masked Image with 3D Perspective Rotation */}
           <div ref={rightTextRef} className="lg:col-span-6 perspective-stage">
             <div
               ref={maskFrameRef}
@@ -246,7 +234,7 @@ export const AboutParallaxSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Responsive Architectural Metric Grid (2-col on mobile, 4-col on desktop) */}
+        {/* Architectural Metric Strip */}
         <div className="mt-12 sm:mt-16 lg:mt-20 border border-white/10 grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-white/10 bg-[#111111]/80">
           {KEY_METRICS.map((metric, idx) => (
             <div
