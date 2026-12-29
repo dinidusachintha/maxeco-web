@@ -181,25 +181,26 @@ export const CinematicHeroSection: React.FC = () => {
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="auto"
             controls={false}
             disablePictureInPicture
             onLoadedData={() => setVideoReady(true)}
             onCanPlay={() => setVideoReady(true)}
-            className={`relative z-10 w-full h-full object-cover object-center pointer-events-none select-none transition-opacity duration-700 ${
+            onPlaying={() => setVideoReady(true)}
+            className={`relative z-10 w-full h-full object-cover object-center pointer-events-none select-none transition-opacity duration-500 ${
               videoReady ? 'opacity-100' : 'opacity-0'
             }`}
           />
         )}
 
-        {/* Cinematic Depth & Lighting Gradients */}
+        {/* Lightweight Cinematic Edge Scrims — Keeps Hero Video Crisp & Clearly Visible */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-20 bg-gradient-to-b from-[#080808]/84 via-[#080808]/36 to-[#080808]/95"
+          className="absolute inset-0 z-20 bg-gradient-to-b from-[#080808]/58 via-[#080808]/12 to-[#080808]/78"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-20 bg-gradient-to-r from-[#080808]/80 via-[#080808]/20 to-[#080808]/50"
+          className="absolute inset-0 z-20 bg-gradient-to-r from-[#080808]/52 via-transparent to-[#080808]/18"
         />
         <div
           ref={scrollDimRef}
@@ -208,10 +209,10 @@ export const CinematicHeroSection: React.FC = () => {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-[6%] w-[320px] sm:w-[460px] lg:w-[540px] h-[320px] sm:h-[460px] lg:h-[540px] rounded-full blur-[95px] md:blur-[140px] opacity-25 z-20"
+          className="pointer-events-none absolute -top-24 right-[6%] w-[260px] sm:w-[460px] lg:w-[540px] h-[260px] sm:h-[460px] lg:h-[540px] rounded-full blur-[95px] md:blur-[140px] opacity-18 z-20"
           style={{
             background:
-              'radial-gradient(circle, rgba(255, 214, 0, 0.42) 0%, rgba(255, 107, 0, 0.28) 45%, transparent 72%)',
+              'radial-gradient(circle, rgba(255, 214, 0, 0.36) 0%, rgba(255, 107, 0, 0.22) 45%, transparent 72%)',
           }}
         />
       </div>
@@ -219,23 +220,23 @@ export const CinematicHeroSection: React.FC = () => {
       {/* LAYER 1: Foreground 3D Perspective Monumental Editorial Stage */}
       <div
         ref={contentRef}
-        className="relative z-20 flex-1 w-full max-w-[1440px] min-w-0 mx-auto px-4 sm:px-8 lg:px-14 pt-24 sm:pt-32 lg:pt-36 pb-6 sm:pb-12 flex flex-col justify-between will-change-transform"
+        className="relative z-20 flex-1 w-full max-w-[1440px] min-w-0 mx-auto px-4 sm:px-8 lg:px-14 pt-20 sm:pt-32 lg:pt-36 pb-4 sm:pb-12 flex flex-col justify-between will-change-transform"
         style={{ transformStyle: 'preserve-3d' }}
       >
         {/* Top Swiss Technical Bar */}
-        <div className="hero-meta-fade flex items-center justify-between gap-3 border-b border-white/10 pb-3.5 sm:pb-4">
-          <div className="inline-flex items-center gap-2 font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.24em] text-[#FFD600] min-w-0">
-            <span className="w-2 h-2 rounded-full bg-[#FF6B00] shadow-[0_0_10px_#FF6B00] shrink-0" />
+        <div className="hero-meta-fade flex items-center justify-between gap-3 border-b border-white/15 pb-2.5 sm:pb-4">
+          <div className="inline-flex items-center gap-2 font-mono text-[9px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.24em] text-[#FFD600] min-w-0 drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)]">
+            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#FF6B00] shadow-[0_0_10px_#FF6B00] shrink-0" />
             <span className="truncate">ARCHITECTURAL CONSTRUCTION &amp; SURFACES</span>
           </div>
-          <span className="hidden md:inline font-mono text-[11px] uppercase tracking-[0.2em] text-[#A5A5A5] shrink-0">
+          <span className="hidden md:inline font-mono text-[11px] uppercase tracking-[0.2em] text-white/80 shrink-0 drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)]">
             SRI LANKA · EST. PRECISION
           </span>
         </div>
 
         {/* Center Fluid Monumental Headline */}
-        <div className="my-auto py-8 sm:py-12 space-y-5 sm:space-y-8">
-          <h1 className="font-monument uppercase text-fluid-hero text-white break-words">
+        <div className="my-auto py-5 sm:py-12 space-y-4 sm:space-y-8">
+          <h1 className="font-monument uppercase text-fluid-hero text-white break-words drop-shadow-[0_6px_26px_rgba(0,0,0,0.72)]">
             <span className="block overflow-hidden">
               <span className="hero-3d-line block">CRAFTING</span>
             </span>
@@ -249,24 +250,24 @@ export const CinematicHeroSection: React.FC = () => {
             </span>
           </h1>
 
-          <div className="hero-meta-fade grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-end pt-1">
-            <p className="lg:col-span-6 text-[13.5px] sm:text-base lg:text-[17px] text-[#C2C2C2] sm:text-[#A5A5A5] leading-relaxed max-w-xl font-light">
+          <div className="hero-meta-fade grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-end pt-0.5">
+            <p className="lg:col-span-6 text-[12.5px] sm:text-base lg:text-[17px] text-white/88 sm:text-[#D0D0D0] leading-relaxed max-w-xl font-light drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
               From structural concrete engineering to precision large-format tile systems,
               skim coats, and luxury residential builds—executed with disciplined craft.
             </p>
 
-            <div className="lg:col-span-6 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center lg:justify-end gap-3">
+            <div className="lg:col-span-6 flex flex-row flex-wrap items-center lg:justify-end gap-2.5 sm:gap-3">
               <Link
                 href="/contact"
-                className="min-h-[48px] inline-flex items-center justify-center gap-3 px-7 py-3.5 bg-[#FFD600] hover:bg-[#FF6B00] active:scale-[0.98] text-[#080808] hover:text-white text-sm font-semibold tracking-tight transition-all duration-250 glow-yellow-btn group"
+                className="min-h-[38px] sm:min-h-[48px] inline-flex items-center justify-center gap-2 sm:gap-3 px-4 py-2 sm:px-7 sm:py-3.5 bg-[#FFD600] hover:bg-[#FF6B00] active:scale-[0.98] text-[#080808] hover:text-white text-xs sm:text-sm font-semibold tracking-tight transition-all duration-250 glow-yellow-btn group"
               >
                 <span>Start a Project</span>
-                <ArrowUpRight className="w-4 h-4 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
 
               <Link
                 href="/products"
-                className="min-h-[48px] inline-flex items-center justify-center gap-3 px-6 py-3.5 bg-white/[0.08] hover:bg-white/[0.15] active:scale-[0.98] backdrop-blur-md border border-white/18 text-white text-sm font-medium transition-colors"
+                className="min-h-[38px] sm:min-h-[48px] inline-flex items-center justify-center gap-2 sm:gap-3 px-4 py-2 sm:px-6 sm:py-3.5 bg-[#080808]/45 hover:bg-white/[0.16] active:scale-[0.98] backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-medium transition-colors"
               >
                 <span>Explore Materials</span>
               </Link>
@@ -275,9 +276,9 @@ export const CinematicHeroSection: React.FC = () => {
         </div>
 
         {/* Bottom Scroll Cue */}
-        <div className="hero-meta-fade flex items-center justify-between gap-4 pt-2">
-          <div className="flex items-center gap-2.5 sm:gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[#A5A5A5]">
-            <span className="w-6 sm:w-8 h-px bg-[#FFD600] shrink-0" />
+        <div className="hero-meta-fade flex items-center justify-between gap-4 pt-1">
+          <div className="flex items-center gap-2 sm:gap-3 font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.22em] text-white/80 drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)]">
+            <span className="w-5 sm:w-8 h-px bg-[#FFD600] shrink-0" />
             <span>Scroll to explore</span>
           </div>
           <a
@@ -287,9 +288,9 @@ export const CinematicHeroSection: React.FC = () => {
               smoothScrollTo('#about-cinema');
             }}
             aria-label="Scroll to About section"
-            className="w-11 h-11 min-w-[44px] min-h-[44px] border border-white/20 hover:border-[#FFD600] active:scale-95 bg-[#080808]/65 backdrop-blur-md text-white hover:text-[#FFD600] flex items-center justify-center transition-colors shrink-0"
+            className="w-9 h-9 sm:w-11 sm:h-11 border border-white/25 hover:border-[#FFD600] active:scale-95 bg-[#080808]/55 backdrop-blur-md text-white hover:text-[#FFD600] flex items-center justify-center transition-colors shrink-0"
           >
-            <ArrowDown className="w-4 h-4" />
+            <ArrowDown className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </a>
         </div>
       </div>

@@ -21,12 +21,12 @@
       "static/chunks/255-73938ce8a8eac1ad.js",
       "static/chunks/main-app-f856acede924afad.js",
       "static/css/905291e19faddcf7.css",
-      "static/css/fd8b162268437247.css",
+      "static/css/ad63370fe29d533f.css",
       "static/chunks/c15bf2b0-23b96f27db3d4449.js",
       "static/chunks/993-81fb6bb34562f3f7.js",
       "static/chunks/619-ba102abea3e3d0e4.js",
       "static/chunks/26-b28767960b193bee.js",
-      "static/chunks/app/layout-18ae6574ac8d64e9.js"
+      "static/chunks/app/layout-2981cbdbc2454c12.js"
     ],
     "/loading": [
       "static/chunks/webpack-2fd8f3199da39584.js",
@@ -34,6 +34,19 @@
       "static/chunks/255-73938ce8a8eac1ad.js",
       "static/chunks/main-app-f856acede924afad.js",
       "static/chunks/app/loading-8aeacd45125efc60.js"
+    ],
+    "/page": [
+      "static/chunks/webpack-2fd8f3199da39584.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-73938ce8a8eac1ad.js",
+      "static/chunks/main-app-f856acede924afad.js",
+      "static/chunks/c15bf2b0-23b96f27db3d4449.js",
+      "static/chunks/993-81fb6bb34562f3f7.js",
+      "static/chunks/619-ba102abea3e3d0e4.js",
+      "static/chunks/26-b28767960b193bee.js",
+      "static/chunks/181-750ed9041b0c5472.js",
+      "static/chunks/141-378f595d890cda8e.js",
+      "static/chunks/app/page-15e9657b967d5109.js"
     ],
     "/brochures/loading": [
       "static/chunks/webpack-2fd8f3199da39584.js",
@@ -51,19 +64,6 @@
       "static/chunks/619-ba102abea3e3d0e4.js",
       "static/chunks/361-07c85a08a5ae1929.js",
       "static/chunks/app/brochures/page-5a6afd19684b3c3e.js"
-    ],
-    "/page": [
-      "static/chunks/webpack-2fd8f3199da39584.js",
-      "static/chunks/4bd1b696-c023c6e3521b1417.js",
-      "static/chunks/255-73938ce8a8eac1ad.js",
-      "static/chunks/main-app-f856acede924afad.js",
-      "static/chunks/c15bf2b0-23b96f27db3d4449.js",
-      "static/chunks/993-81fb6bb34562f3f7.js",
-      "static/chunks/619-ba102abea3e3d0e4.js",
-      "static/chunks/26-b28767960b193bee.js",
-      "static/chunks/181-750ed9041b0c5472.js",
-      "static/chunks/141-378f595d890cda8e.js",
-      "static/chunks/app/page-11b3467180009378.js"
     ],
     "/contact/loading": [
       "static/chunks/webpack-2fd8f3199da39584.js",

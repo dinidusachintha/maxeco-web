@@ -203,22 +203,13 @@ export const Navbar: React.FC = () => {
                     <Link
                       href={link.path}
                       onClick={() => setMobileOpen(false)}
-                      className={`flex items-center justify-between min-h-[60px] py-3.5 px-2 text-2xl sm:text-3xl font-normal tracking-tight transition-colors active:opacity-75 ${
+                      className={`flex items-center justify-between min-h-[54px] py-3 px-2 text-xl sm:text-3xl font-normal tracking-tight transition-colors active:opacity-75 ${
                         isActive ? 'text-[#FFD600]' : 'text-white/85 hover:text-white'
                       }`}
                     >
-                      <span className="inline-flex items-center gap-3.5">
-                        <span
-                          className={`font-mono text-xs tracking-[0.2em] ${
-                            isActive ? 'text-[#FF6B00]' : 'text-[#A5A5A5]'
-                          }`}
-                        >
-                          0{idx + 1}
-                        </span>
-                        <span>{link.label}</span>
-                      </span>
+                      <span>{link.label}</span>
                       <ArrowRight
-                        className={`w-5 h-5 transition-transform ${
+                        className={`w-4 h-4 sm:w-5 sm:h-5 transition-transform ${
                           isActive ? 'text-[#FFD600] translate-x-0.5' : 'text-white/35'
                         }`}
                       />
@@ -238,10 +229,10 @@ export const Navbar: React.FC = () => {
               <Link
                 href="/contact"
                 onClick={() => setMobileOpen(false)}
-                className="w-full min-h-[50px] inline-flex items-center justify-center gap-2.5 py-3.5 px-6 bg-[#FFD600] active:bg-[#FF6B00] text-[#080808] active:text-white text-sm font-semibold transition-colors glow-yellow-btn"
+                className="w-full min-h-[42px] sm:min-h-[48px] inline-flex items-center justify-center gap-2 py-2.5 sm:py-3.5 px-5 bg-[#FFD600] active:bg-[#FF6B00] text-[#080808] active:text-white text-xs sm:text-sm font-semibold transition-colors glow-yellow-btn"
               >
                 <span>Start a Project</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </Link>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-[#A5A5A5]">

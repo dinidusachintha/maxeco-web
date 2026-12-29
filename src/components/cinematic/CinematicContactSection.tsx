@@ -132,21 +132,21 @@ export const CinematicContactSection: React.FC = () => {
             mineral pricing, and turnkey building material supply.
           </p>
 
-          <div className="contact-reveal flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 pt-1">
+          <div className="contact-reveal flex flex-row flex-wrap items-center gap-2.5 sm:gap-3.5 pt-1">
             <Link
               href="/contact"
-              className="min-h-[50px] inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#FFD600] hover:bg-[#FF6B00] active:scale-[0.98] text-[#080808] hover:text-white text-sm font-semibold tracking-tight transition-all duration-300 glow-yellow-btn group"
+              className="min-h-[40px] sm:min-h-[50px] inline-flex items-center justify-center gap-2 sm:gap-3 px-4 py-2.5 sm:px-8 sm:py-4 bg-[#FFD600] hover:bg-[#FF6B00] active:scale-[0.98] text-[#080808] hover:text-white text-xs sm:text-sm font-semibold tracking-tight transition-all duration-300 glow-yellow-btn group"
             >
               <span>Schedule a Consultation</span>
-              <ArrowUpRight className="w-4 h-4 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
 
             <Link
               href="/brochures"
-              className="min-h-[50px] inline-flex items-center justify-center gap-2.5 px-6 py-4 bg-white/[0.06] hover:bg-white/[0.14] active:scale-[0.98] backdrop-blur-md border border-white/15 text-white text-sm font-medium transition-colors group"
+              className="min-h-[40px] sm:min-h-[50px] inline-flex items-center justify-center gap-2 sm:gap-2.5 px-4 py-2.5 sm:px-6 sm:py-4 bg-white/[0.06] hover:bg-white/[0.14] active:scale-[0.98] backdrop-blur-md border border-white/15 text-white text-xs sm:text-sm font-medium transition-colors group"
             >
               <span>Technical Brochures</span>
-              <ArrowRight className="w-4 h-4 text-[#FFD600] transition-transform duration-250 group-hover:translate-x-0.5" />
+              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FFD600] transition-transform duration-250 group-hover:translate-x-0.5" />
             </Link>
           </div>
         </div>

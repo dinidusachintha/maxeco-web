@@ -236,23 +236,23 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
                   </div>
                 </div>
 
-                {/* Glowing Primary CTA Button + Secondary Action (48px Touch Targets) */}
-                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
+                {/* Glowing Primary CTA Button + Secondary Action (Compact on Mobile, Full on Desktop) */}
+                <div className="flex flex-row flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
                   <button
                     type="button"
                     onClick={() => onSelectProduct(current)}
-                    className="min-h-[48px] inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#FFD600] hover:bg-[#FF6B00] active:scale-[0.98] text-[#080808] hover:text-white text-sm font-semibold tracking-tight transition-all duration-300 glow-yellow-btn cursor-pointer group"
+                    className="min-h-[38px] sm:min-h-[48px] inline-flex items-center justify-center gap-2 sm:gap-2.5 px-4 py-2 sm:px-7 sm:py-3.5 rounded-full bg-[#FFD600] hover:bg-[#FF6B00] active:scale-[0.98] text-[#080808] hover:text-white text-xs sm:text-sm font-semibold tracking-tight transition-all duration-300 glow-yellow-btn cursor-pointer group"
                   >
                     <span>Explore Specs</span>
-                    <ArrowUpRight className="w-4 h-4 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </button>
 
                   <Link
                     href={`/contact?product=${encodeURIComponent(current.name)}`}
-                    className="min-h-[48px] inline-flex items-center justify-center gap-1.5 px-5 py-3.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] active:scale-[0.98] border border-white/15 text-white text-sm font-medium transition-colors"
+                    className="min-h-[38px] sm:min-h-[48px] inline-flex items-center justify-center gap-1.5 px-4 py-2 sm:px-5 sm:py-3.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] active:scale-[0.98] border border-white/15 text-white text-xs sm:text-sm font-medium transition-colors"
                   >
                     <span>Get Quote</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#FFD600]" />
+                    <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#FFD600]" />
                   </Link>
                 </div>
               </motion.div>
