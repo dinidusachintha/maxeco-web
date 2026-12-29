@@ -111,7 +111,7 @@ export default function CompanyPage() {
 
             <BlurScaleReveal delay={0.12} className="relative z-10 w-full flex justify-center">
               <img
-                src="/images/aidesk-building-cutout.png"
+                src="/images/aidesk-building-cutout.webp"
                 alt="AI Desk Private Limited Corporate Headquarters Building — Athurugiriya"
                 loading="eager"
                 decoding="async"

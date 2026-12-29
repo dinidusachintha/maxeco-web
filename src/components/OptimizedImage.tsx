@@ -11,7 +11,7 @@ interface OptimizedImageProps
   wrapperClassName?: string;
 }
 
-export const OptimizedImage: React.FC<OptimizedImageProps> = ({
+export const OptimizedImage: React.FC<OptimizedImageProps> = React.memo(({
   src,
   alt,
   priority = false,
@@ -65,4 +65,6 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
       />
     </div>
   );
-};
+});
+
+OptimizedImage.displayName = 'OptimizedImage';

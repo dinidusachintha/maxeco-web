@@ -24,7 +24,7 @@ interface ProductCarouselProps {
   onSelectProduct: (product: ProductItem) => void;
 }
 
-export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduct }) => {
+export const ProductCarousel: React.FC<ProductCarouselProps> = React.memo(({ onSelectProduct }) => {
   const featuredProducts = useMemo(() => PRODUCTS.filter((p) => p.featured), []);
   const [activeIdx, setActiveIdx] = useState(0);
   const [direction, setDirection] = useState(1);
@@ -299,7 +299,7 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
                 className="w-full flex items-center justify-center"
               >
                 <OptimizedImage
-                  src="/images/signature-tiling-kit.png"
+                  src="/images/signature-tiling-kit.webp"
                   alt="Professional tile adhesive bag, large-format porcelain slabs, leveling clips, notched trowel, rubber mallet, and spirit level"
                   darkSkeleton
                   wrapperClassName="w-full flex items-center justify-center"
@@ -312,4 +312,6 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
       </div>
     </div>
   );
-};
+});
+
+ProductCarousel.displayName = 'ProductCarousel';

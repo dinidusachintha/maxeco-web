@@ -1,7 +1,8 @@
 {
-  "/page": "app/page.js",
-  "/products/page": "app/products/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
   "/brochures/page": "app/brochures/page.js",
-  "/company/page": "app/company/page.js",
-  "/contact/page": "app/contact/page.js"
+  "/page": "app/page.js",
+  "/contact/page": "app/contact/page.js",
+  "/products/page": "app/products/page.js",
+  "/company/page": "app/company/page.js"
 }

@@ -207,6 +207,7 @@
       "optimizePackageImports": [
         "lucide-react",
         "framer-motion",
+        "gsap",
         "date-fns",
         "lodash-es",
         "ramda",

@@ -8,7 +8,7 @@ interface Tilt3DCardProps {
   maxTilt?: number;
 }
 
-export const Tilt3DCard: React.FC<Tilt3DCardProps> = ({
+export const Tilt3DCard: React.FC<Tilt3DCardProps> = React.memo(({
   children,
   className = '',
   maxTilt = 5,
@@ -96,4 +96,6 @@ export const Tilt3DCard: React.FC<Tilt3DCardProps> = ({
       {children}
     </div>
   );
-};
+});
+
+Tilt3DCard.displayName = 'Tilt3DCard';

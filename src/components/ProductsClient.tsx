@@ -39,7 +39,7 @@ const ProductModal = dynamic(
 function getCutoutSrc(imagePath: string): string {
   const match = imagePath.match(/^\/images\/products\/([^/]+)\.(jpg|jpeg|png)$/i);
   if (!match) return imagePath;
-  return `/images/products/cutouts/${match[1]}.png`;
+  return `/images/products/cutouts/${match[1]}.webp`;
 }
 
 export const ProductsClient: React.FC = () => {
@@ -284,7 +284,7 @@ export const ProductsClient: React.FC = () => {
               className="pointer-events-none absolute -bottom-5 w-[84%] max-w-[780px] h-16 rounded-full bg-[#04080E]/90 blur-2xl"
             />
             <motion.img
-              src="/images/hero-products-cutout.png"
+              src="/images/hero-products-cutout.webp"
               alt="Maxeco architectural coatings, tile adhesives, and industrial mineral products"
               loading="eager"
               decoding="async"

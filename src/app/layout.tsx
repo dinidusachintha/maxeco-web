@@ -79,6 +79,15 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakartaSans.variable} ${instrumentSerif.variable} ${jetBrainsMono.variable} ${archivoBlack.variable}`}
     >
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/images/company-logo.webp"
+          type="image/webp"
+        />
+        <link rel="preload" as="image" href="/images/hero-site-bg.jpg" />
+      </head>
       <body className="min-h-screen flex flex-col bg-[#080808] text-white selection:bg-[#FFD600] selection:text-[#080808]">
         <SmoothScrollProvider>
           <MotionProvider>

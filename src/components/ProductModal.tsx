@@ -19,7 +19,7 @@ import { lockSmoothScroll, unlockSmoothScroll } from './SmoothScrollProvider';
 function getCutoutSrc(imagePath: string): string {
   const match = imagePath.match(/^\/images\/products\/([^/]+)\.(jpg|jpeg|png)$/i);
   if (!match) return imagePath;
-  return `/images/products/cutouts/${match[1]}.png`;
+  return `/images/products/cutouts/${match[1]}.webp`;
 }
 
 interface ProductModalProps {
