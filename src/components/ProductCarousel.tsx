@@ -105,7 +105,7 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
       ref={stageRef}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative w-full min-h-[560px] sm:min-h-[620px] lg:min-h-[680px] overflow-hidden bg-[#060B11] border-y border-white/10 flex items-center"
+      className="relative w-full min-h-[560px] sm:min-h-[620px] lg:min-h-[680px] overflow-hidden bg-[#080808] border-y border-white/10 flex items-center"
     >
       {/* LAYER 0: Full-Width Dark Textured Architectural Backdrop with Parallax */}
       <motion.div
@@ -124,19 +124,19 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(80% 85% at 68% 48%, rgba(22, 163, 74, 0.14) 0%, rgba(11, 15, 20, 0.72) 52%, rgba(6, 11, 17, 0.96) 100%)',
+              'radial-gradient(80% 85% at 68% 48%, rgba(255, 107, 0, 0.14) 0%, rgba(12, 12, 12, 0.74) 52%, rgba(8, 8, 8, 0.96) 100%)',
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0B0F14] via-transparent to-[#0B0F14]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#080808] via-transparent to-[#080808]" />
       </motion.div>
 
       {/* Subtle Ambient Architectural Light Orbs */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 right-[12%] -translate-y-1/2 w-[520px] h-[520px] rounded-full blur-[120px] opacity-35 z-0"
+        className="pointer-events-none absolute top-1/2 right-[12%] -translate-y-1/2 w-[520px] h-[520px] rounded-full blur-[120px] opacity-30 z-0"
         style={{
           background:
-            'radial-gradient(circle, rgba(34, 197, 94, 0.28) 0%, rgba(16, 185, 129, 0.08) 45%, transparent 72%)',
+            'radial-gradient(circle, rgba(255, 214, 0, 0.28) 0%, rgba(255, 107, 0, 0.12) 45%, transparent 72%)',
         }}
       />
       <div
@@ -172,8 +172,8 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
               >
                 {/* Top Meta Row */}
                 <div className="flex flex-wrap items-center justify-between gap-2.5">
-                  <span className="inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#4ADE80]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E] shadow-[0_0_10px_#22C55E]" />
+                  <span className="inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#FFD600]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B00] shadow-[0_0_10px_#FF6B00]" />
                     {current.category}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full bg-white/[0.08] border border-white/12 font-mono text-[10px] tracking-[0.16em] text-white/80">
@@ -186,8 +186,8 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
                   <h3 className="text-3xl sm:text-4xl xl:text-[42px] font-medium tracking-[-0.03em] leading-[1.08] text-white">
                     {current.name}
                   </h3>
-                  <p className="flex items-start gap-2 text-sm sm:text-[15px] text-white/75 leading-relaxed font-light">
-                    <Sparkles className="w-4 h-4 text-[#22C55E] shrink-0 mt-1" />
+                  <p className="flex items-start gap-2 text-sm sm:text-[15px] text-[#A5A5A5] leading-relaxed font-light">
+                    <Sparkles className="w-4 h-4 text-[#FFD600] shrink-0 mt-1" />
                     <span>{quickBenefit}</span>
                   </p>
                 </div>
@@ -195,7 +195,7 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
                 {/* Price & Pack Strip */}
                 <div className="py-4 border-y border-white/12 flex flex-wrap items-end justify-between gap-4">
                   <div>
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#A5A5A5]">
                       {current.price ? 'Retail / Trade Price' : 'Commercial Supply'}
                     </span>
                     <p className="text-xl sm:text-2xl font-light text-white tracking-tight mt-0.5">
@@ -204,11 +204,11 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
                   </div>
 
                   <div className="text-right">
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#A5A5A5]">
                       Pack Size
                     </span>
-                    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4ADE80] mt-0.5">
-                      {current.isEcoCertified && <Leaf className="w-3.5 h-3.5" />}
+                    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[#FFD600] mt-0.5">
+                      {current.isEcoCertified && <Leaf className="w-3.5 h-3.5 text-[#FF6B00]" />}
                       {packagingSpec}
                     </span>
                   </div>
@@ -219,7 +219,7 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
                   <button
                     type="button"
                     onClick={() => onSelectProduct(current)}
-                    className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#22C55E] hover:bg-[#16A34A] text-[#040E1A] hover:text-white text-sm font-semibold tracking-tight transition-all duration-300 shadow-[0_0_32px_rgba(34,197,94,0.48)] hover:shadow-[0_0_46px_rgba(34,197,94,0.75)] cursor-pointer group"
+                    className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#FFD600] hover:bg-[#FF6B00] text-[#080808] hover:text-white text-sm font-semibold tracking-tight transition-all duration-300 glow-yellow-btn cursor-pointer group"
                   >
                     <span>Explore Specs</span>
                     <ArrowUpRight className="w-4 h-4 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -230,7 +230,7 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
                     className="inline-flex items-center gap-1.5 px-5 py-3.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/15 text-white text-sm font-medium transition-colors"
                   >
                     <span>Get Quote</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#4ADE80]" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#FFD600]" />
                   </Link>
                 </div>
               </motion.div>
@@ -245,10 +245,10 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({ onSelectProduc
             {/* Soft Studio Rim Backlight behind Floating Kit */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute w-[84%] h-[78%] rounded-full blur-3xl opacity-55"
+              className="pointer-events-none absolute w-[84%] h-[78%] rounded-full blur-3xl opacity-50"
               style={{
                 background:
-                  'radial-gradient(ellipse at center, rgba(34, 197, 94, 0.18) 0%, rgba(255, 255, 255, 0.08) 46%, transparent 74%)',
+                  'radial-gradient(ellipse at center, rgba(255, 214, 0, 0.16) 0%, rgba(255, 107, 0, 0.08) 46%, transparent 74%)',
               }}
             />
 

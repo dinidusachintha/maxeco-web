@@ -6,34 +6,57 @@
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
   --font-display: var(--font-archivo-black), var(--font-plus-jakarta), sans-serif;
 
-  /* New Executive Theme: Midnight Navy + Porcelain White + Botanical Emerald */
-  --color-navy-950: #040e1a;
-  --color-navy-900: #07172b;
-  --color-navy-800: #0e2442;
-  --color-navy-700: #16355c;
-  --color-slate-ink: #475569;
+  /* Cinematic Architectural Palette: Deep Black + Charcoal + Electric Yellow + Construction Orange */
+  --color-obsidian-950: #080808;
+  --color-obsidian-900: #111111;
+  --color-charcoal-800: #151515;
+  --color-charcoal-700: #1f1f1f;
+  --color-accent-yellow: #ffd600;
+  --color-accent-orange: #ff6b00;
+  --color-ink-primary: #ffffff;
+  --color-ink-secondary: #a5a5a5;
+
+  /* Preserved semantic tokens for sub-pages */
+  --color-navy-950: #080808;
+  --color-navy-900: #151515;
+  --color-navy-800: #1c1c1c;
+  --color-slate-ink: #a5a5a5;
   --color-alabaster: #f4f7fa;
   --color-border-cool: #e2e8f0;
-  --color-emerald-brand: #16a34a;
-  --color-emerald-bright: #22c55e;
-  --color-emerald-soft: #ecfdf3;
-  --color-teal-accent: #0ea5a4;
+  --color-emerald-brand: #ffd600;
+  --color-emerald-bright: #ff6b00;
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 96px;
-    background-color: #0b0f14;
-    color: #07172b;
+    background-color: #080808;
+    color: #ffffff;
     font-family: var(--font-sans);
+    scroll-padding-top: 96px;
     overscroll-behavior-y: none;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
   }
 
   body {
     overflow-x: clip;
-    background-color: #0b0f14;
-    color: #07172b;
+    background-color: #080808;
+    color: #ffffff;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
@@ -65,52 +88,74 @@
   font-family: var(--font-display);
 }
 
+/* 3D Perspective Stage Helpers */
+.perspective-stage {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
 /* ============================================================================
-   GLASSMORPHISM & ARCHITECTURAL SURFACES (NAVY + PORCELAIN + EMERALD)
+   GLASSMORPHISM & ARCHITECTURAL LIGHTING SURFACES
    ============================================================================ */
 
-/* Reference-Style Dark Frosted Glass Pill & Scrolled Bar */
 .glass-pill-dark {
-  background: rgba(10, 26, 46, 0.42);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  background: rgba(16, 16, 16, 0.56);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
   box-shadow:
-    0 12px 32px -12px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+    0 12px 32px -12px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
 }
 
 .glass-nav-dark-scrolled {
-  background: rgba(7, 23, 43, 0.86);
-  backdrop-filter: blur(26px) saturate(175%);
-  -webkit-backdrop-filter: blur(26px) saturate(175%);
+  background: rgba(8, 8, 8, 0.88);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
   box-shadow:
-    0 18px 46px -14px rgba(4, 14, 26, 0.55),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+    0 18px 46px -14px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 0 rgba(255, 214, 0, 0.12);
 }
 
 .glass-card-dark {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.04);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .glass-panel {
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  box-shadow: 0 28px 64px -20px rgba(4, 14, 26, 0.28);
+  box-shadow: 0 28px 64px -20px rgba(0, 0, 0, 0.32);
 }
 
 .glass-subbar {
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
-  box-shadow: 0 16px 40px -20px rgba(7, 23, 43, 0.16);
+  box-shadow: 0 16px 40px -20px rgba(0, 0, 0, 0.18);
+}
+
+/* Signature Electric Yellow + Construction Orange Glows */
+.glow-yellow-btn {
+  box-shadow:
+    0 0 28px rgba(255, 214, 0, 0.32),
+    0 10px 28px -8px rgba(255, 107, 0, 0.35);
+}
+
+.glow-yellow-btn:hover {
+  box-shadow:
+    0 0 42px rgba(255, 214, 0, 0.56),
+    0 14px 36px -8px rgba(255, 107, 0, 0.55);
 }
 
 /* ============================================================================
-   MARQUEE ANIMATION & SKELETON SHIMMER
+   MARQUEE, VOLUMETRIC MIST & SKELETON SHIMMER
    ============================================================================ */
 
 @keyframes marquee-scroll {
@@ -192,7 +237,7 @@
 .skeleton-dark {
   position: relative;
   overflow: hidden;
-  background-color: rgba(255, 255, 255, 0.09);
+  background-color: rgba(255, 255, 255, 0.06);
 }
 
 .skeleton-dark::after {
@@ -203,7 +248,7 @@
   background-image: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.16) 50%,
+    rgba(255, 214, 0, 0.14) 50%,
     transparent 100%
   );
   animation: skeleton-shimmer 1.5s infinite ease-in-out;
@@ -219,20 +264,20 @@
   }
 }
 
-/* Clean custom scrollbar */
+/* Dark Architectural Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f4f7fa;
+  background: #080808;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #2b2b2b;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #07172b;
+  background: #ffd600;
 }

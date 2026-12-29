@@ -63,7 +63,7 @@ export const Navbar: React.FC = () => {
             {/* Left: Crisp Brand Logo Plinth */}
             <Link
               href="/"
-              className="flex items-center shrink-0 rounded-full bg-white/95 hover:bg-white px-3 sm:px-3.5 py-1.5 shadow-[0_6px_20px_-6px_rgba(0,0,0,0.45)] transition-transform duration-200 hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4ADE80]"
+              className="flex items-center shrink-0 rounded-full bg-white/95 hover:bg-white px-3 sm:px-3.5 py-1.5 shadow-[0_6px_20px_-6px_rgba(0,0,0,0.45)] transition-transform duration-200 hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD600]"
               aria-label="Home"
             >
               <img
@@ -115,7 +115,7 @@ export const Navbar: React.FC = () => {
             <div className="flex items-center gap-3 shrink-0">
               <Link
                 href="/contact"
-                className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full text-white/90 hover:text-[#4ADE80] text-[13.5px] font-medium tracking-[0.01em] transition-colors duration-200 group"
+                className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full text-white/90 hover:text-[#FFD600] text-[13.5px] font-medium tracking-[0.01em] transition-colors duration-200 group"
               >
                 <span>Start a project</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -124,7 +124,7 @@ export const Navbar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setMobileOpen((prev) => !prev)}
-                className="lg:hidden w-11 h-11 rounded-full bg-[#07172B]/75 backdrop-blur-xl border border-white/20 text-white hover:border-[#4ADE80] hover:text-[#4ADE80] shadow-md flex items-center justify-center transition-colors cursor-pointer"
+                className="lg:hidden w-11 h-11 rounded-full bg-[#151515]/85 backdrop-blur-xl border border-white/20 text-white hover:border-[#FFD600] hover:text-[#FFD600] shadow-md flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Toggle Navigation Menu"
                 aria-expanded={mobileOpen}
               >
@@ -184,13 +184,13 @@ export const Navbar: React.FC = () => {
                       >
                         <span className="inline-flex items-center gap-2.5">
                           {isActive && (
-                            <span className="w-2 h-2 rounded-full bg-[#4ADE80]" />
+                            <span className="w-2 h-2 rounded-full bg-[#FFD600]" />
                           )}
                           {link.label}
                         </span>
                         <span
                           className={`font-mono text-xs ${
-                            isActive ? 'text-[#4ADE80]' : 'text-white/45'
+                            isActive ? 'text-[#FFD600]' : 'text-white/45'
                           }`}
                         >
                           0{idx + 1}
@@ -203,7 +203,7 @@ export const Navbar: React.FC = () => {
                 <div className="pt-3 mt-2 border-t border-white/12">
                   <Link
                     href="/contact"
-                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-medium transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-full bg-[#FFD600] hover:bg-[#FF6B00] text-[#080808] hover:text-white text-sm font-semibold transition-colors"
                   >
                     <span>Start a project</span>
                     <ArrowRight className="w-4 h-4" />

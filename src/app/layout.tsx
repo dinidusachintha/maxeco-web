@@ -10,6 +10,7 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { MotionProvider } from '@/components/MotionProvider';
 import { ScrollProgressBar } from '@/components/MotionPrimitives';
+import { SmoothScrollProvider } from '@/components/SmoothScrollProvider';
 import { COMPANY_INFO } from '@/data/company';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -45,7 +46,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#0B0F14',
+  themeColor: '#080808',
 };
 
 export const metadata: Metadata = {
@@ -78,13 +79,15 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakartaSans.variable} ${instrumentSerif.variable} ${jetBrainsMono.variable} ${archivoBlack.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-[#0B0F14] text-white selection:bg-[#22C55E] selection:text-[#040E1A]">
-        <MotionProvider>
-          <ScrollProgressBar />
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </MotionProvider>
+      <body className="min-h-screen flex flex-col bg-[#080808] text-white selection:bg-[#FFD600] selection:text-[#080808]">
+        <SmoothScrollProvider>
+          <MotionProvider>
+            <ScrollProgressBar />
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </MotionProvider>
+        </SmoothScrollProvider>
       </body>
     </html>
   );

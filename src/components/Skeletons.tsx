@@ -48,59 +48,32 @@ export const ProductCardSkeleton: React.FC = () => (
 );
 
 export const HomeSkeleton: React.FC = () => (
-  <div aria-busy="true" aria-label="Loading Home">
-    <section className="min-h-[94vh] pt-28 sm:pt-36 pb-16 bg-[#07172B] flex items-center">
-      <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 space-y-6">
-        <SkeletonBox dark className="h-7 w-56 rounded-full" />
-        <div className="space-y-3 max-w-2xl">
-          <SkeletonBox dark className="h-12 sm:h-16 w-4/5 rounded-2xl" />
-          <SkeletonBox dark className="h-12 sm:h-16 w-3/5 rounded-2xl" />
+  <div aria-busy="true" aria-label="Loading Home" className="bg-[#080808]">
+    <section className="min-h-[100svh] pt-32 pb-16 bg-[#080808] flex items-center">
+      <div className="max-w-[1440px] mx-auto w-full px-5 sm:px-10 lg:px-14 space-y-6">
+        <SkeletonBox dark className="h-5 w-64" />
+        <div className="space-y-3 max-w-3xl">
+          <SkeletonBox dark className="h-14 sm:h-20 w-4/5" />
+          <SkeletonBox dark className="h-14 sm:h-20 w-3/4" />
+          <SkeletonBox dark className="h-14 sm:h-20 w-2/3" />
         </div>
-        <div className="space-y-2 max-w-xl">
-          <SkeletonBox dark className="h-4 w-full rounded-lg" />
-          <SkeletonBox dark className="h-4 w-4/5 rounded-lg" />
-        </div>
-        <div className="flex flex-col sm:flex-row gap-3 pt-2">
-          <SkeletonBox dark className="h-12 w-full sm:w-44 rounded-full" />
-          <SkeletonBox dark className="h-12 w-full sm:w-40 rounded-full" />
+        <div className="flex flex-col sm:flex-row gap-3 pt-4">
+          <SkeletonBox dark className="h-12 w-full sm:w-44" />
+          <SkeletonBox dark className="h-12 w-full sm:w-44" />
         </div>
       </div>
     </section>
 
-    <section className="py-16 sm:py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <section className="py-20 bg-[#080808] border-t border-white/10">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-6 space-y-5">
-          <SkeletonBox className="h-7 w-36 rounded-full" />
-          <SkeletonBox className="h-10 w-4/5 rounded-xl" />
-          <SkeletonBox className="h-4 w-full rounded-lg" />
-          <SkeletonBox className="h-4 w-11/12 rounded-lg" />
-          <SkeletonBox className="h-11 w-44 rounded-full mt-2" />
+          <SkeletonBox dark className="h-4 w-44" />
+          <SkeletonBox dark className="h-12 w-4/5" />
+          <SkeletonBox dark className="h-4 w-full" />
+          <SkeletonBox dark className="h-4 w-11/12" />
         </div>
         <div className="lg:col-span-6">
-          <SkeletonBox className="aspect-[4/3] w-full rounded-3xl" />
-        </div>
-      </div>
-    </section>
-
-    <section className="py-16 sm:py-24 bg-[#F4F7FA] border-y border-[#E2E8F0]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <SkeletonBox className="h-12 w-full sm:w-96 rounded-2xl" />
-          <div className="flex gap-2">
-            <SkeletonBox className="h-10 w-24 rounded-full" />
-            <SkeletonBox className="h-10 w-10 rounded-full" />
-            <SkeletonBox className="h-10 w-10 rounded-full" />
-          </div>
-        </div>
-        <div className="rounded-3xl overflow-hidden bg-white border border-[#E2E8F0] grid grid-cols-1 lg:grid-cols-12">
-          <SkeletonBox className="lg:col-span-6 min-h-[340px]" />
-          <div className="lg:col-span-6 p-8 space-y-4">
-            <SkeletonBox className="h-4 w-32 rounded-full" />
-            <SkeletonBox className="h-8 w-3/4 rounded-xl" />
-            <SkeletonBox className="h-4 w-full rounded-lg" />
-            <SkeletonBox className="h-4 w-5/6 rounded-lg" />
-            <SkeletonBox className="h-11 w-44 rounded-full mt-6" />
-          </div>
+          <SkeletonBox dark className="aspect-[16/12] w-full" />
         </div>
       </div>
     </section>

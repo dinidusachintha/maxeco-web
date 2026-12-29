@@ -277,7 +277,7 @@ export const ScrollProgressBar: React.FC = () => {
   return (
     <motion.div
       style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 h-[3px] bg-[#22C55E] origin-left z-[70] pointer-events-none"
+      className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#FFD600] to-[#FF6B00] origin-left z-[70] pointer-events-none"
     />
   );
 };
