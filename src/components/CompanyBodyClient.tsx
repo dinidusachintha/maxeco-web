@@ -9,49 +9,114 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Compass,
-  FlaskConical,
-  Leaf,
-  Mountain,
-  ShieldCheck,
-  Truck,
+  Cpu,
+  Eye,
+  Globe,
+  Headphones,
+  Layers,
+  MapPin,
+  MessageSquare,
+  Sparkles,
+  Target,
+  TrendingUp,
+  Users,
 } from 'lucide-react';
 import { Tilt3DCard } from '@/components/cinematic/Tilt3DCard';
-import {
-  COMPANY_INFO,
-  CORE_PILLARS,
-  INDUSTRIES_SERVED,
-} from '@/data/company';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const PROCESS_STEPS = [
+const WORKFLOW_STEPS = [
   {
     step: '01',
-    icon: Mountain,
-    title: 'Responsible Extraction',
+    icon: MessageSquare,
+    title: 'Listen',
     description:
-      'Selective, low-impact sourcing of high-purity dolomite, calcite, feldspar, and clay prioritizing ecological balance and land stewardship.',
+      'We learn about your business, your customers and what you want to achieve.',
   },
   {
     step: '02',
-    icon: FlaskConical,
-    title: 'Advanced Formulation',
+    icon: Compass,
+    title: 'Plan',
     description:
-      'Precision micronizing, polymer enhancement, and dry-mix blending powered by modern technology and experienced materials specialists.',
+      'We suggest a clear strategy with realistic timelines and costs.',
   },
   {
     step: '03',
-    icon: ShieldCheck,
-    title: 'Laboratory Verification',
+    icon: Sparkles,
+    title: 'Create',
     description:
-      'Rigorous consistency checks for compressive strength, whiteness, bond adhesion, and particle gradation on every production batch.',
+      'We design and build your website, videos, ads or campaign, with your feedback along the way.',
   },
   {
     step: '04',
-    icon: Truck,
-    title: 'Tailored Delivery',
+    icon: TrendingUp,
+    title: 'Improve',
     description:
-      'Moisture-protected retail bags and commercial bulk supply delivered reliably to construction projects, feed producers, and factories.',
+      'We track results and make adjustments to get better performance.',
+  },
+];
+
+const CLIENT_SEGMENTS = [
+  {
+    id: 'startups',
+    subtitle: 'LAUNCHING NEW IDEAS',
+    title: 'Startups',
+    description:
+      'Launching a new idea? We shape your digital presence from day one with modern websites, high-impact videos, and focused launch campaigns tailored to your budget.',
+    highlights: [
+      'Website & Digital Launch',
+      'Promotional Videos & Ads',
+      'Goal & Budget-Aligned Strategy',
+    ],
+  },
+  {
+    id: 'smbs',
+    subtitle: 'GROWING CUSTOMER REACH',
+    title: 'Small & Medium Businesses',
+    description:
+      'Make your online first impression count before customers ever visit. We keep your website, social media, and advertisements looking and sounding consistent everywhere.',
+    highlights: [
+      'All-in-One Digital Presence',
+      'Social Media & Ad Campaigns',
+      'Consistent Brand Identity',
+    ],
+  },
+  {
+    id: 'established',
+    subtitle: 'REFRESHING EXISTING BRANDS',
+    title: 'Established Companies',
+    description:
+      'Refreshing an established brand? We pair smart AI production with human creativity to modernize your web platforms, video content, and marketing performance.',
+    highlights: [
+      'Modern Brand & Web Refresh',
+      'AI-Accelerated Content Creation',
+      'Performance Tracking & Support',
+    ],
+  },
+];
+
+const WHY_CHOOSE_ITEMS = [
+  {
+    icon: Layers,
+    title: 'All-in-one service',
+    description: 'One team for web, video, ads and marketing.',
+  },
+  {
+    icon: Cpu,
+    title: 'Smart use of AI',
+    description:
+      'Faster production and cost-effective content, guided by human creativity.',
+  },
+  {
+    icon: Users,
+    title: 'Client-focused',
+    description:
+      'Clear communication and solutions made for your business.',
+  },
+  {
+    icon: Headphones,
+    title: 'Ongoing support',
+    description: 'We stay with you after your project goes live.',
   },
 ];
 
@@ -59,7 +124,7 @@ export const CompanyBodyClient: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const hqFrameRef = useRef<HTMLDivElement>(null);
   const hqImgRef = useRef<HTMLImageElement>(null);
-  const pillarsBandRef = useRef<HTMLDivElement>(null);
+  const whyBandRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const root = containerRef.current;
@@ -78,7 +143,7 @@ export const CompanyBodyClient: React.FC = () => {
         const { mobile, tablet, reduceMotion } = context.conditions ?? {};
         if (reduceMotion) return;
 
-        // 1. Who We Are — Opposing Split Text Reveal
+        // 1. About AI Desk — Opposing Split Text Reveal
         const xShift = mobile ? 22 : tablet ? 32 : 42;
         gsap.from(root.querySelectorAll('.company-story-reveal'), {
           x: -xShift,
@@ -142,7 +207,7 @@ export const CompanyBodyClient: React.FC = () => {
           );
         }
 
-        // 3. 4-Stage Process Cards — Scrubbed 3D Unfold Across All Devices
+        // 3. How We Work Cards — Scrubbed 3D Unfold Across All Devices
         root.querySelectorAll<HTMLElement>('.company-process-card').forEach((card) => {
           gsap.fromTo(
             card,
@@ -171,7 +236,7 @@ export const CompanyBodyClient: React.FC = () => {
           );
         });
 
-        // 4. Sector Cards — Staggered 3D Perspective Rise
+        // 4. Who We Serve Cards — Staggered 3D Perspective Rise
         gsap.from(root.querySelectorAll('.company-sector-card'), {
           y: mobile ? 28 : 42,
           rotateX: mobile ? 5 : 9,
@@ -188,10 +253,10 @@ export const CompanyBodyClient: React.FC = () => {
           },
         });
 
-        // 5. Core Pillars & CTA Band — Scrubbed Clip-Path & Scale Reveal
-        if (pillarsBandRef.current) {
+        // 5. Why Choose AI Desk & CTA Band — Scrubbed Clip-Path & Scale Reveal
+        if (whyBandRef.current) {
           gsap.fromTo(
-            pillarsBandRef.current,
+            whyBandRef.current,
             {
               clipPath: mobile ? 'inset(8% 3% 8% 3%)' : 'inset(12% 5% 12% 5%)',
               transformPerspective: 1200,
@@ -205,7 +270,7 @@ export const CompanyBodyClient: React.FC = () => {
               scale: 1,
               ease: 'none',
               scrollTrigger: {
-                trigger: pillarsBandRef.current,
+                trigger: whyBandRef.current,
                 start: 'top 92%',
                 end: mobile ? 'center 68%' : 'center 58%',
                 scrub: 0.75,
@@ -223,7 +288,7 @@ export const CompanyBodyClient: React.FC = () => {
 
   return (
     <div ref={containerRef}>
-      {/* Editorial Story & Headquarters Visual Showcase (Deep Black #080808 + Yellow/Orange) */}
+      {/* SECTION 1: About AI Desk + Vision & Mission (Deep Black #080808) */}
       <section className="company-who-section relative py-16 sm:py-24 lg:py-32 bg-[#080808] text-white border-t border-white/10">
         <div
           aria-hidden="true"
@@ -236,36 +301,49 @@ export const CompanyBodyClient: React.FC = () => {
 
         <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            {/* Left Editorial Narrative */}
             <div className="lg:col-span-6 space-y-5 sm:space-y-6">
               <div className="company-story-reveal space-y-3">
                 <div className="inline-flex items-center font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#FFD600]">
-                  <span>WHO WE ARE</span>
+                  <span>ABOUT AI DESK</span>
                 </div>
                 <h2 className="text-fluid-section font-normal text-white">
-                  A partner built on{' '}
+                  Technology &amp; creativity{' '}
                   <span className="bg-gradient-to-r from-[#FFD600] to-[#FF6B00] bg-clip-text text-transparent">
-                    innovation &amp; trust.
+                    under one roof.
                   </span>
                 </h2>
               </div>
 
-              <p className="company-story-reveal text-[14.5px] sm:text-base text-white/85 leading-relaxed font-light">
-                {COMPANY_INFO.shortAbout}
+              <p className="company-story-reveal text-[14.5px] sm:text-base text-white/90 leading-relaxed font-light">
+                AI Desk (Private) Limited is a digital solutions company based in
+                Athurugiriya, Sri Lanka. We bring technology and creativity together to
+                help businesses build a strong online presence, reach more customers and
+                grow with confidence.
               </p>
 
               <p className="company-story-reveal text-sm sm:text-[15px] text-[#A5A5A5] leading-relaxed font-light">
-                {COMPANY_INFO.technologyParagraph}
+                Today, customers often discover a business online before they ever visit
+                it. We help you make that first impression count. From your website to
+                your videos, advertisements and social media, we handle your digital
+                needs under one roof, so your brand looks and sounds consistent
+                everywhere.
               </p>
 
-              <p className="company-story-reveal text-sm sm:text-[15px] text-[#A5A5A5] leading-relaxed font-light">
-                {COMPANY_INFO.mineralsParagraph}
-              </p>
-
-              <p className="company-story-reveal text-sm sm:text-[15px] text-white/85 leading-relaxed font-light p-5 sm:p-6 bg-[#151515] border border-white/10 border-l-2 border-l-[#FFD600]">
-                {COMPANY_INFO.partnershipParagraph}
-              </p>
+              {/* Who We Serve Highlight Callout */}
+              <div className="company-story-reveal p-5 sm:p-6 bg-[#151515] border border-white/10 border-l-2 border-l-[#FFD600] space-y-2">
+                <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#FFD600]">
+                  WHO WE SERVE
+                </span>
+                <p className="text-sm sm:text-[15px] text-white/85 leading-relaxed font-light">
+                  We work with startups, small and medium businesses, and established
+                  companies. Whether you are launching a new idea or refreshing an
+                  existing brand, we shape our services around your goals and budget.
+                </p>
+              </div>
             </div>
 
+            {/* Right Sticky Headquarters Showcase + Vision & Mission */}
             <div className="lg:col-span-6 space-y-5 lg:sticky lg:top-28">
               <div
                 ref={hqFrameRef}
@@ -275,7 +353,7 @@ export const CompanyBodyClient: React.FC = () => {
                   <img
                     ref={hqImgRef}
                     src="/images/aidesk-headquarters.jpg"
-                    alt="AI Desk Private Limited Corporate Reception — Athurugiriya"
+                    alt="AI Desk (Private) Limited Office Reception — Athurugiriya, Sri Lanka"
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover object-center will-change-transform"
@@ -286,7 +364,7 @@ export const CompanyBodyClient: React.FC = () => {
                     HEAD OFFICE
                   </span>
                   <span className="text-xs text-[#A5A5A5]">
-                    {COMPANY_INFO.contact.addressLine1} · {COMPANY_INFO.contact.addressLine2}
+                    AI Desk (Private) Limited · Athurugiriya, Sri Lanka
                   </span>
                 </div>
               </div>
@@ -295,14 +373,14 @@ export const CompanyBodyClient: React.FC = () => {
                 <Tilt3DCard maxTilt={3.5} className="h-full">
                   <div className="h-full p-5 sm:p-6 bg-[#151515] border border-white/10 hover:border-[#FFD600]/45 transition-colors">
                     <div className="w-10 h-10 bg-white/[0.05] border border-white/12 text-[#FFD600] flex items-center justify-center mb-4">
-                      <Compass className="w-5 h-5" />
+                      <Eye className="w-5 h-5" />
                     </div>
                     <h3 className="text-base font-medium text-white mb-2">
-                      Our Mission
+                      Our Vision
                     </h3>
                     <p className="text-xs sm:text-sm text-[#A5A5A5] leading-relaxed font-light">
-                      Deliver economical, ecological, and luxurious finishing and mineral
-                      solutions tailored to every client requirement.
+                      To be a trusted digital partner for businesses in Sri Lanka and
+                      beyond, making modern technology simple and accessible.
                     </p>
                   </div>
                 </Tilt3DCard>
@@ -316,14 +394,14 @@ export const CompanyBodyClient: React.FC = () => {
                     }}
                   >
                     <div className="w-10 h-10 bg-[#FF6B00]/12 border border-[#FF6B00]/35 text-[#FF6B00] flex items-center justify-center mb-4">
-                      <Leaf className="w-5 h-5" />
+                      <Target className="w-5 h-5" />
                     </div>
                     <h3 className="text-base font-medium text-white mb-2">
-                      Ecological Pledge
+                      Our Mission
                     </h3>
                     <p className="text-xs sm:text-sm text-[#A5A5A5] leading-relaxed font-light">
-                      Minimize environmental impact throughout mining, milling, and
-                      coating formulation while upholding top industry standards.
+                      To deliver creative, affordable and results-focused digital
+                      solutions that help our clients succeed.
                     </p>
                   </div>
                 </Tilt3DCard>
@@ -333,21 +411,21 @@ export const CompanyBodyClient: React.FC = () => {
         </div>
       </section>
 
-      {/* 4-Stage Process Rail on Charcoal Obsidian (#0D0D0D) */}
+      {/* SECTION 2: How We Work (4-Stage Process on Charcoal #0D0D0D) */}
       <section className="py-16 sm:py-24 lg:py-32 bg-[#0D0D0D] text-white border-t border-white/10 overflow-hidden">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
           <div className="max-w-2xl space-y-3 mb-10 sm:mb-14">
             <div className="inline-flex items-center font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#FFD600]">
-              <span>FROM EARTH TO ARCHITECTURE</span>
+              <span>HOW WE WORK</span>
             </div>
             <h2 className="text-fluid-section font-normal text-white">
-              Disciplined quality across{' '}
-              <span className="text-[#FFD600]">every stage.</span>
+              A clear path from{' '}
+              <span className="text-[#FFD600]">idea to performance.</span>
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {PROCESS_STEPS.map((item, idx) => {
+            {WORKFLOW_STEPS.map((item, idx) => {
               const Icon = item.icon;
               const isYellow = idx % 2 === 0;
               const accentHex = isYellow ? '#FFD600' : '#FF6B00';
@@ -409,43 +487,44 @@ export const CompanyBodyClient: React.FC = () => {
         </div>
       </section>
 
-      {/* Industries & Core Pillars on Deep Black (#080808) */}
+      {/* SECTION 3 & 4: Who We Serve + Why Choose AI Desk (Deep Black #080808) */}
       <section className="py-16 sm:py-24 lg:py-32 bg-[#080808] text-white border-t border-white/10 overflow-hidden">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 space-y-16 sm:space-y-20">
+          {/* Who We Serve — 3 Tailored Business Stages */}
           <div>
             <div className="max-w-2xl space-y-3 mb-10 sm:mb-12">
               <div className="inline-flex items-center font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#FFD600]">
-                <span>SECTORS WE EMPOWER</span>
+                <span>WHO WE SERVE</span>
               </div>
               <h2 className="text-fluid-section font-normal text-white">
-                Tailored solutions across{' '}
+                Shaped around your{' '}
                 <span className="bg-gradient-to-r from-[#FFD600] to-[#FF6B00] bg-clip-text text-transparent">
-                  three core industries.
+                  goals &amp; budget.
                 </span>
               </h2>
             </div>
 
             <div className="company-sectors-grid grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
-              {INDUSTRIES_SERVED.map((sector, idx) => (
+              {CLIENT_SEGMENTS.map((segment, idx) => (
                 <div
-                  key={sector.id}
+                  key={segment.id}
                   className="company-sector-card h-full will-change-transform"
                 >
                   <Tilt3DCard maxTilt={3.5} className="h-full">
                     <div className="h-full p-6 sm:p-8 bg-[#151515] border border-white/10 hover:border-[#FFD600]/55 transition-colors flex flex-col justify-between">
                       <div>
                         <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FF6B00] mb-2.5">
-                          {sector.subtitle}
+                          {segment.subtitle}
                         </p>
                         <h3 className="text-xl sm:text-2xl font-normal text-white mb-3 tracking-tight">
-                          {sector.title}
+                          {segment.title}
                         </h3>
                         <p className="text-xs sm:text-sm text-[#A5A5A5] leading-relaxed font-light mb-6">
-                          {sector.description}
+                          {segment.description}
                         </p>
                       </div>
                       <ul className="space-y-2.5 pt-5 border-t border-white/10">
-                        {sector.highlights.map((h) => (
+                        {segment.highlights.map((h) => (
                           <li
                             key={h}
                             className="flex items-center gap-2.5 text-xs sm:text-sm text-white/85 font-light"
@@ -466,9 +545,9 @@ export const CompanyBodyClient: React.FC = () => {
             </div>
           </div>
 
-          {/* Core Pillars & Partnership CTA Band */}
+          {/* Why Choose AI Desk + Closing CTA Band */}
           <div
-            ref={pillarsBandRef}
+            ref={whyBandRef}
             className="relative p-6 sm:p-12 lg:p-14 bg-[#151515] border border-white/12 overflow-hidden will-change-transform"
             style={{
               background:
@@ -483,32 +562,69 @@ export const CompanyBodyClient: React.FC = () => {
               }}
             />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-              {CORE_PILLARS.map((pillar) => (
-                <div key={pillar.number} className="space-y-2.5">
-                  <span className="font-mono text-xs text-[#FFD600] tracking-[0.16em]">
-                    {pillar.number}
-                  </span>
-                  <h3 className="text-base font-medium text-white">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#A5A5A5] leading-relaxed font-light">
-                    {pillar.description}
-                  </p>
-                </div>
-              ))}
+            <div className="space-y-2.5 mb-8 sm:mb-10">
+              <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#FFD600] block">
+                WHY CHOOSE AI DESK
+              </span>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-white">
+                Built to help your business{' '}
+                <span className="text-[#FFD600]">grow with confidence.</span>
+              </h2>
             </div>
 
-            <div className="mt-8 sm:mt-10 pt-7 sm:pt-8 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-5">
-              <p className="text-xs sm:text-base text-white/85 font-light">
-                Interested in distributing Maxeco products or sourcing bulk minerals?
-              </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+              {WHY_CHOOSE_ITEMS.map((item, idx) => {
+                const Icon = item.icon;
+                const isYellow = idx % 2 === 0;
+                return (
+                  <div key={item.title} className="space-y-3">
+                    <div
+                      className={`w-10 h-10 bg-[#080808] border border-white/12 flex items-center justify-center ${
+                        isYellow ? 'text-[#FFD600]' : 'text-[#FF6B00]'
+                      }`}
+                    >
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <h3 className="text-base font-medium text-white">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#A5A5A5] leading-relaxed font-light">
+                      {item.description}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Closing Banner: Let's build your digital future together */}
+            <div className="mt-8 sm:mt-10 pt-7 sm:pt-8 border-t border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+              <div className="space-y-2.5">
+                <p className="text-lg sm:text-2xl font-normal text-white tracking-tight">
+                  Let&apos;s build your digital future together.
+                </p>
+                <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-[#A5A5A5]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-[#FF6B00] shrink-0" />
+                    <span>Athurugiriya, Sri Lanka</span>
+                  </span>
+                  <a
+                    href="https://www.aidesk.lk"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[#FFD600] hover:text-[#FF6B00] transition-colors"
+                  >
+                    <Globe className="w-3.5 h-3.5 shrink-0" />
+                    <span>www.aidesk.lk</span>
+                  </a>
+                </div>
+              </div>
+
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <Link
                   href="/contact"
                   className="min-h-[40px] sm:min-h-[46px] inline-flex items-center justify-center gap-2.5 sm:gap-3 px-4 py-2 sm:px-6 sm:py-3 bg-[#FFD600] hover:bg-[#FF6B00] active:scale-[0.98] text-[#080808] hover:text-white text-xs sm:text-sm font-semibold transition-all duration-250 glow-yellow-btn group"
                 >
-                  <span>Partner With Maxeco</span>
+                  <span>Start a Project</span>
                   <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
                 <Link

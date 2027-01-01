@@ -7,9 +7,9 @@ import { CompanyBodyClient } from '@/components/CompanyBodyClient';
 import { KEY_METRICS } from '@/data/company';
 
 export const metadata: Metadata = {
-  title: 'Company',
+  title: 'About AI Desk',
   description:
-    'Learn about AI Desk Private Limited & Maxeco Minerals and Coatings Pvt Ltd — our headquarters, ecological mission, responsible mining, laboratory quality standards, and industry partnerships.',
+    'AI Desk (Private) Limited is a digital solutions company based in Athurugiriya, Sri Lanka — bringing technology and creativity together for websites, videos, ads, and marketing.',
 };
 
 export default function CompanyPage() {
