@@ -1,1 +1,4 @@
-{}
+{
+  "/company/page": "app/company/page.js",
+  "/brochures/page": "app/brochures/page.js"
+}
