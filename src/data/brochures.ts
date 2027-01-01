@@ -1,8 +1,7 @@
 export type BrochureCategory =
   | 'Company Profile'
   | 'Product Catalogues'
-  | 'Technical Data Sheets'
-  | 'Mineral Specifications';
+  | 'Technical Data Sheets';
 
 export interface BrochureItem {
   id: string;
@@ -27,7 +26,6 @@ export const BROCHURE_CATEGORIES: ('All' | BrochureCategory)[] = [
   'Company Profile',
   'Product Catalogues',
   'Technical Data Sheets',
-  'Mineral Specifications',
 ];
 
 export const BROCHURES: BrochureItem[] = [
@@ -125,22 +123,6 @@ export const BROCHURES: BrochureItem[] = [
       'Layer build-up & burnishing techniques',
       'Environmental & abrasion resistance benchmarks',
       'Sealing, cleaning & long-term care schedule',
-    ],
-  },
-  {
-    id: 'tds-minerals',
-    title: 'Industrial Minerals Portfolio (Dolomite, Calcite, Feldspar & Clay)',
-    category: 'Mineral Specifications',
-    code: 'MIN-SPEC-04',
-    edition: '2026 Edition',
-    pages: '12 Pages',
-    fileSize: '2.9 MB PDF',
-    summary:
-      'Chemical purity ranges, sieve mesh availability, sustainable mining overview, and bulk supply packaging for construction, animal feed, and industrial partners.',
-    highlights: [
-      'Typical chemical analysis & whiteness indices',
-      'Available micronized mesh sizes & lump grades',
-      'Bulk logistics, animal feed compliance & custom milling',
     ],
   },
 ];
