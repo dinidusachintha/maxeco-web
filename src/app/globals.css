@@ -70,6 +70,17 @@
   button {
     touch-action: manipulation;
   }
+
+  /* Suppress native iOS/Android play-button overlays on ambient background video */
+  .hero-bg-video::-webkit-media-controls,
+  .hero-bg-video::-webkit-media-controls-panel,
+  .hero-bg-video::-webkit-media-controls-play-button,
+  .hero-bg-video::-webkit-media-controls-start-playback-button {
+    display: none !important;
+    -webkit-appearance: none;
+    opacity: 0 !important;
+    pointer-events: none;
+  }
 }
 
 /* Hide scrollbars on horizontal touch-swipe strips */

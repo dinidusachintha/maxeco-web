@@ -17,7 +17,6 @@ export const CinematicHeroSection: React.FC = () => {
   const contentRef = useRef<HTMLDivElement>(null);
   const maskCurtainRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [videoReady, setVideoReady] = useState(false);
   const [skipVideo, setSkipVideo] = useState(false);
 
   const marqueeItems =
@@ -32,34 +31,63 @@ export const CinematicHeroSection: React.FC = () => {
         ];
 
   useEffect(() => {
-    const navConn = (
-      navigator as Navigator & {
-        connection?: { saveData?: boolean; effectiveType?: string };
-      }
-    ).connection;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const lowBandwidth =
-      Boolean(navConn?.saveData) ||
-      navConn?.effectiveType === '2g' ||
-      navConn?.effectiveType === 'slow-2g';
-
-    if (prefersReduced || lowBandwidth) {
+    if (prefersReduced) {
       setSkipVideo(true);
       return;
     }
 
     const video = videoRef.current;
-    if (video) {
+    if (!video) return;
+
+    // Enforce attributes required by iOS Safari & mobile Chrome for inline muted autoplay
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', 'true');
+    video.setAttribute('autoplay', '');
+
+    const attemptPlay = () => {
+      if (!video || !video.paused) return;
       video.muted = true;
-      video.defaultMuted = true;
-      const p = video.play();
-      if (p !== undefined) {
-        p.catch(() => {});
+      const promise = video.play();
+      if (promise !== undefined) {
+        promise.catch(() => {});
       }
-      if (video.readyState >= 2) {
-        setVideoReady(true);
+    };
+
+    attemptPlay();
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        attemptPlay();
       }
-    }
+    };
+
+    // Fallback unlock if iOS Low Power Mode or strict mobile policy pauses initial autoplay
+    const unlockOnGesture = () => {
+      attemptPlay();
+      if (!video.paused) {
+        window.removeEventListener('touchstart', unlockOnGesture);
+        window.removeEventListener('pointerdown', unlockOnGesture);
+      }
+    };
+
+    video.addEventListener('loadedmetadata', attemptPlay);
+    video.addEventListener('canplay', attemptPlay);
+    document.addEventListener('visibilitychange', handleVisibility);
+    window.addEventListener('touchstart', unlockOnGesture, { passive: true });
+    window.addEventListener('pointerdown', unlockOnGesture, { passive: true });
+
+    return () => {
+      video.removeEventListener('loadedmetadata', attemptPlay);
+      video.removeEventListener('canplay', attemptPlay);
+      document.removeEventListener('visibilitychange', handleVisibility);
+      window.removeEventListener('touchstart', unlockOnGesture);
+      window.removeEventListener('pointerdown', unlockOnGesture);
+    };
   }, []);
 
   useEffect(() => {
@@ -160,7 +188,7 @@ export const CinematicHeroSection: React.FC = () => {
       {/* LAYER 0: Full-Screen Architectural Video with Unified Scroll Camera Zoom */}
       <div
         ref={videoWrapRef}
-        className="absolute inset-0 z-0 will-change-transform origin-center"
+        className="absolute -inset-[2%] z-0 will-change-transform origin-center overflow-hidden"
       >
         <img
           src="/images/hero-site-bg.jpg"
@@ -175,7 +203,6 @@ export const CinematicHeroSection: React.FC = () => {
         {!skipVideo && (
           <video
             ref={videoRef}
-            src="/videos/luxury-villa-architecture.mp4"
             poster="/images/hero-site-bg.jpg"
             autoPlay
             muted
@@ -184,13 +211,11 @@ export const CinematicHeroSection: React.FC = () => {
             preload="auto"
             controls={false}
             disablePictureInPicture
-            onLoadedData={() => setVideoReady(true)}
-            onCanPlay={() => setVideoReady(true)}
-            onPlaying={() => setVideoReady(true)}
-            className={`relative z-10 w-full h-full object-cover object-center pointer-events-none select-none transition-opacity duration-500 ${
-              videoReady ? 'opacity-100' : 'opacity-0'
-            }`}
-          />
+            disableRemotePlayback
+            className="hero-bg-video absolute inset-0 z-10 w-full h-full object-cover object-center pointer-events-none select-none"
+          >
+            <source src="/videos/luxury-villa-architecture.mp4" type="video/mp4" />
+          </video>
         )}
 
         {/* Lightweight Cinematic Edge Scrims — Keeps Hero Video Crisp & Clearly Visible */}
